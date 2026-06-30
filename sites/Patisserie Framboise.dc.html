@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style data-omelette-injected>html,body{background:transparent}</style><script data-omelette-injected>(()=>{var j=[];var x=false;var S=30000;var f=3000;document.addEventListener("DOMContentLoaded",()=>{const H=window.Babel;const G="om-src-id";if(H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[G])){H.registerPlugin(G,({types:Y})=>({visitor:{JSXOpeningElement(U,Q){const J=U.node;if(J.name&&J.name.type==="JSXMemberExpression")return;for(let V=0;V<J.attributes.length;V++){const L=J.attributes[V];if(L.type==="JSXAttribute"&&L.name&&L.name.name==="data-om-id")return}const W=Q.file&&Q.file.opts&&Q.file.opts.filename||"?";const Z=J.loc&&J.loc.start;const z=`jsx:${W}:${J.start??0}:${Z?Z.line:0}:${Z?Z.column+1:0}`;J.attributes.push(Y.jsxAttribute(Y.jsxIdentifier("data-om-id"),Y.stringLiteral(z)))}}}))}const k="om-text-extract";let A=false;if(x&&H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[k])){const Y=window.React;if(Y&&Y.useSyncExternalStore&&Y.createElement){A=true;const U={};const Q=new Set;let J=0;window.__omTextO=U;window.__omTextSet=(z)=>{for(const V in z){const L=z[V];if(L==null)delete U[V];else U[V]=L}J++;Q.forEach((V)=>V())};const W=(z)=>{Q.add(z);return()=>Q.delete(z)};const Z=()=>J;window.__OmT=function z(V){Y.useSyncExternalStore(W,Z,Z);return Y.createElement("span",{"data-om-text":V.i,className:"__om-t"},V.i in U?U[V.i]:V.children)};H.registerPlugin(k,({types:z})=>{const V={style:1,script:1,noscript:1,textarea:1,title:1,option:1,text:1,tspan:1,textPath:1};const L={placeholder:1,alt:1,title:1,label:1,"aria-label":1,"aria-description":1,"aria-placeholder":1};const _=($,C)=>z.logicalExpression("??",z.memberExpression(z.logicalExpression("||",z.memberExpression(z.identifier("window"),z.identifier("__omTextO")),z.objectExpression([])),z.stringLiteral($),true),C);const E=($)=>$.file&&$.file.opts&&$.file.opts.filename||"?";const B=($)=>$.file&&$.file.code||"";const b=($,C)=>{const X=(F)=>F&&F.start!=null&&F.end!=null&&(F.type==="StringLiteral"||F.type==="TemplateLiteral"&&F.expressions.length===0)?[F.start,F.end]:null;const N=X(C);if(N)return N;if(C&&C.type==="Identifier"){const F=$.scope.getBinding(C.name);if(F&&F.constant&&F.path.node.type==="VariableDeclarator"){return X(F.path.node.init)}}return null};const M=($,C,X)=>{const N=$.node;let F=false;const w=(K,q)=>{F=true;return z.jsxElement(z.jsxOpeningElement(z.jsxIdentifier("__OmT"),[z.jsxAttribute(z.jsxIdentifier("i"),z.stringLiteral(K))],false),z.jsxClosingElement(z.jsxIdentifier("__OmT")),[q],false)};const D=N.children.map((K)=>{if(K.type==="JSXText"){if(K.start==null||K.end==null)return K;const q=X.slice(K.start,K.end);const R=q.length-q.trimStart().length;const m=q.length-q.trimEnd().length;if(R+m>=q.length)return K;return w(`txt:${C}:${K.start+R}:${K.end-m}`,K)}if(K.type==="JSXExpressionContainer"){const q=b($,K.expression);if(q)return w(`str:${C}:${q[0]}:${q[1]}`,K)}return K});if(F)N.children=D};return{visitor:{JSXOpeningElement($,C){const X=$.node;const N=E(C);const F={};for(let w=0;w<X.attributes.length;w++){const D=X.attributes[w];if(D.type!=="JSXAttribute"||!D.name)continue;const K=D.name.name;if(!L[K])continue;if(!D.value||D.value.type!=="StringLiteral")continue;if(D.value.start==null||D.value.end==null)continue;const q=`txt:${N}:${D.value.start}:${D.value.end}`;F[K]=q;D.value=z.jsxExpressionContainer(_(q,z.stringLiteral(D.value.value)))}if(Object.keys(F).length){X.attributes.push(z.jsxAttribute(z.jsxIdentifier("data-om-text-attrs"),z.stringLiteral(JSON.stringify(F))))}},JSXElement($,C){const X=$.node.openingElement;const N=X&&X.name&&X.name.name;if(N==="__OmT")return;if(typeof N==="string"&&V[N])return;M($,E(C),B(C))},JSXFragment($,C){M($,E(C),B(C))}}}})}}const u=A?["transform-react-jsx-source",G,k]:["transform-react-jsx-source",G];document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((Y,U)=>{const Q=Y.getAttribute("data-plugins")||"";const J=u.filter((W)=>Q.indexOf(W)<0);if(J.length){Y.setAttribute("data-plugins",Q?`${Q},${J.join(",")}`:J.join(","))}if(!Y.hasAttribute("data-filename")){Y.setAttribute("data-filename",Y.getAttribute("src")||`inline-${U}`)}})});var y=window.parent;if(y&&y!==window){const H=(Q,J)=>{try{y.postMessage({__omelette_log:true,type:Q,data:J},"*")}catch{}};["log","warn","error"].forEach((Q)=>{const J=console[Q];console[Q]=(...W)=>{const Z=W.map((z)=>{try{return typeof z==="object"?JSON.stringify(z):String(z)}catch{try{return String(z)}catch{return"[unstringifiable]"}}}).join(" ");H(Q,Z);J.apply(console,W)}});window.addEventListener("error",(Q)=>{const J=Q.target;if(J&&J!==window&&J.tagName){const W=J.src||J.href||"";H("resource_error",`${J.tagName} failed to load: ${W}`)}else{H("error",`${Q.message||"Unknown error"} at ${Q.filename||"?"}:${Q.lineno||0}:${Q.colno||0}`)}},true);window.addEventListener("unhandledrejection",(Q)=>{const J=Q.reason;const W=J instanceof Error?`${J.message} ${J.stack}`:String(J);H("error",`Unhandled rejection: ${W}`)});const G=()=>{try{y.postMessage({type:"omelette:height",height:document.documentElement.scrollHeight},"*")}catch{}};if(document.readyState==="complete")G();else window.addEventListener("load",G);if(window.ResizeObserver)new ResizeObserver(G).observe(document.documentElement);const k={};let A=0;window.claude={complete(Q){return new Promise((J,W)=>{if(!j.length){W(new Error("claude.complete: no parent origin"));return}const Z=`c${++A}`;const z=()=>setTimeout(()=>{delete k[Z];W(new Error(`claude.complete: no data for ${S/1000}s`))},S);const V=z();k[Z]={resolve:J,reject:W,text:"",t:V,arm:z};try{for(const L of j){y.postMessage({__om_api:true,id:Z,body:Q},L)}}catch(L){clearTimeout(V);delete k[Z];W(L)}})}};const u={};let Y=0;window.omelette={writeFile:(Q,J)=>new Promise((W,Z)=>{if(!j.length){W();return}const z=`f${++Y}`;const V=setTimeout(()=>{delete u[z];W()},f);u[z]={resolve:W,reject:Z,t:V};try{for(const L of j){y.postMessage({__om_file:true,id:z,op:"write",path:Q,content:J},L)}}catch{clearTimeout(V);delete u[z];W()}})};const U=(Q)=>{try{return JSON.stringify(Q)}catch{return JSON.stringify(String(Q))}};window.addEventListener("message",(Q)=>{if(j.indexOf(Q.origin)<0)return;if(Q.source!==y)return;const J=Q.data;if(!J)return;if(J.type==="omelette-preview-refresh"){if(typeof J.token!=="string"||!/^[0-9a-f.-]+(\.(rc|pr-[0-9]+))?(\.[0-9]+\.[0-9a-f]{16})?$/.test(J.token))return;const z=Math.max(1,Math.floor((J.expiresAt||0)-Date.now()/1000));document.cookie="__Host-omelette-preview="+J.token+"; Path=/; Secure; SameSite=None; Partitioned; Max-Age="+z;return}if(J.__om_file_r){const z=u[J.id];if(!z)return;clearTimeout(z.t);delete u[J.id];if(J.ok)z.resolve();else z.reject(new Error(J.error||"write failed"));return}if(J.__om_api_r){const z=k[J.id];if(!z)return;if(J.error!=null){clearTimeout(z.t);delete k[J.id];z.reject(new Error(J.error));return}if(J.chunk!=null){clearTimeout(z.t);z.t=z.arm();z.text+=J.chunk;return}if(J.done){clearTimeout(z.t);delete k[J.id];z.resolve(J.text!=null?J.text:z.text);return}return}if(!J.__om_eval)return;const W=J;const Z=(z)=>{Q.source.postMessage({...z,__om_eval_r:1,id:W.id},Q.origin)};try{const z=(0,eval)(W.code);if(z&&typeof z.then==="function"){z.then((V)=>Z({ok:1,v:U(V)}),(V)=>Z({ok:0,e:String(V)}))}else{Z({ok:1,v:U(z)})}}catch(z){Z({ok:0,e:String(z)})}})}})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#FBF3F1;--surface:#FFFFFF;--ink:#43282E;--sub:#9A7A80;--line:#F0DEDC;--rose:#C24E6B;--rose2:#A23A56;--gold:#C9A24B}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;font-size:16px;overflow-x:hidden}
+  .cm{font-family:'Cormorant Garamond',serif}
+  a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 24px}
+  .reveal{animation:rise both;animation-timeline:view();animation-range:entry 2% cover 30%}
+  @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 24px;transition:background .4s,padding .4s,box-shadow .4s}
+  .nav.solid{background:rgba(251,243,241,.92);backdrop-filter:blur(10px);padding:12px 24px;box-shadow:0 1px 0 var(--line)}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .mk{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.7rem;color:var(--rose);line-height:1}
+  .brand .tx{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.3rem;letter-spacing:.06em}
+  .brand .tx small{display:block;font-family:'Zen Maru Gothic';font-size:.52rem;letter-spacing:.3em;color:var(--sub);font-weight:500}
+  .nav-links{display:none;gap:28px;align-items:center}
+  .nav-links a{font-size:.9rem;letter-spacing:.04em;color:var(--ink)}.nav-links a:hover{color:var(--rose)}
+  .btn{display:inline-flex;align-items:center;gap:9px;background:var(--rose);color:#fff;border:none;cursor:pointer;font-family:'Zen Maru Gothic';font-weight:700;font-size:.92rem;padding:14px 28px;border-radius:999px;transition:background .3s,transform .3s,box-shadow .3s;box-shadow:0 10px 26px rgba(194,78,107,.26)}
+  .btn:hover{background:var(--rose2);transform:translateY(-2px)}
+  .btn.line{background:transparent;color:var(--rose);border:1px solid var(--rose);box-shadow:none}
+  .btn.line:hover{background:var(--rose);color:#fff}
+  .menu-btn{display:grid;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+  .menu-btn span{width:24px;height:2px;background:var(--ink);transition:.3s}
+  .menu-btn.x span:nth-child(1){transform:translateY(7px) rotate(45deg)}.menu-btn.x span:nth-child(2){opacity:0}.menu-btn.x span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .drawer{position:fixed;inset:0;z-index:49;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;pointer-events:none;transition:opacity .4s}
+  .drawer.open{opacity:1;pointer-events:auto}.drawer a{font-family:'Cormorant Garamond',serif;font-size:1.7rem}
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden;background:radial-gradient(120% 80% at 80% 0%,#FBE3E6,#FBF3F1)}
+  .petals{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .petals i{position:absolute;top:-6%;width:14px;height:14px;background:radial-gradient(circle at 30% 30%,#F4B6C4,#D2697F);border-radius:80% 0 80% 0;opacity:.7;animation:fall var(--d) linear infinite}
+  .hero .wrap{position:relative;z-index:3}
+  .kick{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;letter-spacing:.04em;color:var(--rose)}
+  h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(3rem,10vw,6rem);line-height:1.05;margin:10px 0 0}
+  h1 .jp{display:block;font-family:'Zen Maru Gothic';font-weight:700;font-size:.28em;letter-spacing:.16em;color:var(--ink);margin-top:16px}
+  .hero p{color:var(--sub);max-width:34ch;margin:24px 0 32px;font-size:1.04rem}
+  .hero-cta{display:flex;gap:13px;flex-wrap:wrap}
+  .anim{animation:heroRise 1s cubic-bezier(.16,1,.3,1) both}
+  @keyframes heroRise{from{transform:translateY(26px)}to{transform:none}}
+  section{padding:clamp(64px,10vw,118px) 0}
+  .ey{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;letter-spacing:.04em;color:var(--rose)}
+  h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(2rem,6vw,3.4rem);line-height:1.15;margin:6px 0 0}
+  h2 .jp{display:block;font-family:'Zen Maru Gothic';font-weight:700;font-size:.34em;letter-spacing:.12em;margin-top:8px}
+  .lead{color:var(--sub);max-width:54ch;margin-top:14px}
+  .cakes{display:grid;grid-template-columns:1fr;gap:22px;margin-top:46px}
+  .ck{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .35s,box-shadow .35s}
+  .ck:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(194,78,107,.16)}
+  .ck .disc{width:100%;aspect-ratio:3/2;border-radius:12px;margin-bottom:16px;position:relative;overflow:hidden}
+  .ck .disc::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 30%,rgba(255,255,255,.5),transparent 60%)}
+  .ck h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem}
+  .ck .jpn{font-size:.82rem;color:var(--sub);margin:2px 0 8px}
+  .ck p{color:var(--sub);font-size:.9rem}
+  .ck .pr{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--rose);margin-top:12px}
+  .story{background:var(--surface);border-block:1px solid var(--line)}
+  .story .wrap{display:grid;grid-template-columns:1fr;gap:38px;align-items:center}
+  .simg{aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#F4C6CE,#E89AAA);position:relative;box-shadow:0 30px 60px rgba(194,78,107,.2)}
+  .simg .g{position:absolute;inset:0;background:radial-gradient(50% 40% at 60% 25%,rgba(255,255,255,.6),transparent 60%)}
+  .quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.4rem,3.6vw,2rem);line-height:1.6;color:var(--ink);margin-top:10px}
+  .gift{display:grid;grid-template-columns:1fr;gap:18px;margin-top:44px}
+  .gcard{border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--surface)}
+  .gcard .ico{width:46px;height:46px;border-radius:50%;background:rgba(194,78,107,.12);color:var(--rose);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:1.4rem;margin-bottom:14px}
+  .gcard h3{font-size:1.1rem;font-weight:700}.gcard p{color:var(--sub);font-size:.9rem;margin-top:6px}
+  .shop{background:var(--bg)}
+  .irow{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .irow span:first-child{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--sub);font-size:.95rem}
+  .cta{text-align:center}
+  .cta .box{background:linear-gradient(150deg,#C24E6B,#8E2E47);border-radius:24px;padding:clamp(40px,7vw,72px) 26px;color:#fff}
+  .cta h2{color:#fff}.cta p{color:#F4D4DC;margin:14px auto 26px;max-width:38ch}
+  .cta .btn{background:#fff;color:var(--rose)}
+  footer{padding:50px 0 38px;border-top:1px solid var(--line)}
+  .ft{display:flex;flex-direction:column;gap:18px;justify-content:space-between}
+  .fl{display:flex;gap:20px;flex-wrap:wrap;font-size:.88rem;color:var(--sub)}
+  .copy{margin-top:34px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.86rem;color:var(--sub);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  @keyframes fall{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.7}100%{transform:translateY(108vh) rotate(360deg);opacity:0}}
+  @media(min-width:680px){.cakes{grid-template-columns:repeat(3,1fr)}.gift{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:760px){.story .wrap{grid-template-columns:.9fr 1.1fr;gap:52px}.shop .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.ft{flex-direction:row;align-items:flex-start}}
+  @media(min-width:860px){.nav-links{display:flex}.menu-btn,.drawer{display:none}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important}.reveal{opacity:1;transform:none}.petals{display:none}}
+</style>
+</helmet>
+
+<div>
+  <nav class="nav {{ navClass }}">
+    <a href="#top" class="brand"><span class="mk">F</span><span class="tx">Framboise<small>PÂTISSERIE</small></span></a>
+    <div class="nav-links">
+      <a href="#sweets">ケーキ</a><a href="#story">私たちのこと</a><a href="#gift">ギフト</a><a href="#shop">店舗</a>
+    </div>
+    <button type="button" class="menu-btn {{ menuClass }}" aria-label="メニュー" onClick="{{ toggleMenu }}"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="drawer {{ drawerClass }}"><a href="#sweets" onClick="{{ closeMenu }}">ケーキ</a><a href="#story" onClick="{{ closeMenu }}">私たちのこと</a><a href="#gift" onClick="{{ closeMenu }}">ギフト</a><a href="#shop" onClick="{{ closeMenu }}">店舗</a></div>
+
+  <header class="hero" id="top">
+    <div class="petals" aria-hidden="true"><i style="left:10%;--d:9s"></i><i style="left:24%;--d:12s;animation-delay:-3s"></i><i style="left:42%;--d:10s;animation-delay:-6s"></i><i style="left:60%;--d:13s;animation-delay:-2s"></i><i style="left:75%;--d:11s;animation-delay:-7s"></i><i style="left:88%;--d:10.5s;animation-delay:-4s"></i></div>
+    <div class="wrap">
+      <div class="kick cm anim" style="animation-delay:.05s">Pâtisserie &amp; Salon de thé · 神戸 北野</div>
+      <h1 class="cm anim" style="animation-delay:.18s">Framboise<span class="jp">木苺がつなぐ、しあわせの一片。</span></h1>
+      <p class="anim" style="animation-delay:.34s">フランス菓子の伝統に、神戸の旬の果実を。素材の酸味と香りを生かした、軽やかな生菓子をどうぞ。</p>
+      <div class="hero-cta anim" style="animation-delay:.5s">
+        <a href="#sweets" class="btn">本日のケーキ <span>→</span></a>
+        <a href="#shop" class="btn line">店舗・カフェ</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="sweets">
+    <div class="wrap">
+      <div class="reveal"><div class="ey cm">Gâteaux</div><h2 class="cm">本日の生菓子<span class="jp">毎朝つくる、十数種類から</span></h2><p class="lead">仕込みは少量ずつ。果実の入荷で内容は日々変わります。下記は通年の定番です。</p></div>
+      <div class="cakes">
+        <div class="ck reveal"><div class="disc" style="background:linear-gradient(160deg,#E2607C,#B83C58)"></div><h3 class="cm">Framboisier</h3><div class="jpn">フランボワジエ</div><p>木苺とピスタチオのムース。甘酸っぱさが主役の看板菓子。</p><div class="pr cm">¥680</div></div>
+        <div class="ck reveal"><div class="disc" style="background:linear-gradient(160deg,#F0D08A,#D8A24A)"></div><h3 class="cm">Tarte Citron</h3><div class="jpn">タルト・シトロン</div><p>瀬戸内レモンのタルト。香り高いメレンゲを炙って。</p><div class="pr cm">¥620</div></div>
+        <div class="ck reveal"><div class="disc" style="background:linear-gradient(160deg,#C98A5E,#8E5A36)"></div><h3 class="cm">Mont-Blanc</h3><div class="jpn">和栗のモンブラン</div><p>丹波栗を絞りたてで。秋冬限定の人気作。</p><div class="pr cm">¥740</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="story" class="story">
+    <div class="wrap">
+      <div class="simg reveal" aria-hidden="true"><div class="g"></div></div>
+      <div class="reveal">
+        <div class="ey cm">Notre histoire</div>
+        <h2 class="cm">果実と、対話する。<span class="jp">神戸・北野の小さな工房から</span></h2>
+        <p class="quote cm">「砂糖を減らし、果実を増やす。<br>引き算でこそ、香りは立つ。」</p>
+        <p class="lead">パリ16区のメゾンで研鑽を積んだシェフが、2016年に北野で開業。契約農家の果実を、その日のいちばんおいしい状態で仕立てます。</p>
+        <p class="lead" style="margin-top:8px">シェフ・パティシエ　藤宮 詩織（ふじみや しおり）</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gift">
+    <div class="wrap">
+      <div class="reveal"><div class="ey cm">Cadeaux</div><h2 class="cm">贈り物に<span class="jp">焼き菓子とギフトボックス</span></h2></div>
+      <div class="gift">
+        <div class="gcard reveal"><div class="ico cm">✶</div><h3>焼き菓子アソート</h3><p>フィナンシェ、ガレット、サブレの詰合せ。日持ち2〜3週間。¥1,800〜</p></div>
+        <div class="gcard reveal"><div class="ico cm">❀</div><h3>ホールケーキ予約</h3><p>誕生日・記念日に。3日前までのご予約で承ります。¥4,200〜</p></div>
+        <div class="gcard reveal"><div class="ico cm">♥</div><h3>引菓子・プチギフト</h3><p>ウェディングや内祝いに。メッセージカードも添えられます。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop" class="shop">
+    <div class="wrap">
+      <div class="reveal"><div class="ey cm">Boutique</div><h2 class="cm">北野の坂の途中で。<span class="jp">店内にサロン席もございます</span></h2>
+        <div style="margin-top:22px">
+          <div class="irow"><span>Adresse</span><span>神戸市中央区北野町3-XX</span></div>
+          <div class="irow"><span>Horaires</span><span>10:00–19:00（サロン L.O. 18:00）</span></div>
+          <div class="irow"><span>Fermé</span><span>月曜・第2火曜</span></div>
+          <div class="irow"><span>Tél</span><span>078-XXX-XXXX</span></div>
+        </div>
+      </div>
+      <div class="reveal" style="background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px">
+        <div class="ey cm">Salon de thé</div>
+        <p style="margin-top:10px;color:var(--sub);font-size:.95rem">店内サロンでは、生菓子に合わせた紅茶とハーブティーを十数種ご用意。坂の上の異人館を眺めながら、ゆっくりとした午後を。</p>
+        <p class="cm" style="font-size:1.3rem;color:var(--rose);margin-top:16px">ケーキセット ¥1,180〜</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap reveal"><div class="box">
+      <div class="ey cm" style="color:#F4D4DC">Réservation</div>
+      <h2 class="cm">大切な日に、<br>木苺の一片を。</h2>
+      <p>ホールケーキ・引菓子のご相談はお電話、または店頭で承ります。</p>
+      <a href="#" class="btn">ご予約・お問い合わせ →</a>
+    </div></div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="ft">
+        <div><div class="brand"><span class="mk cm">F</span><span class="tx cm">Framboise</span></div><p style="color:var(--sub);font-size:.86rem;margin-top:10px;max-width:30ch">神戸・北野のパティスリー＆サロン・ド・テ。旬の果実を生かしたフランス菓子。</p></div>
+        <nav class="fl"><a href="#sweets">ケーキ</a><a href="#story">私たちのこと</a><a href="#gift">ギフト</a><a href="#shop">店舗</a></nav>
+      </div>
+      <div class="copy"><span>© 2026 Pâtisserie Framboise</span><span>神戸・北野 ・ フランス菓子</span></div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { scrolled:false, menu:false };
+  componentDidMount(){ this._sc=()=>{ const s=(window.scrollY||0)>40; if(s!==this.state.scrolled) this.setState({scrolled:s}); }; window.addEventListener('scroll',this._sc,{passive:true}); }
+  componentWillUnmount(){ window.removeEventListener('scroll',this._sc); }
+  toggleMenu=()=>this.setState(s=>({menu:!s.menu}));
+  closeMenu=()=>this.setState({menu:false});
+  renderVals(){ return { navClass:this.state.scrolled?'solid':'', menuClass:this.state.menu?'x':'', drawerClass:this.state.menu?'open':'', toggleMenu:this.toggleMenu, closeMenu:this.closeMenu }; }
+}
+</script>
+</body>
+</html>

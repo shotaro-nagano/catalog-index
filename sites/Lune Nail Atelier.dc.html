@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style data-omelette-injected>html,body{background:transparent}</style><script data-omelette-injected>(()=>{var j=[];var x=false;var S=30000;var f=3000;document.addEventListener("DOMContentLoaded",()=>{const H=window.Babel;const G="om-src-id";if(H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[G])){H.registerPlugin(G,({types:Y})=>({visitor:{JSXOpeningElement(U,Q){const J=U.node;if(J.name&&J.name.type==="JSXMemberExpression")return;for(let V=0;V<J.attributes.length;V++){const L=J.attributes[V];if(L.type==="JSXAttribute"&&L.name&&L.name.name==="data-om-id")return}const W=Q.file&&Q.file.opts&&Q.file.opts.filename||"?";const Z=J.loc&&J.loc.start;const z=`jsx:${W}:${J.start??0}:${Z?Z.line:0}:${Z?Z.column+1:0}`;J.attributes.push(Y.jsxAttribute(Y.jsxIdentifier("data-om-id"),Y.stringLiteral(z)))}}}))}const k="om-text-extract";let A=false;if(x&&H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[k])){const Y=window.React;if(Y&&Y.useSyncExternalStore&&Y.createElement){A=true;const U={};const Q=new Set;let J=0;window.__omTextO=U;window.__omTextSet=(z)=>{for(const V in z){const L=z[V];if(L==null)delete U[V];else U[V]=L}J++;Q.forEach((V)=>V())};const W=(z)=>{Q.add(z);return()=>Q.delete(z)};const Z=()=>J;window.__OmT=function z(V){Y.useSyncExternalStore(W,Z,Z);return Y.createElement("span",{"data-om-text":V.i,className:"__om-t"},V.i in U?U[V.i]:V.children)};H.registerPlugin(k,({types:z})=>{const V={style:1,script:1,noscript:1,textarea:1,title:1,option:1,text:1,tspan:1,textPath:1};const L={placeholder:1,alt:1,title:1,label:1,"aria-label":1,"aria-description":1,"aria-placeholder":1};const _=($,C)=>z.logicalExpression("??",z.memberExpression(z.logicalExpression("||",z.memberExpression(z.identifier("window"),z.identifier("__omTextO")),z.objectExpression([])),z.stringLiteral($),true),C);const E=($)=>$.file&&$.file.opts&&$.file.opts.filename||"?";const B=($)=>$.file&&$.file.code||"";const b=($,C)=>{const X=(F)=>F&&F.start!=null&&F.end!=null&&(F.type==="StringLiteral"||F.type==="TemplateLiteral"&&F.expressions.length===0)?[F.start,F.end]:null;const N=X(C);if(N)return N;if(C&&C.type==="Identifier"){const F=$.scope.getBinding(C.name);if(F&&F.constant&&F.path.node.type==="VariableDeclarator"){return X(F.path.node.init)}}return null};const M=($,C,X)=>{const N=$.node;let F=false;const w=(K,q)=>{F=true;return z.jsxElement(z.jsxOpeningElement(z.jsxIdentifier("__OmT"),[z.jsxAttribute(z.jsxIdentifier("i"),z.stringLiteral(K))],false),z.jsxClosingElement(z.jsxIdentifier("__OmT")),[q],false)};const D=N.children.map((K)=>{if(K.type==="JSXText"){if(K.start==null||K.end==null)return K;const q=X.slice(K.start,K.end);const R=q.length-q.trimStart().length;const m=q.length-q.trimEnd().length;if(R+m>=q.length)return K;return w(`txt:${C}:${K.start+R}:${K.end-m}`,K)}if(K.type==="JSXExpressionContainer"){const q=b($,K.expression);if(q)return w(`str:${C}:${q[0]}:${q[1]}`,K)}return K});if(F)N.children=D};return{visitor:{JSXOpeningElement($,C){const X=$.node;const N=E(C);const F={};for(let w=0;w<X.attributes.length;w++){const D=X.attributes[w];if(D.type!=="JSXAttribute"||!D.name)continue;const K=D.name.name;if(!L[K])continue;if(!D.value||D.value.type!=="StringLiteral")continue;if(D.value.start==null||D.value.end==null)continue;const q=`txt:${N}:${D.value.start}:${D.value.end}`;F[K]=q;D.value=z.jsxExpressionContainer(_(q,z.stringLiteral(D.value.value)))}if(Object.keys(F).length){X.attributes.push(z.jsxAttribute(z.jsxIdentifier("data-om-text-attrs"),z.stringLiteral(JSON.stringify(F))))}},JSXElement($,C){const X=$.node.openingElement;const N=X&&X.name&&X.name.name;if(N==="__OmT")return;if(typeof N==="string"&&V[N])return;M($,E(C),B(C))},JSXFragment($,C){M($,E(C),B(C))}}}})}}const u=A?["transform-react-jsx-source",G,k]:["transform-react-jsx-source",G];document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((Y,U)=>{const Q=Y.getAttribute("data-plugins")||"";const J=u.filter((W)=>Q.indexOf(W)<0);if(J.length){Y.setAttribute("data-plugins",Q?`${Q},${J.join(",")}`:J.join(","))}if(!Y.hasAttribute("data-filename")){Y.setAttribute("data-filename",Y.getAttribute("src")||`inline-${U}`)}})});var y=window.parent;if(y&&y!==window){const H=(Q,J)=>{try{y.postMessage({__omelette_log:true,type:Q,data:J},"*")}catch{}};["log","warn","error"].forEach((Q)=>{const J=console[Q];console[Q]=(...W)=>{const Z=W.map((z)=>{try{return typeof z==="object"?JSON.stringify(z):String(z)}catch{try{return String(z)}catch{return"[unstringifiable]"}}}).join(" ");H(Q,Z);J.apply(console,W)}});window.addEventListener("error",(Q)=>{const J=Q.target;if(J&&J!==window&&J.tagName){const W=J.src||J.href||"";H("resource_error",`${J.tagName} failed to load: ${W}`)}else{H("error",`${Q.message||"Unknown error"} at ${Q.filename||"?"}:${Q.lineno||0}:${Q.colno||0}`)}},true);window.addEventListener("unhandledrejection",(Q)=>{const J=Q.reason;const W=J instanceof Error?`${J.message} ${J.stack}`:String(J);H("error",`Unhandled rejection: ${W}`)});const G=()=>{try{y.postMessage({type:"omelette:height",height:document.documentElement.scrollHeight},"*")}catch{}};if(document.readyState==="complete")G();else window.addEventListener("load",G);if(window.ResizeObserver)new ResizeObserver(G).observe(document.documentElement);const k={};let A=0;window.claude={complete(Q){return new Promise((J,W)=>{if(!j.length){W(new Error("claude.complete: no parent origin"));return}const Z=`c${++A}`;const z=()=>setTimeout(()=>{delete k[Z];W(new Error(`claude.complete: no data for ${S/1000}s`))},S);const V=z();k[Z]={resolve:J,reject:W,text:"",t:V,arm:z};try{for(const L of j){y.postMessage({__om_api:true,id:Z,body:Q},L)}}catch(L){clearTimeout(V);delete k[Z];W(L)}})}};const u={};let Y=0;window.omelette={writeFile:(Q,J)=>new Promise((W,Z)=>{if(!j.length){W();return}const z=`f${++Y}`;const V=setTimeout(()=>{delete u[z];W()},f);u[z]={resolve:W,reject:Z,t:V};try{for(const L of j){y.postMessage({__om_file:true,id:z,op:"write",path:Q,content:J},L)}}catch{clearTimeout(V);delete u[z];W()}})};const U=(Q)=>{try{return JSON.stringify(Q)}catch{return JSON.stringify(String(Q))}};window.addEventListener("message",(Q)=>{if(j.indexOf(Q.origin)<0)return;if(Q.source!==y)return;const J=Q.data;if(!J)return;if(J.type==="omelette-preview-refresh"){if(typeof J.token!=="string"||!/^[0-9a-f.-]+(\.(rc|pr-[0-9]+))?(\.[0-9]+\.[0-9a-f]{16})?$/.test(J.token))return;const z=Math.max(1,Math.floor((J.expiresAt||0)-Date.now()/1000));document.cookie="__Host-omelette-preview="+J.token+"; Path=/; Secure; SameSite=None; Partitioned; Max-Age="+z;return}if(J.__om_file_r){const z=u[J.id];if(!z)return;clearTimeout(z.t);delete u[J.id];if(J.ok)z.resolve();else z.reject(new Error(J.error||"write failed"));return}if(J.__om_api_r){const z=k[J.id];if(!z)return;if(J.error!=null){clearTimeout(z.t);delete k[J.id];z.reject(new Error(J.error));return}if(J.chunk!=null){clearTimeout(z.t);z.t=z.arm();z.text+=J.chunk;return}if(J.done){clearTimeout(z.t);delete k[J.id];z.resolve(J.text!=null?J.text:z.text);return}return}if(!J.__om_eval)return;const W=J;const Z=(z)=>{Q.source.postMessage({...z,__om_eval_r:1,id:W.id},Q.origin)};try{const z=(0,eval)(W.code);if(z&&typeof z.then==="function"){z.then((V)=>Z({ok:1,v:U(V)}),(V)=>Z({ok:0,e:String(V)}))}else{Z({ok:1,v:U(z)})}}catch(z){Z({ok:0,e:String(z)})}})}})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{--bg:#F6ECEC;--surface:#FCF5F3;--ink:#2A1A20;--sub:#8C7077;--line:#EAD8D7;--acc:#8E3B5C;--acc2:#5E2740;--gold:#C49A5E;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{background:var(--bg);color:var(--ink);font-family:'Zen Kaku Gothic New',sans-serif;line-height:1.95;font-size:16px;overflow-x:hidden;}
+  a{color:inherit;text-decoration:none;}img{max-width:100%;display:block;}
+  .cg{font-family:'Cormorant Garamond',serif;}
+  .jo{font-family:'Jost',sans-serif;letter-spacing:.34em;text-transform:uppercase;}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 24px;}
+  .reveal{animation:rise both;animation-timeline:view();animation-range:entry 2% cover 30%;}
+  @keyframes rise{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:none;}}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:20px 26px;transition:background .5s,padding .5s,box-shadow .5s;}
+  .nav.solid{background:rgba(246,236,236,.92);backdrop-filter:blur(10px);padding:13px 26px;box-shadow:0 1px 0 var(--line);}
+  .brand{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.85rem;letter-spacing:.04em;line-height:1;}
+  .brand small{display:block;font-family:'Jost',sans-serif;font-size:.5rem;letter-spacing:.42em;color:var(--sub);margin-top:1px;text-transform:uppercase;}
+  .nav-links{display:none;gap:32px;align-items:center;}
+  .nav-links a{font-family:'Jost',sans-serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;position:relative;padding:4px 0;}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--acc);transition:width .3s;}
+  .nav-links a:hover::after{width:100%;}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#fff;padding:15px 30px;border-radius:999px;font-family:'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;border:none;cursor:pointer;transition:transform .2s,background .2s;}
+  .btn:hover{transform:translateY(-2px);background:var(--acc2);}
+  .btn.line{background:transparent;color:var(--ink);border:1px solid var(--ink);}
+  .btn.line:hover{background:var(--ink);color:var(--bg);}
+  .menu-btn{display:grid;gap:5px;background:none;border:none;cursor:pointer;padding:8px;}
+  .menu-btn span{width:24px;height:1.5px;background:var(--ink);transition:.3s;}
+  .menu-btn.x span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+  .menu-btn.x span:nth-child(2){opacity:0;}
+  .menu-btn.x span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+  .drawer{position:fixed;inset:0;z-index:49;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;opacity:0;pointer-events:none;transition:opacity .4s;}
+  .drawer.open{opacity:1;pointer-events:auto;}
+  .drawer a{font-family:'Cormorant Garamond',serif;font-size:1.9rem;}
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:128px 0 70px;overflow:hidden;}
+  .hero .glow{position:absolute;inset:0;z-index:0;background:radial-gradient(60% 55% at 74% 36%,rgba(142,59,92,.18),transparent 70%),radial-gradient(50% 50% at 20% 80%,rgba(196,154,94,.16),transparent 70%);}
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr;gap:46px;align-items:center;}
+  .et{font-family:'Jost',sans-serif;font-size:.7rem;letter-spacing:.4em;color:var(--acc);text-transform:uppercase;}
+  .hero h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(3.2rem,13vw,6.6rem);line-height:.98;margin:16px 0 0;}
+  .hero h1 em{font-style:italic;color:var(--acc);}
+  .hero p{margin:24px 0 32px;color:var(--sub);max-width:34ch;font-size:1.05rem;}
+  .anim{animation:hr 1.1s cubic-bezier(.16,1,.3,1) both;}
+  @keyframes hr{from{transform:translateY(26px);}to{transform:none;}}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;}
+  .hand{position:relative;aspect-ratio:1/1;display:grid;place-items:center;}
+  .hand .disc{position:absolute;width:78%;height:78%;border-radius:50%;background:radial-gradient(circle at 38% 30%,#FCF5F3,#EAD3D6 60%,#D9B6BE);box-shadow:0 40px 80px rgba(94,39,64,.2),inset 0 2px 20px rgba(255,255,255,.6);}
+  .tips{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:74%;}
+  .tip{aspect-ratio:3/5;border-radius:60% 60% 46% 46%/74% 74% 26% 26%;box-shadow:0 10px 24px rgba(94,39,64,.18),inset 0 -8px 14px rgba(0,0,0,.06),inset 0 6px 10px rgba(255,255,255,.5);animation:fl 5s ease-in-out infinite;}
+  .tip:nth-child(2){animation-delay:.5s;}.tip:nth-child(3){animation-delay:1s;}.tip:nth-child(4){animation-delay:1.5s;}.tip:nth-child(5){animation-delay:2s;}.tip:nth-child(6){animation-delay:2.5s;}
+  @keyframes fl{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+  section{padding:clamp(64px,11vw,128px) 0;}
+  h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(2.1rem,6vw,3.5rem);line-height:1.12;margin:14px 0 0;}
+  h2 em{font-style:italic;color:var(--acc);}
+  .lead{color:var(--sub);max-width:54ch;margin-top:18px;}
+  .concept .wrap{display:grid;grid-template-columns:1fr;gap:42px;align-items:center;}
+  .quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.5rem,4.4vw,2.4rem);line-height:1.5;}
+  .cstats{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:34px;}
+  .cst .v{font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:var(--acc);line-height:1;}
+  .cst .k{font-size:.82rem;color:var(--sub);margin-top:6px;}
+  .gal{background:var(--surface);border-block:1px solid var(--line);}
+  .ggrid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:46px;}
+  .gc{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 18px 40px rgba(94,39,64,.12);transition:transform .4s;}
+  .gc:hover{transform:translateY(-6px);}
+  .gc .lab{position:absolute;left:16px;bottom:14px;z-index:2;color:#fff;}
+  .gc .lab h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.3rem;line-height:1.1;}
+  .gc .lab span{font-family:'Jost',sans-serif;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;opacity:.85;}
+  .gc .veil{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(40,20,28,.5));z-index:1;}
+  .menu .mlist{margin-top:44px;}
+  .mrow{display:flex;align-items:baseline;gap:14px;padding:20px 4px;border-bottom:1px solid var(--line);}
+  .mrow .nm{font-family:'Cormorant Garamond',serif;font-size:1.4rem;white-space:nowrap;}
+  .mrow .ds{color:var(--sub);font-size:.85rem;flex:1;min-width:0;}
+  .mrow .pr{font-family:'Cormorant Garamond',serif;font-size:1.3rem;white-space:nowrap;}
+  .mrow .pr small{font-size:.66rem;color:var(--sub);}
+  .book{background:var(--acc2);color:#F6ECEC;text-align:center;}
+  .book h2{color:#fff;}.book h2 em{color:#E7B7C8;}
+  .info{display:grid;grid-template-columns:1fr;gap:0;max-width:480px;margin:30px auto 0;text-align:left;}
+  .irow{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid rgba(246,236,236,.18);font-size:.94rem;}
+  .irow span:first-child{color:#D8AEBE;font-family:'Jost',sans-serif;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;}
+  footer{padding:54px 0 40px;border-top:1px solid var(--line);}
+  .ft{display:flex;flex-direction:column;gap:20px;justify-content:space-between;}
+  .ft-links{display:flex;gap:22px;flex-wrap:wrap;font-size:.86rem;color:var(--sub);}
+  .ft-bot{margin-top:38px;font-family:'Jost',sans-serif;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sub);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  @media(min-width:820px){
+    .nav-links{display:flex;}.menu-btn,.drawer{display:none;}
+    .hero .wrap{grid-template-columns:1.05fr .95fr;gap:54px;}
+    .concept .wrap{grid-template-columns:1.05fr .95fr;gap:64px;}
+    .ggrid{grid-template-columns:repeat(4,1fr);}
+    .ft{flex-direction:row;align-items:flex-start;}
+  }
+</style>
+</helmet>
+
+<div>
+  <nav class="nav {{ navClass }}">
+    <a href="#top" class="brand cg">Lune<small>Nail Atelier</small></a>
+    <div class="nav-links">
+      <a href="#concept">コンセプト</a><a href="#gallery">デザイン</a><a href="#menu">メニュー</a><a href="#book">ご予約</a>
+    </div>
+    <button type="button" class="menu-btn {{ menuClass }}" aria-label="メニュー" onClick="{{ toggleMenu }}"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="drawer {{ drawerClass }}">
+    <a href="#concept" onClick="{{ closeMenu }}">コンセプト</a><a href="#gallery" onClick="{{ closeMenu }}">デザイン</a><a href="#menu" onClick="{{ closeMenu }}">メニュー</a><a href="#book" onClick="{{ closeMenu }}">ご予約</a>
+  </div>
+
+  <header class="hero" id="top">
+    <div class="glow"></div>
+    <div class="wrap">
+      <div>
+        <div class="et anim" style="animation-delay:.05s;">Aoyama · Tokyo</div>
+        <h1 class="anim" style="animation-delay:.16s;">指先に、<br><em>静かな満月</em>を。</h1>
+        <p class="anim" style="animation-delay:.34s;">完全予約制・マンツーマンのプライベートネイルサロン。一人の爪に向き合い、一点もののアートを描きます。</p>
+        <div class="hero-cta anim" style="animation-delay:.5s;">
+          <a href="#book" class="btn">ご予約はこちら</a>
+          <a href="#gallery" class="btn line">デザインを見る</a>
+        </div>
+      </div>
+      <div class="hand anim" style="animation-delay:.4s;">
+        <div class="disc"></div>
+        <div class="tips">
+          <sc-for list="{{ tips }}" as="t" hint-placeholder-count="6"><div class="tip" style="background:{{ t }}"></div></sc-for>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="concept" class="concept">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="et">Concept</div>
+        <h2 class="cg">爪は、<em>いちばん小さな</em>キャンバス。</h2>
+        <p class="quote cg" style="margin-top:20px;">「派手さではなく、<br>ふとした瞬間に見惚れる繊細さを。」</p>
+        <p class="lead">流行のデザインをなぞるのではなく、その日の装い・肌・気分から色を起こします。爪のかたちを整える基礎ケアを何より大切に。健やかさの上にだけ、美しさは続きます。</p>
+        <div class="cstats">
+          <div class="cst reveal"><div class="v cg">1日4組</div><div class="k">完全予約・貸切制</div></div>
+          <div class="cst reveal"><div class="v cg">90分〜</div><div class="k">じっくり向き合う施術</div></div>
+        </div>
+      </div>
+      <div class="reveal hand" style="aspect-ratio:auto;">
+        <div style="width:100%;aspect-ratio:4/5;border-radius:18px;background:radial-gradient(70% 60% at 40% 30%,#FCF5F3,#E9CFD3 70%,#C99FAA);box-shadow:0 30px 70px rgba(94,39,64,.18);display:grid;place-items:center;">
+          <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(2rem,7vw,3.4rem);color:var(--acc2);text-align:center;line-height:1.2;">depuis<br>2018</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="gal">
+    <div class="wrap">
+      <div class="reveal"><div class="et">Design</div><h2 class="cg">この季節の、ひとしずく。</h2><p class="lead">毎月入れ替わるアートサンプル。お持ち込みのイメージからのオーダーも承ります。</p></div>
+      <div class="ggrid">
+        <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="4">
+          <div class="gc reveal" style="background:{{ g.bg }}"><div class="veil"></div><div class="lab"><span>{{ g.en }}</span><h3 class="cg">{{ g.jp }}</h3></div></div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="menu">
+    <div class="wrap">
+      <div class="reveal"><div class="et">Menu</div><h2 class="cg">メニュー</h2><p class="lead">すべて税込・ケア込み。オフは自店・他店問わず一律料金です。</p></div>
+      <div class="mlist">
+        <sc-for list="{{ menu }}" as="m" hint-placeholder-count="5">
+          <div class="mrow reveal"><span class="nm cg">{{ m.name }}</span><span class="ds">{{ m.desc }}</span><span class="pr cg">¥{{ m.price }}<small>{{ m.suffix }}</small></span></div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" class="book">
+    <div class="wrap reveal">
+      <div class="et" style="color:#E7B7C8;">Reservation</div>
+      <h2 class="cg">次の指先を、<br><em>ご一緒に</em>。</h2>
+      <p class="lead" style="color:rgba(246,236,236,.8);margin:18px auto 0;max-width:42ch;">ご予約はオンライン・各SNSのDMから。爪のお悩み相談だけでもお気軽に。</p>
+      <div class="info">
+        <div class="irow"><span>所在地</span><span>港区南青山4-XX-X 3F</span></div>
+        <div class="irow"><span>営業時間</span><span>10:00 – 19:00（最終受付 17:00）</span></div>
+        <div class="irow"><span>定休日</span><span>月曜・火曜</span></div>
+        <div class="irow"><span>最寄</span><span>表参道駅 徒歩5分</span></div>
+        <div class="irow"><span>ご予約</span><span>03-XXXX-XXXX</span></div>
+      </div>
+      <div style="margin-top:34px;"><a href="#" class="btn" style="background:#F6ECEC;color:var(--acc2);">オンライン予約へ</a></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="ft">
+        <div><div class="brand cg">Lune<small>Nail Atelier</small></div><p style="color:var(--sub);font-size:.86rem;margin-top:12px;max-width:28ch;">南青山のプライベートネイルアトリエ。指先に、静かな満月を。</p></div>
+        <div class="ft-links"><a href="#concept">コンセプト</a><a href="#gallery">デザイン</a><a href="#menu">メニュー</a><a href="#book">ご予約</a></div>
+      </div>
+      <div class="ft-bot"><span>© 2026 Lune Nail Atelier</span><span>Instagram · LINE</span></div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { scrolled:false, menu:false };
+  tips = [
+    'radial-gradient(circle at 38% 28%,#FBEFF1,#E7C2CB)',
+    'radial-gradient(circle at 38% 28%,#F4D9D2,#C98E86)',
+    'linear-gradient(160deg,#8E3B5C,#5E2740)',
+    'radial-gradient(circle at 38% 28%,#F0E2C4,#C49A5E)',
+    'radial-gradient(circle at 38% 28%,#EAD9E2,#A878A0)',
+    'radial-gradient(circle at 38% 28%,#FCF5F3,#D9B6BE)',
+  ];
+  gallery = [
+    { jp:'月白マグネット', en:'Moon White', bg:'radial-gradient(70% 60% at 38% 30%,#F3E7EA,#C9A6B0 75%,#8E3B5C)' },
+    { jp:'金箔の一筆', en:'Gold Leaf', bg:'radial-gradient(70% 60% at 40% 28%,#F4E6C6,#C49A5E 78%,#7A5A2E)' },
+    { jp:'透ける桜', en:'Sheer Sakura', bg:'radial-gradient(70% 60% at 40% 30%,#FCEFF1,#EBC3CD 80%,#C98AA0)' },
+    { jp:'夜のベリー', en:'Night Berry', bg:'radial-gradient(70% 60% at 42% 30%,#6E2A48,#3A1628 90%)' },
+  ];
+  menu = [
+    { name:'ワンカラー', desc:'ベースケア+お好きな1色（オフ込み）', price:'6,600', suffix:'' },
+    { name:'ニュアンスアート', desc:'マグネット・ミラー・ぼかしなど2本まで', price:'8,800', suffix:'〜' },
+    { name:'フルアートコース', desc:'10本オーダーメイドデザイン', price:'12,100', suffix:'〜' },
+    { name:'フットネイル', desc:'角質ケア+カラー＋保湿トリートメント', price:'9,900', suffix:'' },
+    { name:'パラフィンケア', desc:'手指の集中保湿・血行促進の15分', price:'2,200', suffix:'' },
+  ];
+  componentDidMount(){ this._sc=()=>{ const s=(window.scrollY||0)>40; if(s!==this.state.scrolled) this.setState({scrolled:s}); }; window.addEventListener('scroll',this._sc,{passive:true}); }
+  componentWillUnmount(){ window.removeEventListener('scroll',this._sc); }
+  toggleMenu = () => this.setState(s=>({menu:!s.menu}));
+  closeMenu = () => this.setState({menu:false});
+  renderVals(){ return { tips:this.tips, gallery:this.gallery, menu:this.menu, navClass:this.state.scrolled?'solid':'', menuClass:this.state.menu?'x':'', drawerClass:this.state.menu?'open':'', toggleMenu:this.toggleMenu, closeMenu:this.closeMenu }; }
+}
+</script>
+</body>
+</html>

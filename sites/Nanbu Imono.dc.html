@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style data-omelette-injected>html,body{background:transparent}</style><script data-omelette-injected>(()=>{var j=[];var x=false;var S=30000;var f=3000;document.addEventListener("DOMContentLoaded",()=>{const H=window.Babel;const G="om-src-id";if(H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[G])){H.registerPlugin(G,({types:Y})=>({visitor:{JSXOpeningElement(U,Q){const J=U.node;if(J.name&&J.name.type==="JSXMemberExpression")return;for(let V=0;V<J.attributes.length;V++){const L=J.attributes[V];if(L.type==="JSXAttribute"&&L.name&&L.name.name==="data-om-id")return}const W=Q.file&&Q.file.opts&&Q.file.opts.filename||"?";const Z=J.loc&&J.loc.start;const z=`jsx:${W}:${J.start??0}:${Z?Z.line:0}:${Z?Z.column+1:0}`;J.attributes.push(Y.jsxAttribute(Y.jsxIdentifier("data-om-id"),Y.stringLiteral(z)))}}}))}const k="om-text-extract";let A=false;if(x&&H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[k])){const Y=window.React;if(Y&&Y.useSyncExternalStore&&Y.createElement){A=true;const U={};const Q=new Set;let J=0;window.__omTextO=U;window.__omTextSet=(z)=>{for(const V in z){const L=z[V];if(L==null)delete U[V];else U[V]=L}J++;Q.forEach((V)=>V())};const W=(z)=>{Q.add(z);return()=>Q.delete(z)};const Z=()=>J;window.__OmT=function z(V){Y.useSyncExternalStore(W,Z,Z);return Y.createElement("span",{"data-om-text":V.i,className:"__om-t"},V.i in U?U[V.i]:V.children)};H.registerPlugin(k,({types:z})=>{const V={style:1,script:1,noscript:1,textarea:1,title:1,option:1,text:1,tspan:1,textPath:1};const L={placeholder:1,alt:1,title:1,label:1,"aria-label":1,"aria-description":1,"aria-placeholder":1};const _=($,C)=>z.logicalExpression("??",z.memberExpression(z.logicalExpression("||",z.memberExpression(z.identifier("window"),z.identifier("__omTextO")),z.objectExpression([])),z.stringLiteral($),true),C);const E=($)=>$.file&&$.file.opts&&$.file.opts.filename||"?";const B=($)=>$.file&&$.file.code||"";const b=($,C)=>{const X=(F)=>F&&F.start!=null&&F.end!=null&&(F.type==="StringLiteral"||F.type==="TemplateLiteral"&&F.expressions.length===0)?[F.start,F.end]:null;const N=X(C);if(N)return N;if(C&&C.type==="Identifier"){const F=$.scope.getBinding(C.name);if(F&&F.constant&&F.path.node.type==="VariableDeclarator"){return X(F.path.node.init)}}return null};const M=($,C,X)=>{const N=$.node;let F=false;const w=(K,q)=>{F=true;return z.jsxElement(z.jsxOpeningElement(z.jsxIdentifier("__OmT"),[z.jsxAttribute(z.jsxIdentifier("i"),z.stringLiteral(K))],false),z.jsxClosingElement(z.jsxIdentifier("__OmT")),[q],false)};const D=N.children.map((K)=>{if(K.type==="JSXText"){if(K.start==null||K.end==null)return K;const q=X.slice(K.start,K.end);const R=q.length-q.trimStart().length;const m=q.length-q.trimEnd().length;if(R+m>=q.length)return K;return w(`txt:${C}:${K.start+R}:${K.end-m}`,K)}if(K.type==="JSXExpressionContainer"){const q=b($,K.expression);if(q)return w(`str:${C}:${q[0]}:${q[1]}`,K)}return K});if(F)N.children=D};return{visitor:{JSXOpeningElement($,C){const X=$.node;const N=E(C);const F={};for(let w=0;w<X.attributes.length;w++){const D=X.attributes[w];if(D.type!=="JSXAttribute"||!D.name)continue;const K=D.name.name;if(!L[K])continue;if(!D.value||D.value.type!=="StringLiteral")continue;if(D.value.start==null||D.value.end==null)continue;const q=`txt:${N}:${D.value.start}:${D.value.end}`;F[K]=q;D.value=z.jsxExpressionContainer(_(q,z.stringLiteral(D.value.value)))}if(Object.keys(F).length){X.attributes.push(z.jsxAttribute(z.jsxIdentifier("data-om-text-attrs"),z.stringLiteral(JSON.stringify(F))))}},JSXElement($,C){const X=$.node.openingElement;const N=X&&X.name&&X.name.name;if(N==="__OmT")return;if(typeof N==="string"&&V[N])return;M($,E(C),B(C))},JSXFragment($,C){M($,E(C),B(C))}}}})}}const u=A?["transform-react-jsx-source",G,k]:["transform-react-jsx-source",G];document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((Y,U)=>{const Q=Y.getAttribute("data-plugins")||"";const J=u.filter((W)=>Q.indexOf(W)<0);if(J.length){Y.setAttribute("data-plugins",Q?`${Q},${J.join(",")}`:J.join(","))}if(!Y.hasAttribute("data-filename")){Y.setAttribute("data-filename",Y.getAttribute("src")||`inline-${U}`)}})});var y=window.parent;if(y&&y!==window){const H=(Q,J)=>{try{y.postMessage({__omelette_log:true,type:Q,data:J},"*")}catch{}};["log","warn","error"].forEach((Q)=>{const J=console[Q];console[Q]=(...W)=>{const Z=W.map((z)=>{try{return typeof z==="object"?JSON.stringify(z):String(z)}catch{try{return String(z)}catch{return"[unstringifiable]"}}}).join(" ");H(Q,Z);J.apply(console,W)}});window.addEventListener("error",(Q)=>{const J=Q.target;if(J&&J!==window&&J.tagName){const W=J.src||J.href||"";H("resource_error",`${J.tagName} failed to load: ${W}`)}else{H("error",`${Q.message||"Unknown error"} at ${Q.filename||"?"}:${Q.lineno||0}:${Q.colno||0}`)}},true);window.addEventListener("unhandledrejection",(Q)=>{const J=Q.reason;const W=J instanceof Error?`${J.message} ${J.stack}`:String(J);H("error",`Unhandled rejection: ${W}`)});const G=()=>{try{y.postMessage({type:"omelette:height",height:document.documentElement.scrollHeight},"*")}catch{}};if(document.readyState==="complete")G();else window.addEventListener("load",G);if(window.ResizeObserver)new ResizeObserver(G).observe(document.documentElement);const k={};let A=0;window.claude={complete(Q){return new Promise((J,W)=>{if(!j.length){W(new Error("claude.complete: no parent origin"));return}const Z=`c${++A}`;const z=()=>setTimeout(()=>{delete k[Z];W(new Error(`claude.complete: no data for ${S/1000}s`))},S);const V=z();k[Z]={resolve:J,reject:W,text:"",t:V,arm:z};try{for(const L of j){y.postMessage({__om_api:true,id:Z,body:Q},L)}}catch(L){clearTimeout(V);delete k[Z];W(L)}})}};const u={};let Y=0;window.omelette={writeFile:(Q,J)=>new Promise((W,Z)=>{if(!j.length){W();return}const z=`f${++Y}`;const V=setTimeout(()=>{delete u[z];W()},f);u[z]={resolve:W,reject:Z,t:V};try{for(const L of j){y.postMessage({__om_file:true,id:z,op:"write",path:Q,content:J},L)}}catch{clearTimeout(V);delete u[z];W()}})};const U=(Q)=>{try{return JSON.stringify(Q)}catch{return JSON.stringify(String(Q))}};window.addEventListener("message",(Q)=>{if(j.indexOf(Q.origin)<0)return;if(Q.source!==y)return;const J=Q.data;if(!J)return;if(J.type==="omelette-preview-refresh"){if(typeof J.token!=="string"||!/^[0-9a-f.-]+(\.(rc|pr-[0-9]+))?(\.[0-9]+\.[0-9a-f]{16})?$/.test(J.token))return;const z=Math.max(1,Math.floor((J.expiresAt||0)-Date.now()/1000));document.cookie="__Host-omelette-preview="+J.token+"; Path=/; Secure; SameSite=None; Partitioned; Max-Age="+z;return}if(J.__om_file_r){const z=u[J.id];if(!z)return;clearTimeout(z.t);delete u[J.id];if(J.ok)z.resolve();else z.reject(new Error(J.error||"write failed"));return}if(J.__om_api_r){const z=k[J.id];if(!z)return;if(J.error!=null){clearTimeout(z.t);delete k[J.id];z.reject(new Error(J.error));return}if(J.chunk!=null){clearTimeout(z.t);z.t=z.arm();z.text+=J.chunk;return}if(J.done){clearTimeout(z.t);delete k[J.id];z.resolve(J.text!=null?J.text:z.text);return}return}if(!J.__om_eval)return;const W=J;const Z=(z)=>{Q.source.postMessage({...z,__om_eval_r:1,id:W.id},Q.origin)};try{const z=(0,eval)(W.code);if(z&&typeof z.then==="function"){z.then((V)=>Z({ok:1,v:U(V)}),(V)=>Z({ok:0,e:String(V)}))}else{Z({ok:1,v:U(z)})}}catch(z){Z({ok:0,e:String(z)})}})}})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#15130F;--surface:#1F1B15;--ink:#ECE4D6;--sub:#9C9081;--line:#31291F;--molten:#E26A1C;--molten2:#F59A3C;--iron:#5E6B74;--iron2:#8696A0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:'Zen Kaku Gothic New',sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px;overflow-x:hidden}
+  .mc{font-family:'Zen Old Mincho',serif}
+  a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 24px}
+  .reveal{animation:rise both;animation-timeline:view();animation-range:entry 2% cover 32%}
+  @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 24px;transition:background .4s,padding .4s,box-shadow .4s}
+  .nav.solid{background:rgba(21,19,15,.92);backdrop-filter:blur(10px);padding:12px 24px;box-shadow:0 1px 0 var(--line)}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand .mk{width:42px;height:42px;background:#0E0C09;color:var(--molten2);display:grid;place-items:center;font-family:'Zen Old Mincho',serif;font-weight:900;font-size:1.2rem;border:1px solid var(--line)}
+  .brand .tx{font-family:'Zen Old Mincho',serif;font-weight:700;font-size:1.2rem;letter-spacing:.14em;white-space:nowrap}
+  .brand .tx small{display:block;font-family:'Zen Kaku Gothic New';font-size:.52rem;letter-spacing:.3em;color:var(--sub);font-weight:500}
+  .nav-links{display:none;gap:28px;align-items:center}
+  .nav-links a{font-family:'Zen Old Mincho',serif;font-size:.94rem;letter-spacing:.05em;white-space:nowrap}.nav-links a:hover{color:var(--molten2)}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--molten);color:#170E06;border:none;cursor:pointer;font-family:'Zen Old Mincho',serif;font-weight:700;font-size:.96rem;letter-spacing:.04em;padding:15px 30px;border-radius:2px;transition:background .3s,transform .3s}
+  .btn:hover{background:var(--molten2);transform:translateY(-2px)}
+  .btn.line{background:transparent;color:var(--iron2);border:1px solid var(--iron)}.btn.line:hover{border-color:var(--molten2);color:var(--molten2)}
+  .menu-btn{display:grid;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+  .menu-btn span{width:24px;height:2px;background:var(--ink);transition:.3s}
+  .menu-btn.x span:nth-child(1){transform:translateY(7px) rotate(45deg)}.menu-btn.x span:nth-child(2){opacity:0}.menu-btn.x span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .drawer{position:fixed;inset:0;z-index:49;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;opacity:0;pointer-events:none;transition:opacity .4s}
+  .drawer.open{opacity:1;pointer-events:auto}.drawer a{font-family:'Zen Old Mincho',serif;font-size:1.6rem}
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:124px 0 80px;overflow:hidden;background:radial-gradient(80% 70% at 74% 64%,#3A1E0C,#15130F)}
+  .pour{position:absolute;right:18vw;top:0;width:6px;height:54%;background:linear-gradient(var(--molten2),var(--molten));box-shadow:0 0 24px 6px rgba(226,106,28,.4);z-index:0}
+  .pool{position:absolute;right:13vw;top:52%;width:160px;height:40px;border-radius:50%;background:radial-gradient(circle,var(--molten2),var(--molten) 50%,#7A2E0C 80%);filter:blur(2px);box-shadow:0 0 50px 20px rgba(226,106,28,.35);z-index:0;animation:pulse 3s ease-in-out infinite}
+  .sparks{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .sparks i{position:absolute;right:21vw;top:52%;width:3px;height:3px;border-radius:50%;background:var(--molten2);box-shadow:0 0 6px 2px rgba(245,154,60,.6);animation:spark var(--d) ease-out infinite;opacity:0}
+  .hero .wrap{position:relative;z-index:3}
+  .kick{font-family:'Zen Old Mincho',serif;font-size:.84rem;letter-spacing:.3em;color:var(--molten2)}
+  h1{font-family:'Zen Old Mincho',serif;font-weight:900;font-size:clamp(2.8rem,9vw,5.6rem);line-height:1.18;letter-spacing:.04em;margin:18px 0 0}
+  h1 em{font-style:normal;background:linear-gradient(135deg,var(--molten2),var(--molten));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--sub);max-width:30ch;margin:24px 0 32px;font-size:1.05rem}
+  .hero-cta{display:flex;gap:13px;flex-wrap:wrap}
+  .anim{animation:heroRise 1s cubic-bezier(.16,1,.3,1) both}
+  @keyframes heroRise{from{transform:translateY(26px)}to{transform:none}}
+  section{padding:clamp(64px,10vw,116px) 0}
+  .ey{font-family:'Zen Old Mincho',serif;font-size:.78rem;letter-spacing:.24em;color:var(--molten2)}
+  h2{font-family:'Zen Old Mincho',serif;font-weight:700;font-size:clamp(1.8rem,5.5vw,3rem);line-height:1.32;margin:10px 0 0;letter-spacing:.04em}
+  .lead{color:var(--sub);max-width:54ch;margin-top:14px}
+  .prods{display:grid;grid-template-columns:1fr;gap:18px;margin-top:46px}
+  .pc{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:26px;border-top:3px solid var(--molten);transition:transform .3s,box-shadow .3s}
+  .pc:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+  .pc h3{font-family:'Zen Old Mincho',serif;font-weight:700;font-size:1.3rem;margin-bottom:8px}
+  .pc p{color:var(--sub);font-size:.92rem}
+  .pc .meta{margin-top:14px;font-family:'Zen Old Mincho',serif;color:var(--iron2);font-size:.84rem;letter-spacing:.06em}
+  .flow{background:var(--surface);border-block:1px solid var(--line)}
+  .fgrid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:42px}
+  .fc{border:1px solid var(--line);border-radius:3px;padding:26px;background:rgba(226,106,28,.04)}
+  .fc .no{font-family:'Zen Old Mincho',serif;font-weight:900;font-size:1.8rem;color:var(--molten)}
+  .fc h3{font-family:'Zen Old Mincho',serif;font-weight:700;font-size:1.2rem;margin:6px 0 8px;color:var(--ink)}
+  .fc p{color:var(--sub);font-size:.9rem}
+  .shop .irow{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .shop .irow span:first-child{font-family:'Zen Old Mincho',serif;color:var(--sub);font-size:.84rem;letter-spacing:.08em}
+  .cta{text-align:center}
+  .cta .box{background:linear-gradient(150deg,#3A1E0C,#1A1109);border:1px solid var(--line);border-radius:4px;padding:clamp(40px,7vw,72px) 26px}
+  .cta .ey{color:var(--molten2)}.cta p{color:var(--sub);margin:14px auto 26px;max-width:38ch}
+  footer{padding:50px 0 38px;border-top:1px solid var(--line)}
+  .ft{display:flex;flex-direction:column;gap:18px;justify-content:space-between}
+  .fl{display:flex;gap:20px;flex-wrap:wrap;font-size:.88rem;color:var(--sub)}
+  .copy{margin-top:34px;font-family:'Zen Old Mincho',serif;font-size:.8rem;color:var(--sub);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  @keyframes pulse{0%,100%{opacity:.8;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+  @keyframes spark{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(calc(var(--x,30px)),-160px);opacity:0}}
+  @media(min-width:680px){.prods{grid-template-columns:repeat(2,1fr)}.fgrid{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:760px){.shop .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.ft{flex-direction:row;align-items:flex-start}}
+  @media(min-width:860px){.nav-links{display:flex}.menu-btn,.drawer{display:none}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important}.reveal{opacity:1;transform:none}.sparks,.pool{animation:none}.sparks{display:none}}
+</style>
+</helmet>
+
+<div>
+  <nav class="nav {{ navClass }}">
+    <a href="#top" class="brand"><span class="mk">鋳</span><span class="tx">南部鉄器 鋳幸<small>CHUKO FOUNDRY</small></span></a>
+    <div class="nav-links">
+      <a href="#products">製品</a><a href="#flow">鋳造の工程</a><a href="#company">工房</a><a href="#company">OEM</a>
+    </div>
+    <button type="button" class="menu-btn {{ menuClass }}" aria-label="メニュー" onClick="{{ toggleMenu }}"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="drawer {{ drawerClass }}"><a href="#products" onClick="{{ closeMenu }}">製品</a><a href="#flow" onClick="{{ closeMenu }}">鋳造の工程</a><a href="#company" onClick="{{ closeMenu }}">工房</a></div>
+
+  <header class="hero" id="top">
+    <div class="pour" aria-hidden="true"></div>
+    <div class="pool" aria-hidden="true"></div>
+    <div class="sparks" aria-hidden="true"><i style="--x:-30px;--d:2.4s"></i><i style="--x:24px;--d:3s;animation-delay:-1s"></i><i style="--x:-12px;--d:2.7s;animation-delay:-1.8s"></i><i style="--x:36px;--d:3.2s;animation-delay:-.6s"></i></div>
+    <div class="wrap">
+      <div class="kick anim" style="animation-delay:.05s">岩手・水沢　創業明治三十九年</div>
+      <h1 class="mc anim" style="animation-delay:.18s">千四百度の、<br><em>手仕事</em>。</h1>
+      <p class="anim" style="animation-delay:.34s">砂で型をつくり、溶けた鉄を流す。四百年続く南部鉄器の技で、一生使える鉄瓶と鍋を鋳造します。</p>
+      <div class="hero-cta anim" style="animation-delay:.5s">
+        <a href="#products" class="btn">製品を見る <span>→</span></a>
+        <a href="#company" class="btn line">OEM・別注のご相談</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="products">
+    <div class="wrap">
+      <div class="reveal"><div class="ey">製品</div><h2 class="mc">鉄が、暮らしになる。</h2><p class="lead">伝統の鉄瓶から、現代の食卓に合う調理器具まで。すべて水沢の工房で一点ずつ鋳造しています。</p></div>
+      <div class="prods">
+        <div class="pc reveal"><h3 class="mc">鉄瓶「霰（あられ）」</h3><p>表面に霰模様を施した定番。沸かした湯はまろやかで、鉄分も補えます。</p><div class="meta mc">容量1.2L ／ 直火・IH対応</div></div>
+        <div class="pc reveal"><h3 class="mc">すき焼き鍋</h3><p>蓄熱性に優れた厚手の鋳鉄。食卓でじっくり、冷めにくく。</p><div class="meta mc">直径26cm ／ 木台付</div></div>
+        <div class="pc reveal"><h3 class="mc">フライパン 一枚もの</h3><p>取っ手まで一体で鋳込んだ無垢の鉄。使い込むほど油がなじみます。</p><div class="meta mc">直径20cm ／ 約1.1kg</div></div>
+        <div class="pc reveal"><h3 class="mc">文鎮・インテリア小物</h3><p>鉄肌の質感を生かした、現代デザインの別注も承ります。</p><div class="meta mc">デザイナー協業 ／ 小ロット可</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="flow" class="flow">
+    <div class="wrap">
+      <div class="reveal"><div class="ey">鋳造の工程</div><h2 class="mc">型に、火を流し込む。</h2><p class="lead">機械化できない工程が、いまも手に残っています。型づくりから仕上げまで、約一週間。</p></div>
+      <div class="fgrid">
+        <div class="fc reveal"><div class="no mc">壱</div><h3 class="mc">鋳型づくり</h3><p>砂と粘土を突き固め、文様の押し型を一つずつ。型の出来が製品を決めます。</p></div>
+        <div class="fc reveal"><div class="no mc">弐</div><h3 class="mc">溶解・鋳込み</h3><p>1400度に溶けた鉄を、息を合わせて一気に流す。気泡を残さぬ呼吸が要です。</p></div>
+        <div class="fc reveal"><div class="no mc">参</div><h3 class="mc">仕上げ・着色</h3><p>型から外し、研ぎ、漆と鉄漿（おはぐろ）で着色。錆びにくい黒い肌に育てます。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="company" class="shop">
+    <div class="wrap">
+      <div class="reveal"><div class="ey">工房・会社概要</div><h2 class="mc">水沢の、鋳物の里で。</h2>
+        <div style="margin-top:22px">
+          <div class="irow"><span>商号</span><span>有限会社 鋳幸 南部鉄器製作所</span></div>
+          <div class="irow"><span>創業</span><span>明治39年（1906年）</span></div>
+          <div class="irow"><span>所在地</span><span>岩手県奥州市水沢羽田町XX</span></div>
+          <div class="irow"><span>事業</span><span>南部鉄器の製造販売・OEM・別注鋳造</span></div>
+          <div class="irow"><span>受賞</span><span>伝統的工芸品 指定 / グッドデザイン賞</span></div>
+        </div>
+      </div>
+      <div class="reveal" style="background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:30px">
+        <div class="ey">五代目より</div>
+        <p class="mc" style="font-size:1.26rem;line-height:1.9;margin:12px 0 12px;color:var(--ink)">「鉄は、正直だ。<br>手を抜けば、肌に出る。」</p>
+        <p style="color:var(--sub);font-size:.92rem">五代目当主　鋳元 幸太郎（いもと こうたろう）／ 伝統工芸士。海外ブランドとの協業も多数。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap reveal"><div class="box">
+      <div class="ey">OEM / 別注</div>
+      <h2 class="mc">その鉄、<br>一緒に鋳ましょう。</h2>
+      <p>調理器具メーカー様・デザイナー様からのOEM・別注鋳造を承ります。小ロットもご相談ください。</p>
+      <a href="#" class="btn" style="margin-top:4px">お問い合わせ →</a>
+    </div></div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="ft">
+        <div><div class="brand"><span class="mk">鋳</span><span class="tx mc">南部鉄器 鋳幸</span></div><p style="color:var(--sub);font-size:.86rem;margin-top:10px;max-width:30ch">岩手・水沢の南部鉄器鋳造所。四百年の技で、一生ものの鉄瓶と鍋を。</p></div>
+        <nav class="fl"><a href="#products">製品</a><a href="#flow">鋳造の工程</a><a href="#company">工房</a></nav>
+      </div>
+      <div class="copy"><span>© 2026 南部鉄器 鋳幸</span><span>岩手・水沢 ・ 南部鉄器鋳造</span></div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { scrolled:false, menu:false };
+  componentDidMount(){ this._sc=()=>{ const s=(window.scrollY||0)>40; if(s!==this.state.scrolled) this.setState({scrolled:s}); }; window.addEventListener('scroll',this._sc,{passive:true}); }
+  componentWillUnmount(){ window.removeEventListener('scroll',this._sc); }
+  toggleMenu=()=>this.setState(s=>({menu:!s.menu}));
+  closeMenu=()=>this.setState({menu:false});
+  renderVals(){ return { navClass:this.state.scrolled?'solid':'', menuClass:this.state.menu?'x':'', drawerClass:this.state.menu?'open':'', toggleMenu:this.toggleMenu, closeMenu:this.closeMenu }; }
+}
+</script>
+</body>
+</html>

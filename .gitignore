@@ -1,0 +1,14 @@
+# Claude Code local settings (machine/session specific)
+.claude/settings.local.json
+
+# OS / editor cruft
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+*~
+
+# Build/temp artifacts
+catalog-index-design.zip
+*.crdownload

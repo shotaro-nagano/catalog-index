@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style data-omelette-injected>html,body{background:transparent}</style><script data-omelette-injected>(()=>{var j=[];var x=false;var S=30000;var f=3000;document.addEventListener("DOMContentLoaded",()=>{const H=window.Babel;const G="om-src-id";if(H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[G])){H.registerPlugin(G,({types:Y})=>({visitor:{JSXOpeningElement(U,Q){const J=U.node;if(J.name&&J.name.type==="JSXMemberExpression")return;for(let V=0;V<J.attributes.length;V++){const L=J.attributes[V];if(L.type==="JSXAttribute"&&L.name&&L.name.name==="data-om-id")return}const W=Q.file&&Q.file.opts&&Q.file.opts.filename||"?";const Z=J.loc&&J.loc.start;const z=`jsx:${W}:${J.start??0}:${Z?Z.line:0}:${Z?Z.column+1:0}`;J.attributes.push(Y.jsxAttribute(Y.jsxIdentifier("data-om-id"),Y.stringLiteral(z)))}}}))}const k="om-text-extract";let A=false;if(x&&H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[k])){const Y=window.React;if(Y&&Y.useSyncExternalStore&&Y.createElement){A=true;const U={};const Q=new Set;let J=0;window.__omTextO=U;window.__omTextSet=(z)=>{for(const V in z){const L=z[V];if(L==null)delete U[V];else U[V]=L}J++;Q.forEach((V)=>V())};const W=(z)=>{Q.add(z);return()=>Q.delete(z)};const Z=()=>J;window.__OmT=function z(V){Y.useSyncExternalStore(W,Z,Z);return Y.createElement("span",{"data-om-text":V.i,className:"__om-t"},V.i in U?U[V.i]:V.children)};H.registerPlugin(k,({types:z})=>{const V={style:1,script:1,noscript:1,textarea:1,title:1,option:1,text:1,tspan:1,textPath:1};const L={placeholder:1,alt:1,title:1,label:1,"aria-label":1,"aria-description":1,"aria-placeholder":1};const _=($,C)=>z.logicalExpression("??",z.memberExpression(z.logicalExpression("||",z.memberExpression(z.identifier("window"),z.identifier("__omTextO")),z.objectExpression([])),z.stringLiteral($),true),C);const E=($)=>$.file&&$.file.opts&&$.file.opts.filename||"?";const B=($)=>$.file&&$.file.code||"";const b=($,C)=>{const X=(F)=>F&&F.start!=null&&F.end!=null&&(F.type==="StringLiteral"||F.type==="TemplateLiteral"&&F.expressions.length===0)?[F.start,F.end]:null;const N=X(C);if(N)return N;if(C&&C.type==="Identifier"){const F=$.scope.getBinding(C.name);if(F&&F.constant&&F.path.node.type==="VariableDeclarator"){return X(F.path.node.init)}}return null};const M=($,C,X)=>{const N=$.node;let F=false;const w=(K,q)=>{F=true;return z.jsxElement(z.jsxOpeningElement(z.jsxIdentifier("__OmT"),[z.jsxAttribute(z.jsxIdentifier("i"),z.stringLiteral(K))],false),z.jsxClosingElement(z.jsxIdentifier("__OmT")),[q],false)};const D=N.children.map((K)=>{if(K.type==="JSXText"){if(K.start==null||K.end==null)return K;const q=X.slice(K.start,K.end);const R=q.length-q.trimStart().length;const m=q.length-q.trimEnd().length;if(R+m>=q.length)return K;return w(`txt:${C}:${K.start+R}:${K.end-m}`,K)}if(K.type==="JSXExpressionContainer"){const q=b($,K.expression);if(q)return w(`str:${C}:${q[0]}:${q[1]}`,K)}return K});if(F)N.children=D};return{visitor:{JSXOpeningElement($,C){const X=$.node;const N=E(C);const F={};for(let w=0;w<X.attributes.length;w++){const D=X.attributes[w];if(D.type!=="JSXAttribute"||!D.name)continue;const K=D.name.name;if(!L[K])continue;if(!D.value||D.value.type!=="StringLiteral")continue;if(D.value.start==null||D.value.end==null)continue;const q=`txt:${N}:${D.value.start}:${D.value.end}`;F[K]=q;D.value=z.jsxExpressionContainer(_(q,z.stringLiteral(D.value.value)))}if(Object.keys(F).length){X.attributes.push(z.jsxAttribute(z.jsxIdentifier("data-om-text-attrs"),z.stringLiteral(JSON.stringify(F))))}},JSXElement($,C){const X=$.node.openingElement;const N=X&&X.name&&X.name.name;if(N==="__OmT")return;if(typeof N==="string"&&V[N])return;M($,E(C),B(C))},JSXFragment($,C){M($,E(C),B(C))}}}})}}const u=A?["transform-react-jsx-source",G,k]:["transform-react-jsx-source",G];document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((Y,U)=>{const Q=Y.getAttribute("data-plugins")||"";const J=u.filter((W)=>Q.indexOf(W)<0);if(J.length){Y.setAttribute("data-plugins",Q?`${Q},${J.join(",")}`:J.join(","))}if(!Y.hasAttribute("data-filename")){Y.setAttribute("data-filename",Y.getAttribute("src")||`inline-${U}`)}})});var y=window.parent;if(y&&y!==window){const H=(Q,J)=>{try{y.postMessage({__omelette_log:true,type:Q,data:J},"*")}catch{}};["log","warn","error"].forEach((Q)=>{const J=console[Q];console[Q]=(...W)=>{const Z=W.map((z)=>{try{return typeof z==="object"?JSON.stringify(z):String(z)}catch{try{return String(z)}catch{return"[unstringifiable]"}}}).join(" ");H(Q,Z);J.apply(console,W)}});window.addEventListener("error",(Q)=>{const J=Q.target;if(J&&J!==window&&J.tagName){const W=J.src||J.href||"";H("resource_error",`${J.tagName} failed to load: ${W}`)}else{H("error",`${Q.message||"Unknown error"} at ${Q.filename||"?"}:${Q.lineno||0}:${Q.colno||0}`)}},true);window.addEventListener("unhandledrejection",(Q)=>{const J=Q.reason;const W=J instanceof Error?`${J.message} ${J.stack}`:String(J);H("error",`Unhandled rejection: ${W}`)});const G=()=>{try{y.postMessage({type:"omelette:height",height:document.documentElement.scrollHeight},"*")}catch{}};if(document.readyState==="complete")G();else window.addEventListener("load",G);if(window.ResizeObserver)new ResizeObserver(G).observe(document.documentElement);const k={};let A=0;window.claude={complete(Q){return new Promise((J,W)=>{if(!j.length){W(new Error("claude.complete: no parent origin"));return}const Z=`c${++A}`;const z=()=>setTimeout(()=>{delete k[Z];W(new Error(`claude.complete: no data for ${S/1000}s`))},S);const V=z();k[Z]={resolve:J,reject:W,text:"",t:V,arm:z};try{for(const L of j){y.postMessage({__om_api:true,id:Z,body:Q},L)}}catch(L){clearTimeout(V);delete k[Z];W(L)}})}};const u={};let Y=0;window.omelette={writeFile:(Q,J)=>new Promise((W,Z)=>{if(!j.length){W();return}const z=`f${++Y}`;const V=setTimeout(()=>{delete u[z];W()},f);u[z]={resolve:W,reject:Z,t:V};try{for(const L of j){y.postMessage({__om_file:true,id:z,op:"write",path:Q,content:J},L)}}catch{clearTimeout(V);delete u[z];W()}})};const U=(Q)=>{try{return JSON.stringify(Q)}catch{return JSON.stringify(String(Q))}};window.addEventListener("message",(Q)=>{if(j.indexOf(Q.origin)<0)return;if(Q.source!==y)return;const J=Q.data;if(!J)return;if(J.type==="omelette-preview-refresh"){if(typeof J.token!=="string"||!/^[0-9a-f.-]+(\.(rc|pr-[0-9]+))?(\.[0-9]+\.[0-9a-f]{16})?$/.test(J.token))return;const z=Math.max(1,Math.floor((J.expiresAt||0)-Date.now()/1000));document.cookie="__Host-omelette-preview="+J.token+"; Path=/; Secure; SameSite=None; Partitioned; Max-Age="+z;return}if(J.__om_file_r){const z=u[J.id];if(!z)return;clearTimeout(z.t);delete u[J.id];if(J.ok)z.resolve();else z.reject(new Error(J.error||"write failed"));return}if(J.__om_api_r){const z=k[J.id];if(!z)return;if(J.error!=null){clearTimeout(z.t);delete k[J.id];z.reject(new Error(J.error));return}if(J.chunk!=null){clearTimeout(z.t);z.t=z.arm();z.text+=J.chunk;return}if(J.done){clearTimeout(z.t);delete k[J.id];z.resolve(J.text!=null?J.text:z.text);return}return}if(!J.__om_eval)return;const W=J;const Z=(z)=>{Q.source.postMessage({...z,__om_eval_r:1,id:W.id},Q.origin)};try{const z=(0,eval)(W.code);if(z&&typeof z.then==="function"){z.then((V)=>Z({ok:1,v:U(V)}),(V)=>Z({ok:0,e:String(V)}))}else{Z({ok:1,v:U(z)})}}catch(z){Z({ok:0,e:String(z)})}})}})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  @property --bg { syntax:'<color>'; inherits:true; initial-value:#15151A; }
+  @property --surface { syntax:'<color>'; inherits:true; initial-value:#1F1F26; }
+  @property --ink { syntax:'<color>'; inherits:true; initial-value:#F0EEE8; }
+  @property --sub { syntax:'<color>'; inherits:true; initial-value:#A7A39B; }
+  @property --line { syntax:'<color>'; inherits:true; initial-value:#2C2C34; }
+  @property --accent { syntax:'<color>'; inherits:true; initial-value:#C7A24A; }
+  @property --accent-2 { syntax:'<color>'; inherits:true; initial-value:#D9533B; }
+  @property --shadow { syntax:'<color>'; inherits:true; initial-value:rgba(0,0,0,.5); }
+  @keyframes cardIn {
+    0%   { opacity: 0; transform: translateX(var(--enterX,-56px)) translateY(22px) rotate(-2deg) scale(.97); filter: blur(5px); }
+    58%  { opacity: 1; filter: blur(0); }
+    80%  { transform: translateX(0) translateY(-6px) rotate(0) scale(1); }
+    100% { opacity: 1; transform: translateX(0) translateY(0) rotate(0) scale(1); filter: blur(0); }
+  }
+  @keyframes cardFade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes plWipe { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes plRise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes coverDrift {
+    0%   { transform: scale(1.05) translate(0,0); }
+    50%  { transform: scale(1.085) translate(-1.6%,-1.4%); }
+    100% { transform: scale(1.05) translate(0,0); }
+  }
+  @keyframes coverSheen {
+    0%   { transform: translateX(-150%) skewX(-14deg); opacity: 0; }
+    12%  { opacity: .6; }
+    55%  { opacity: 0; }
+    100% { transform: translateX(250%) skewX(-14deg); opacity: 0; }
+  }
+  @keyframes glyphBreath {
+    0%, 100% { transform: translate(-50%,-50%) scale(1); }
+    50%      { transform: translate(-50%,-50%) scale(1.07); }
+  }
+  @keyframes scrollDot {
+    0%   { transform: translateY(-16px); opacity: 0; }
+    25%  { opacity: 1; }
+    75%  { opacity: 1; }
+    100% { transform: translateY(52px); opacity: 0; }
+  }
+  @keyframes topRipple {
+    0%   { transform: scale(1); opacity: .45; }
+    100% { transform: scale(1.55); opacity: 0; }
+  }
+  @keyframes hintIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes topIn { from { opacity: 0; transform: translateY(14px) scale(.9); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</helmet>
+
+<div ref="{{ setRoot }}" style="position:relative; min-height:100vh; background-color:var(--bg); color:var(--ink); font-family:'Zen Kaku Gothic New',sans-serif; overflow-x:clip; --bg:#15151A; --surface:#1F1F26; --ink:#F0EEE8; --sub:#A7A39B; --line:#2C2C34; --accent:#C7A24A; --accent-2:#D9533B; --shadow:rgba(0,0,0,.5); --dur-open:1200ms; --dur-turn:1000ms; --dur-enter:1000ms; --dur-theme:500ms;">
+
+  <sc-if value="{{ paperTexture }}" hint-placeholder-val="{{ true }}">
+    <div aria-hidden="true" style="position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.04; mix-blend-mode:multiply; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;);"></div>
+  </sc-if>
+
+  <!-- ===== CATALOG (rendered behind cover) ===== -->
+  <sc-if value="{{ showCatalog }}" hint-placeholder-val="{{ false }}">
+    <div style="position:relative; z-index:2;">
+
+      <!-- top industry filter -->
+      <div ref="{{ setHeader }}" style="position:sticky; top:0; z-index:50; display:flex; align-items:center; gap:22px; padding:15px 30px; background-color:var(--bg); border-bottom:1px solid var(--line);">
+        <button type="button" onClick="{{ onClose }}" title="表紙へ戻る" aria-label="表紙へ戻る" style="display:flex; align-items:baseline; gap:9px; background:none; border:none; cursor:pointer; padding:2px 2px; white-space:nowrap;">
+          <span style="font-family:'Fraunces',serif; font-weight:600; font-size:1.18rem; letter-spacing:-.01em; color:var(--ink);">Catalog Index</span>
+          <span style="font-family:'Space Mono',monospace; font-size:.62rem; letter-spacing:.14em; color:var(--accent);">索引</span>
+        </button>
+        <div style="width:1px; align-self:stretch; background:var(--line);"></div>
+        <div role="tablist" aria-label="業種フィルター" style="display:flex; align-items:center; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1; -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);">
+          <sc-for list="{{ filters }}" as="f" hint-placeholder-count="6">
+            <button type="button" role="tab" aria-selected="{{ f.active }}" onClick="{{ f.onSelect }}" style="{{ f.style }}">
+              {{ f.label }}
+              <span style="{{ f.underline }}"></span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- right theme rail -->
+      <div role="radiogroup" aria-label="カラーテーマ" style="position:fixed; right:18px; top:50%; transform:translateY(-50%); z-index:60; display:flex; flex-direction:column; gap:16px;">
+        <sc-for list="{{ themeSwatches }}" as="t" hint-placeholder-count="4">
+          <button type="button" role="radio" aria-checked="{{ t.active }}" aria-label="{{ t.label }}テーマ" onClick="{{ t.onSelect }}" onMouseEnter="{{ t.onEnter }}" onMouseLeave="{{ t.onLeave }}" style="background:none; border:none; padding:5px; cursor:pointer; display:flex; align-items:center; justify-content:flex-end; gap:9px;">
+            <span style="{{ t.labelStyle }}">{{ t.label }}</span>
+            <span style="{{ t.dotStyle }}"></span>
+          </button>
+        </sc-for>
+      </div>
+
+      <!-- scroll-down hint (bottom-right) -->
+      <sc-if value="{{ showHint }}" hint-placeholder-val="{{ true }}">
+        <div aria-hidden="true" style="{{ scrollHintStyle }}">
+          <span style="writing-mode:vertical-rl; font-family:'Space Mono',monospace; font-size:.6rem; letter-spacing:.34em; color:var(--sub);">SCROLL</span>
+          <div style="position:relative; width:2px; height:52px; border-radius:2px; background:var(--line); overflow:hidden;">
+            <div style="position:absolute; left:0; top:0; width:2px; height:15px; border-radius:2px; background:var(--accent); box-shadow:0 0 9px var(--accent); animation:scrollDot 1.9s cubic-bezier(0.5,0,0.5,1) infinite;"></div>
+          </div>
+          <span style="font-family:'Space Mono',monospace; font-size:.74rem; color:var(--accent); line-height:1;">↓</span>
+        </div>
+      </sc-if>
+
+      <!-- back-to-top (non-PC) -->
+      <sc-if value="{{ showTop }}" hint-placeholder-val="{{ false }}">
+        <div style="{{ topWrapStyle }}">
+          <div aria-hidden="true" style="position:absolute; inset:0; border-radius:50%; border:1px solid var(--accent); animation:topRipple 2.5s ease-out infinite; pointer-events:none;"></div>
+          <button type="button" onClick="{{ scrollTop }}" aria-label="ページの先頭へ戻る" style="position:relative; width:54px; height:54px; border-radius:50%; border:none; background:var(--surface); cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 12px 30px var(--shadow);">
+            <svg width="54" height="54" viewBox="0 0 54 54" style="position:absolute; inset:0; transform:rotate(-90deg);">
+              <circle cx="27" cy="27" r="24" fill="none" stroke="var(--line)" stroke-width="2"></circle>
+              <circle ref="{{ setRing }}" cx="27" cy="27" r="24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8"></circle>
+            </svg>
+            <span style="position:relative; display:flex; flex-direction:column; align-items:center; gap:1px; color:var(--accent);">
+              <span style="font-size:.82rem; line-height:.7;">↑</span>
+              <span style="font-family:'Space Mono',monospace; font-size:.5rem; letter-spacing:.1em;">TOP</span>
+            </span>
+          </button>
+        </div>
+      </sc-if>
+
+      <!-- main book area -->
+      <div style="max-width:1240px; margin:0 auto; padding:42px 30px 8px;">
+
+        <sc-if value="{{ filteredEmpty }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center; padding:96px 20px 120px;">
+            <div style="font-family:'Shippori Mincho',serif; font-size:1.5rem; color:var(--ink); margin-bottom:12px;">該当するカタログがまだありません。</div>
+            <div style="color:var(--sub); font-size:.95rem; margin-bottom:28px;">ほかの業種を選んでみてください。</div>
+            <button type="button" onClick="{{ onShowAll }}" style="background:var(--accent); color:#fff; border:none; border-radius:999px; padding:12px 26px; font-family:'Zen Kaku Gothic New',sans-serif; font-size:.9rem; font-weight:600; cursor:pointer; box-shadow:0 8px 22px var(--shadow);">すべてを見る</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ hasResults }}" hint-placeholder-val="{{ true }}">
+          <div style="perspective:1800px;">
+            <div ref="{{ setStage }}" onPointerDown="{{ onPointerDown }}" style="position:relative; user-select:none; touch-action:pan-y;">
+              <!-- base layer -->
+              <div style="position:relative; z-index:1; --enterX:{{ enterX }};">
+                <div role="list" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,288px),1fr)); gap:26px;">
+                  <sc-for list="{{ baseCards }}" as="c" hint-placeholder-count="6">
+                    <button type="button" role="listitem" aria-label="{{ c.aria }}" onClick="{{ c.onOpen }}" onMouseEnter="{{ c.onEnter }}" onMouseLeave="{{ c.onLeave }}" onFocus="{{ c.onFocus }}" onBlur="{{ c.onBlur }}" style="{{ c.cardStyle }}">
+                      <div style="{{ c.numStyle }}">{{ c.no }}</div>
+                      <div style="{{ c.coverWrap }}">
+                        <div style="{{ c.coverInner }}">
+                          <div style="{{ c.imgStyle }}"></div>
+                          <div style="{{ c.initial }}">{{ c.initialCh }}</div>
+                        </div>
+                        <div style="{{ c.sheen }}"></div>
+                        <div style="{{ c.coverTag }}">{{ c.tagline }}</div>
+                        <div style="{{ c.dogBack }}"></div>
+                        <div style="{{ c.dogFold }}"></div>
+                        <div style="{{ c.label }}">→ カスタマイズ</div>
+                      </div>
+                      <div style="{{ c.titleStyle }}">{{ c.title }}</div>
+                      <div style="{{ c.tagStyle }}">{{ c.industry }}</div>
+                    </button>
+                  </sc-for>
+                </div>
+              </div>
+              <!-- flipping page -->
+              <sc-if value="{{ flipActive }}" hint-placeholder-val="{{ false }}">
+                <div style="{{ flipStyle }}">
+                  <div style="{{ flipFrontStyle }}">
+                    <div role="list" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,288px),1fr)); gap:26px;">
+                      <sc-for list="{{ flipCards }}" as="c" hint-placeholder-count="6">
+                        <div style="{{ c.cardStyle }}">
+                          <div style="{{ c.numStyle }}">{{ c.no }}</div>
+                          <div style="{{ c.coverWrap }}">
+                            <div style="{{ c.coverInner }}">
+                              <div style="{{ c.imgStyle }}"></div>
+                              <div style="{{ c.initial }}">{{ c.initialCh }}</div>
+                            </div>
+                            <div style="{{ c.coverTag }}">{{ c.tagline }}</div>
+                          </div>
+                          <div style="{{ c.titleStyle }}">{{ c.title }}</div>
+                          <div style="{{ c.tagStyle }}">{{ c.industry }}</div>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                  <div style="{{ flipBackStyle }}"></div>
+                  <div style="{{ flipShadowStyle }}"></div>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+
+          <!-- pager -->
+          <div style="display:flex; align-items:center; justify-content:center; gap:30px; padding:38px 0 64px;">
+            <button type="button" onClick="{{ onPrev }}" style="{{ prevStyle }}">◁ 前へ</button>
+            <div style="display:flex; align-items:center; gap:9px;">
+              <sc-for list="{{ pagerDots }}" as="d" hint-placeholder-count="3">
+                <span style="{{ d.style }}"></span>
+              </sc-for>
+            </div>
+            <div style="font-family:'Space Mono',monospace; font-size:.78rem; letter-spacing:.06em; color:var(--sub); min-width:64px; text-align:center;">P.{{ pageNum }} / {{ pageCount }}</div>
+            <button type="button" onClick="{{ onNext }}" style="{{ nextStyle }}">次へ ▷</button>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== SITE VIEWER (full-screen overlay) ===== -->
+  <div style="{{ siteOverlayStyle }}">
+    <div style="display:flex; flex-direction:column; height:100%;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; padding:11px 16px; border-bottom:1px solid var(--line); background:var(--surface); flex:none;">
+        <button type="button" onClick="{{ closeSite }}" aria-label="一覧へ戻る" style="display:inline-flex; align-items:center; gap:8px; background:none; border:1px solid var(--line); border-radius:999px; cursor:pointer; font-family:'Space Mono',monospace; font-size:.72rem; letter-spacing:.05em; color:var(--ink); padding:9px 15px; white-space:nowrap; flex:none;">◁ 一覧へ</button>
+        <div style="display:flex; flex-direction:column; align-items:center; line-height:1.25; min-width:0; flex:1;">
+          <span style="font-family:'Fraunces',serif; font-weight:600; font-size:.98rem; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%;">{{ siteName }}</span>
+          <span style="font-size:.66rem; color:var(--sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%;">{{ siteTagline }}</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:7px; font-family:'Space Mono',monospace; font-size:.58rem; letter-spacing:.12em; color:var(--sub); flex:none;"><span style="width:8px; height:8px; border-radius:50%; background:var(--accent);"></span><span class="pvlabel">PREVIEW</span></div>
+      </div>
+      <div style="position:relative; flex:1; min-height:0; background:#fff;">
+        <div style="{{ siteSpinnerStyle }}">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:14px;">
+            <div style="width:30px; height:30px; border-radius:50%; border:2px solid var(--line); border-top-color:var(--accent); animation:spin 0.8s linear infinite;"></div>
+            <span style="font-family:'Space Mono',monospace; font-size:.64rem; letter-spacing:.18em; color:var(--sub);">LOADING…</span>
+          </div>
+        </div>
+        <sc-if value="{{ siteCard }}" hint-placeholder-val="{{ false }}">
+          <iframe src="{{ siteSrc }}" title="{{ siteName }}" style="width:100%; height:100%; border:none; display:block;"></iframe>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== COVER OVERLAY (full-bleed editorial) ===== -->
+  <sc-if value="{{ coverShown }}" hint-placeholder-val="{{ true }}">
+    <div style="{{ coverOverlayStyle }}">
+      <div onClick="{{ onOpen }}" style="{{ coverPanelStyle }}">
+        <div aria-hidden="true" style="position:absolute; inset:0; pointer-events:none; opacity:.05; mix-blend-mode:overlay; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;);"></div>
+        <div aria-hidden="true" style="position:absolute; inset:0; pointer-events:none; background:radial-gradient(120% 90% at 18% 12%, transparent 40%, rgba(0,0,0,.28) 100%);"></div>
+        <div aria-hidden="true" style="position:absolute; top:0; bottom:0; right:0; width:clamp(46px,9vw,128px); background:repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 5px); opacity:.55;"></div>
+        <div aria-hidden="true" style="position:absolute; top:0; bottom:0; right:clamp(46px,9vw,128px); width:60px; background:linear-gradient(90deg, transparent, rgba(0,0,0,.22)); pointer-events:none;"></div>
+        <div aria-hidden="true" style="position:absolute; top:22px; left:22px; width:13px; height:13px; border-top:1px solid var(--accent); border-left:1px solid var(--accent); opacity:.5;"></div>
+        <div aria-hidden="true" style="position:absolute; top:22px; right:22px; width:13px; height:13px; border-top:1px solid var(--accent); border-right:1px solid var(--accent); opacity:.5;"></div>
+        <div aria-hidden="true" style="position:absolute; bottom:22px; left:22px; width:13px; height:13px; border-bottom:1px solid var(--accent); border-left:1px solid var(--accent); opacity:.5;"></div>
+        <div aria-hidden="true" style="position:absolute; bottom:22px; right:22px; width:13px; height:13px; border-bottom:1px solid var(--accent); border-right:1px solid var(--accent); opacity:.5;"></div>
+        <div style="position:relative; z-index:3; height:100%; display:flex; flex-direction:column; justify-content:space-between; padding:clamp(34px,6vw,80px) clamp(34px,6.5vw,96px); max-width:min(1500px,100%); margin:0 auto;">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-family:'Space Mono',monospace; font-size:.72rem; letter-spacing:.22em; color:var(--sub);">
+            <span>Nº&nbsp;2026</span>
+            <span style="color:var(--accent);">SHOWCASE&nbsp;—&nbsp;INDEX</span>
+          </div>
+          <div style="margin:auto 0;">
+            <div style="font-family:'Fraunces',serif; font-weight:600; line-height:.86; letter-spacing:-.035em; font-size:clamp(3.4rem,13vw,11rem); color:var(--accent); text-wrap:balance;">Catalog</div>
+            <div style="font-family:'Fraunces',serif; font-weight:500; line-height:.86; letter-spacing:-.035em; font-size:clamp(3.4rem,13vw,11rem); color:transparent; -webkit-text-stroke:1.4px var(--accent); text-stroke:1.4px var(--accent); padding-left:.06em;">Index</div>
+            <div style="display:flex; align-items:center; gap:20px; margin-top:clamp(22px,3vw,42px);">
+              <div style="height:1px; width:clamp(44px,7vw,96px); background:var(--accent); flex:none;"></div>
+              <div style="font-family:'Shippori Mincho',serif; font-size:clamp(1rem,1.6vw,1.35rem); line-height:1.7; color:var(--ink); max-width:30ch;">各業種の実例サイトを、めくって体験する。</div>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap;">
+            <button type="button" onClick="{{ onOpen }}" style="display:inline-flex; align-items:center; gap:14px; background:var(--accent); color:var(--bg); border:none; border-radius:2px; padding:16px 28px; font-family:'Zen Kaku Gothic New',sans-serif; font-size:1rem; font-weight:700; letter-spacing:.04em; cursor:pointer; box-shadow:0 16px 40px var(--shadow);">カタログをひらく <span style="font-family:'Space Mono',monospace; font-weight:400;">→</span></button>
+            <div style="font-family:'Space Mono',monospace; font-size:.66rem; letter-spacing:.16em; color:var(--sub); text-align:right; line-height:1.9; max-width:46vw; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;">{{ coverIndexStr }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== PRELOADER ===== -->
+  <sc-if value="{{ preloading }}" hint-placeholder-val="{{ true }}">
+    <div onClick="{{ onSkip }}" style="position:fixed; inset:0; z-index:120; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; background:var(--bg); cursor:pointer;">
+      <div style="font-family:'Space Mono',monospace; font-size:.74rem; letter-spacing:.42em; color:var(--ink); animation:plRise .7s cubic-bezier(0.16,1,0.3,1) both; padding-left:.42em;">C A T A L O G&nbsp;&nbsp;I N D E X</div>
+      <div style="width:170px; height:1px; background:var(--accent); transform-origin:left; animation:plWipe 1.15s cubic-bezier(0.76,0,0.24,1) both;"></div>
+      <div style="font-family:'Fraunces',serif; font-style:italic; font-size:.95rem; color:var(--sub); animation:plRise .7s cubic-bezier(0.16,1,0.3,1) .15s both;">2026</div>
+    </div>
+  </sc-if>
+
+  <!-- ===== CUSTOM CURSOR ===== -->
+  <sc-if value="{{ useCursor }}" hint-placeholder-val="{{ false }}">
+    <div ref="{{ setCursor }}" aria-hidden="true" style="{{ cursorStyle }}">
+      <span style="{{ cursorLabelStyle }}">{{ cursorLabel }}</span>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;cardsPerPage&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[8,12],&quot;default&quot;:8,&quot;tsType&quot;:&quot;number&quot;},&quot;customCursor&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;paperTexture&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;bookBinding&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;left&quot;,&quot;right&quot;],&quot;default&quot;:&quot;left&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  THEMES = {
+    sumi:    { bg:'#F2F3F0', surface:'#FFFFFF', ink:'#191A1D', sub:'#6B6E73', line:'#E3E4E0', accent:'#243A6B', accent2:'#9A6A3C', shadow:'rgba(20,22,30,.14)' },
+    kraft:   { bg:'#E7E0D2', surface:'#F6F1E8', ink:'#2A2620', sub:'#7A7363', line:'#D8CFBE', accent:'#42502E', accent2:'#B4502A', shadow:'rgba(60,50,30,.16)' },
+    urushi:  { bg:'#15151A', surface:'#1F1F26', ink:'#F0EEE8', sub:'#A7A39B', line:'#2C2C34', accent:'#C7A24A', accent2:'#D9533B', shadow:'rgba(0,0,0,.5)' },
+    gallery: { bg:'#FAFAFA', surface:'#FFFFFF', ink:'#14181C', sub:'#646A70', line:'#ECEDEF', accent:'#1E50E6', accent2:'#0E8C8C', shadow:'rgba(15,20,30,.12)' },
+  };
+  THEME_KEYS = ['sumi','kraft','urushi','gallery'];
+  THEME_LABELS = { sumi:'墨', kraft:'生成', urushi:'漆', gallery:'白磁' };
+  INDUSTRIES = ['すべて','飲食','製造','美容','IT','建築','医療','不動産','ファッション','旅行','アート'];
+  INDA = { '飲食':'#B4502A','製造':'#3FB6C8','美容':'#B07A68','IT':'#3B6BFF','建築':'#2A2A28','医療':'#2C9CA8','不動産':'#9A7B4A','ファッション':'#A03050','旅行':'#1E88C4','アート':'#E0533B' };
+  DARKG = new Set(['cafe','craft','estate','fashion','travel','art']);
+  coverFor(g, a) {
+    const A = (o) => this.rgba(a, o);
+    const M = {
+      cafe:`radial-gradient(120% 95% at 72% 28%, ${A(.5)}, transparent 60%), repeating-radial-gradient(circle at 18% 96%, ${A(.16)} 0 1.5px, transparent 1.5px 24px), linear-gradient(160deg,#2A1B12,#140C08)`,
+      craft:`linear-gradient(135deg, ${A(.24)}, transparent 55%), repeating-linear-gradient(0deg, rgba(150,170,180,.06) 0 1px, transparent 1px 26px), repeating-linear-gradient(90deg, rgba(150,170,180,.06) 0 1px, transparent 1px 26px), linear-gradient(160deg,#161B20,#0C0F12)`,
+      salon:`radial-gradient(78% 64% at 50% 16%, ${A(.5)}, transparent 72%), linear-gradient(170deg,#F1E2DA,#E0C5BA)`,
+      tech:`radial-gradient(58% 58% at 72% 26%, ${A(.55)}, transparent 70%), radial-gradient(54% 54% at 24% 78%, rgba(139,92,246,.4), transparent 70%), linear-gradient(160deg,#EFF4FF,#E2EAFF)`,
+      arch:`repeating-linear-gradient(135deg, rgba(0,0,0,.05) 0 1px, transparent 1px 17px), linear-gradient(160deg,#F2F2EE,#DDDDD6)`,
+      clinic:`radial-gradient(92% 80% at 50% 18%, ${A(.42)}, transparent 72%), linear-gradient(160deg,#EAF6F7,#D9ECF1)`,
+      estate:`linear-gradient(180deg, transparent, ${A(.34)}), repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 42px), linear-gradient(160deg,#2B2722,#15110D)`,
+      fashion:`linear-gradient(135deg, ${A(.32)}, transparent 62%), linear-gradient(160deg,#1A1A1A,#0B0B0B)`,
+      travel:`radial-gradient(130% 82% at 50% 2%, ${A(.62)}, transparent 60%), linear-gradient(180deg, transparent 52%, rgba(0,0,0,.34)), linear-gradient(160deg,#1E6E9E,#0E3E5E)`,
+      art:`conic-gradient(from 210deg at 72% 28%, ${A(.82)}, transparent 42%), linear-gradient(150deg,#EDEDE9 30%,#161616 180%)`,
+    };
+    return M[g] || M.tech;
+  }
+  siteUrl(card) {
+    if (card.bespoke) return encodeURI(card.bespoke);
+    const q = new URLSearchParams({ gn:card.genre, bn:card.title, bt:card.tagline, ac:card.accent, sd:String(card.seed||0) });
+    return 'sites/site.dc.html?' + q.toString();
+  }
+  DATA = [
+    { id:"cafe01", no:1, title:"Aoyama Coffee Roasters", industry:"飲食", genre:"cafe", tagline:"スペシャルティ珈琲焙煎所", accent:"#3E5A3C", seed:95167, bespoke:"sites/Aoyama Coffee Roasters.dc.html" },
+    { id:"cafe02", no:2, title:"Kanda Soba House", industry:"飲食", genre:"cafe", tagline:"手打ち蕎麦の名店", accent:"#7A4A2A", seed:76646, bespoke:"sites/Kanda Soba House.dc.html" },
+    { id:"cafe03", no:3, title:"Aoi Coffee", industry:"飲食", genre:"cafe", tagline:"季節を映す料理", accent:"#8A3A1E", seed:83633 },
+    { id:"cafe04", no:4, title:"Kanata Coffee", industry:"飲食", genre:"cafe", tagline:"スペシャルティ珈琲焙煎所", accent:"#3E5A3C", seed:13782 },
+    { id:"cafe05", no:5, title:"Tsumugi Coffee", industry:"飲食", genre:"cafe", tagline:"炭火と発酵の店", accent:"#8A3A1E", seed:97228 },
+    { id:"cafe06", no:6, title:"Hinode Coffee", industry:"飲食", genre:"cafe", tagline:"季節を映す料理", accent:"#A06A2A", seed:2569 },
+    { id:"cafe07", no:7, title:"Komorebi Coffee", industry:"飲食", genre:"cafe", tagline:"炭火と発酵の店", accent:"#3E5A3C", seed:38252 },
+    { id:"cafe08", no:8, title:"Nagi Coffee", industry:"飲食", genre:"cafe", tagline:"季節を映す料理", accent:"#7A4A2A", seed:67351 },
+    { id:"cafe09", no:9, title:"Hikari Coffee", industry:"飲食", genre:"cafe", tagline:"こだわりの一杯を", accent:"#3E5A3C", seed:26462 },
+    { id:"cafe10", no:10, title:"Sora Coffee", industry:"飲食", genre:"cafe", tagline:"季節を映す料理", accent:"#A06A2A", seed:79969 },
+    { id:"cafe11", no:11, title:"Tsuki Coffee", industry:"飲食", genre:"cafe", tagline:"こだわりの一杯を", accent:"#8A3A1E", seed:4248 },
+    { id:"cafe12", no:12, title:"Mizuki Coffee", industry:"飲食", genre:"cafe", tagline:"季節を映す料理", accent:"#3E5A3C", seed:21367 },
+    { id:"cafe13", no:13, title:"Yamato Coffee", industry:"飲食", genre:"cafe", tagline:"手仕事の焼き菓子", accent:"#3E5A3C", seed:63957 },
+    { id:"cafe14", no:14, title:"Akari Coffee", industry:"飲食", genre:"cafe", tagline:"炭火と発酵の店", accent:"#3E5A3C", seed:65022 },
+    { id:"cafe15", no:15, title:"Tomoshibi Coffee", industry:"飲食", genre:"cafe", tagline:"炭火と発酵の店", accent:"#8A3A1E", seed:63118 },
+    { id:"cafe16", no:16, title:"Hibiki Coffee", industry:"飲食", genre:"cafe", tagline:"スペシャルティ珈琲焙煎所", accent:"#3E5A3C", seed:90822 },
+    { id:"cafe17", no:17, title:"Kaze Coffee", industry:"飲食", genre:"cafe", tagline:"朝挽きの香りを", accent:"#B4502A", seed:50955 },
+    { id:"cafe18", no:18, title:"Mori Coffee", industry:"飲食", genre:"cafe", tagline:"朝挽きの香りを", accent:"#3E5A3C", seed:67027 },
+    { id:"cafe19", no:19, title:"Nami Coffee", industry:"飲食", genre:"cafe", tagline:"季節を映す料理", accent:"#7A4A2A", seed:42461 },
+    { id:"cafe20", no:20, title:"Yuki Coffee", industry:"飲食", genre:"cafe", tagline:"炭火と発酵の店", accent:"#3E5A3C", seed:85522 },
+    { id:"craft01", no:21, title:"Tsubame Metal Works", industry:"製造", genre:"craft", tagline:"精密金属加工メーカー", accent:"#B4502A", seed:85718, bespoke:"sites/Tsubame Metal Works.dc.html" },
+    { id:"craft02", no:22, title:"Aoi Metal Works", industry:"製造", genre:"craft", tagline:"0.01mmへの挑戦", accent:"#5A6470", seed:67332 },
+    { id:"craft03", no:23, title:"Kanata Metal Works", industry:"製造", genre:"craft", tagline:"伝統の手仕事と量産", accent:"#B4502A", seed:3263 },
+    { id:"craft04", no:24, title:"Tsumugi Metal Works", industry:"製造", genre:"craft", tagline:"伝統の手仕事と量産", accent:"#5A6470", seed:81897 },
+    { id:"craft05", no:25, title:"Hinode Metal Works", industry:"製造", genre:"craft", tagline:"匠の技術を未来へ", accent:"#5A6470", seed:43532 },
+    { id:"craft06", no:26, title:"Komorebi Metal Works", industry:"製造", genre:"craft", tagline:"ものづくりの最前線", accent:"#3FB6C8", seed:5065 },
+    { id:"craft07", no:27, title:"Nagi Metal Works", industry:"製造", genre:"craft", tagline:"精密金属加工メーカー", accent:"#2C5A8A", seed:26526 },
+    { id:"craft08", no:28, title:"Hikari Metal Works", industry:"製造", genre:"craft", tagline:"素材を活かす製造", accent:"#3FB6C8", seed:91735 },
+    { id:"craft09", no:29, title:"Sora Metal Works", industry:"製造", genre:"craft", tagline:"0.01mmへの挑戦", accent:"#3A6E5A", seed:90964 },
+    { id:"craft10", no:30, title:"Tsuki Metal Works", industry:"製造", genre:"craft", tagline:"ものづくりの最前線", accent:"#2C5A8A", seed:26621 },
+    { id:"craft11", no:31, title:"Mizuki Metal Works", industry:"製造", genre:"craft", tagline:"精密金属加工メーカー", accent:"#3FB6C8", seed:27390 },
+    { id:"craft12", no:32, title:"Yamato Metal Works", industry:"製造", genre:"craft", tagline:"0.01mmへの挑戦", accent:"#3FB6C8", seed:18880 },
+    { id:"craft13", no:33, title:"Akari Metal Works", industry:"製造", genre:"craft", tagline:"ものづくりの最前線", accent:"#5A6470", seed:44087 },
+    { id:"craft14", no:34, title:"Tomoshibi Metal Works", industry:"製造", genre:"craft", tagline:"ものづくりの最前線", accent:"#B4502A", seed:27303 },
+    { id:"craft15", no:35, title:"Hibiki Metal Works", industry:"製造", genre:"craft", tagline:"ものづくりの最前線", accent:"#3FB6C8", seed:87695 },
+    { id:"craft16", no:36, title:"Kaze Metal Works", industry:"製造", genre:"craft", tagline:"精密金属加工メーカー", accent:"#2C5A8A", seed:94506 },
+    { id:"craft17", no:37, title:"Mori Metal Works", industry:"製造", genre:"craft", tagline:"匠の技術を未来へ", accent:"#3FB6C8", seed:71970 },
+    { id:"craft18", no:38, title:"Nami Metal Works", industry:"製造", genre:"craft", tagline:"0.01mmへの挑戦", accent:"#5A6470", seed:42072 },
+    { id:"craft19", no:39, title:"Yuki Metal Works", industry:"製造", genre:"craft", tagline:"ものづくりの最前線", accent:"#3A6E5A", seed:15779 },
+    { id:"craft20", no:40, title:"Tsubasa Metal Works", industry:"製造", genre:"craft", tagline:"匠の技術を未来へ", accent:"#2C5A8A", seed:45996 },
+    { id:"salon01", no:41, title:"Nagi Hair Salon", industry:"美容", genre:"salon", tagline:"隠れ家ヘアサロン", accent:"#C19A4A", seed:72522, bespoke:"sites/Nagi Hair Salon.dc.html" },
+    { id:"salon02", no:42, title:"Aoi Hair", industry:"美容", genre:"salon", tagline:"トータルビューティ", accent:"#A06A8A", seed:70631 },
+    { id:"salon03", no:43, title:"Kanata Hair", industry:"美容", genre:"salon", tagline:"隠れ家ヘアサロン", accent:"#C19A4A", seed:77132 },
+    { id:"salon04", no:44, title:"Tsumugi Hair", industry:"美容", genre:"salon", tagline:"ナチュラルな似合わせ", accent:"#B07A68", seed:53250 },
+    { id:"salon05", no:45, title:"Hinode Hair", industry:"美容", genre:"salon", tagline:"トータルビューティ", accent:"#7A8A6A", seed:56383 },
+    { id:"salon06", no:46, title:"Komorebi Hair", industry:"美容", genre:"salon", tagline:"隠れ家ヘアサロン", accent:"#7A8A6A", seed:34498 },
+    { id:"salon07", no:47, title:"Nagi Hair", industry:"美容", genre:"salon", tagline:"素の美しさを引き出す", accent:"#A06A8A", seed:4301 },
+    { id:"salon08", no:48, title:"Hikari Hair", industry:"美容", genre:"salon", tagline:"隠れ家ヘアサロン", accent:"#C19A4A", seed:77812 },
+    { id:"salon09", no:49, title:"Sora Hair", industry:"美容", genre:"salon", tagline:"トータルビューティ", accent:"#7A8A6A", seed:80183 },
+    { id:"salon10", no:50, title:"Tsuki Hair", industry:"美容", genre:"salon", tagline:"髪と頭皮のケア", accent:"#9A6A7A", seed:49134 },
+    { id:"salon11", no:51, title:"Mizuki Hair", industry:"美容", genre:"salon", tagline:"素の美しさを引き出す", accent:"#C19A4A", seed:19597 },
+    { id:"salon12", no:52, title:"Yamato Hair", industry:"美容", genre:"salon", tagline:"上質なくつろぎ", accent:"#7A8A6A", seed:57163 },
+    { id:"salon13", no:53, title:"Akari Hair", industry:"美容", genre:"salon", tagline:"隠れ家ヘアサロン", accent:"#7A8A6A", seed:62388 },
+    { id:"salon14", no:54, title:"Tomoshibi Hair", industry:"美容", genre:"salon", tagline:"髪と頭皮のケア", accent:"#7A8A6A", seed:3908 },
+    { id:"salon15", no:55, title:"Hibiki Hair", industry:"美容", genre:"salon", tagline:"ナチュラルな似合わせ", accent:"#A06A8A", seed:21116 },
+    { id:"salon16", no:56, title:"Kaze Hair", industry:"美容", genre:"salon", tagline:"上質なくつろぎ", accent:"#B07A68", seed:84545 },
+    { id:"salon17", no:57, title:"Mori Hair", industry:"美容", genre:"salon", tagline:"トータルビューティ", accent:"#C19A4A", seed:5577 },
+    { id:"salon18", no:58, title:"Nami Hair", industry:"美容", genre:"salon", tagline:"トータルビューティ", accent:"#A06A8A", seed:59091 },
+    { id:"salon19", no:59, title:"Yuki Hair", industry:"美容", genre:"salon", tagline:"隠れ家ヘアサロン", accent:"#7A8A6A", seed:57448 },
+    { id:"salon20", no:60, title:"Tsubasa Hair", industry:"美容", genre:"salon", tagline:"素の美しさを引き出す", accent:"#7A8A6A", seed:23903 },
+    { id:"tech01", no:61, title:"Aozora Systems", industry:"IT", genre:"tech", tagline:"クラウド基盤サービス", accent:"#3B6BFF", seed:28630, bespoke:"sites/Aozora Systems.dc.html" },
+    { id:"tech02", no:62, title:"Aoi Systems", industry:"IT", genre:"tech", tagline:"現場を支えるSaaS", accent:"#8B5CF6", seed:64351 },
+    { id:"tech03", no:63, title:"Kanata Systems", industry:"IT", genre:"tech", tagline:"AIで業務を変える", accent:"#3B6BFF", seed:80090 },
+    { id:"tech04", no:64, title:"Tsumugi Systems", industry:"IT", genre:"tech", tagline:"スケールする開発体制", accent:"#8B5CF6", seed:49316 },
+    { id:"tech05", no:65, title:"Hinode Systems", industry:"IT", genre:"tech", tagline:"プロダクト開発スタジオ", accent:"#6366F1", seed:82183 },
+    { id:"tech06", no:66, title:"Komorebi Systems", industry:"IT", genre:"tech", tagline:"クラウド基盤サービス", accent:"#8B5CF6", seed:51876 },
+    { id:"tech07", no:67, title:"Nagi Systems", industry:"IT", genre:"tech", tagline:"データ分析プラットフォーム", accent:"#8B5CF6", seed:21241 },
+    { id:"tech08", no:68, title:"Hikari Systems", industry:"IT", genre:"tech", tagline:"AIで業務を変える", accent:"#0EA5A5", seed:44242 },
+    { id:"tech09", no:69, title:"Sora Systems", industry:"IT", genre:"tech", tagline:"データ分析プラットフォーム", accent:"#0EA5A5", seed:4847 },
+    { id:"tech10", no:70, title:"Tsuki Systems", industry:"IT", genre:"tech", tagline:"クラウド基盤サービス", accent:"#2563EB", seed:22904 },
+    { id:"tech11", no:71, title:"Mizuki Systems", industry:"IT", genre:"tech", tagline:"データ分析プラットフォーム", accent:"#3B6BFF", seed:97625 },
+    { id:"tech12", no:72, title:"Yamato Systems", industry:"IT", genre:"tech", tagline:"データ分析プラットフォーム", accent:"#0EA5A5", seed:52507 },
+    { id:"tech13", no:73, title:"Akari Systems", industry:"IT", genre:"tech", tagline:"スケールする開発体制", accent:"#8B5CF6", seed:45266 },
+    { id:"tech14", no:74, title:"Tomoshibi Systems", industry:"IT", genre:"tech", tagline:"スケールする開発体制", accent:"#8B5CF6", seed:91906 },
+    { id:"tech15", no:75, title:"Hibiki Systems", industry:"IT", genre:"tech", tagline:"AIで業務を変える", accent:"#0EA5A5", seed:85322 },
+    { id:"tech16", no:76, title:"Kaze Systems", industry:"IT", genre:"tech", tagline:"データ分析プラットフォーム", accent:"#3B6BFF", seed:67045 },
+    { id:"tech17", no:77, title:"Mori Systems", industry:"IT", genre:"tech", tagline:"データ分析プラットフォーム", accent:"#0EA5A5", seed:74717 },
+    { id:"tech18", no:78, title:"Nami Systems", industry:"IT", genre:"tech", tagline:"データ分析プラットフォーム", accent:"#8B5CF6", seed:40211 },
+    { id:"tech19", no:79, title:"Yuki Systems", industry:"IT", genre:"tech", tagline:"スケールする開発体制", accent:"#6366F1", seed:88318 },
+    { id:"tech20", no:80, title:"Tsubasa Systems", industry:"IT", genre:"tech", tagline:"プロダクト開発スタジオ", accent:"#3B6BFF", seed:99975 },
+    { id:"arch01", no:81, title:"Kiritani Architects", industry:"建築", genre:"arch", tagline:"住宅設計事務所", accent:"#5A5A55", seed:9281, bespoke:"sites/Kiritani Architects.dc.html" },
+    { id:"arch02", no:82, title:"Aoi Architects", industry:"建築", genre:"arch", tagline:"時間とともに育つ家", accent:"#6A5A4A", seed:23459 },
+    { id:"arch03", no:83, title:"Kanata Architects", industry:"建築", genre:"arch", tagline:"土地に根ざす設計", accent:"#5A5A55", seed:18856 },
+    { id:"arch04", no:84, title:"Tsumugi Architects", industry:"建築", genre:"arch", tagline:"暮らしを器に", accent:"#6A5A4A", seed:62334 },
+    { id:"arch05", no:85, title:"Hinode Architects", industry:"建築", genre:"arch", tagline:"空間デザインスタジオ", accent:"#6A5A4A", seed:9179 },
+    { id:"arch06", no:86, title:"Komorebi Architects", industry:"建築", genre:"arch", tagline:"土地に根ざす設計", accent:"#5A5A55", seed:88766 },
+    { id:"arch07", no:87, title:"Nagi Architects", industry:"建築", genre:"arch", tagline:"時間とともに育つ家", accent:"#8A6A4A", seed:30217 },
+    { id:"arch08", no:88, title:"Hikari Architects", industry:"建築", genre:"arch", tagline:"住宅設計事務所", accent:"#5A5A55", seed:30576 },
+    { id:"arch09", no:89, title:"Sora Architects", industry:"建築", genre:"arch", tagline:"光と素材の建築", accent:"#6A5A4A", seed:40979 },
+    { id:"arch10", no:90, title:"Tsuki Architects", industry:"建築", genre:"arch", tagline:"暮らしを器に", accent:"#6A5A4A", seed:91754 },
+    { id:"arch11", no:91, title:"Mizuki Architects", industry:"建築", genre:"arch", tagline:"空間デザインスタジオ", accent:"#2A2A28", seed:68265 },
+    { id:"arch12", no:92, title:"Yamato Architects", industry:"建築", genre:"arch", tagline:"空間デザインスタジオ", accent:"#8A6A4A", seed:91687 },
+    { id:"arch13", no:93, title:"Akari Architects", industry:"建築", genre:"arch", tagline:"住宅設計事務所", accent:"#2A2A28", seed:10800 },
+    { id:"arch14", no:94, title:"Tomoshibi Architects", industry:"建築", genre:"arch", tagline:"住宅設計事務所", accent:"#5A5A55", seed:19936 },
+    { id:"arch15", no:95, title:"Hibiki Architects", industry:"建築", genre:"arch", tagline:"住宅設計事務所", accent:"#8A6A4A", seed:18232 },
+    { id:"arch16", no:96, title:"Kaze Architects", industry:"建築", genre:"arch", tagline:"光と素材の建築", accent:"#6A5A4A", seed:88669 },
+    { id:"arch17", no:97, title:"Mori Architects", industry:"建築", genre:"arch", tagline:"空間デザインスタジオ", accent:"#6A5A4A", seed:26469 },
+    { id:"arch18", no:98, title:"Nami Architects", industry:"建築", genre:"arch", tagline:"空間デザインスタジオ", accent:"#5A5A55", seed:79471 },
+    { id:"arch19", no:99, title:"Yuki Architects", industry:"建築", genre:"arch", tagline:"住宅設計事務所", accent:"#8A6A4A", seed:48292 },
+    { id:"arch20", no:100, title:"Tsubasa Architects", industry:"建築", genre:"arch", tagline:"時間とともに育つ家", accent:"#8A6A4A", seed:68987 },
+    { id:"clinic01", no:101, title:"Aoi Clinic", industry:"医療", genre:"clinic", tagline:"予防から治療まで", accent:"#5AA0B0", seed:10253 },
+    { id:"clinic02", no:102, title:"Kanata Clinic", industry:"医療", genre:"clinic", tagline:"こころと体のケア", accent:"#4AA56A", seed:40402 },
+    { id:"clinic03", no:103, title:"Tsumugi Clinic", industry:"医療", genre:"clinic", tagline:"やさしい歯科診療", accent:"#5AA0B0", seed:23848 },
+    { id:"clinic04", no:104, title:"Hinode Clinic", industry:"医療", genre:"clinic", tagline:"予防から治療まで", accent:"#3AA0A0", seed:29189 },
+    { id:"clinic05", no:105, title:"Komorebi Clinic", industry:"医療", genre:"clinic", tagline:"やさしい歯科診療", accent:"#4AA56A", seed:64872 },
+    { id:"clinic06", no:106, title:"Nagi Clinic", industry:"医療", genre:"clinic", tagline:"予防から治療まで", accent:"#3B82C4", seed:93971 },
+    { id:"clinic07", no:107, title:"Hikari Clinic", industry:"医療", genre:"clinic", tagline:"地域に寄り添う医療", accent:"#4AA56A", seed:53082 },
+    { id:"clinic08", no:108, title:"Sora Clinic", industry:"医療", genre:"clinic", tagline:"予防から治療まで", accent:"#3AA0A0", seed:6589 },
+    { id:"clinic09", no:109, title:"Tsuki Clinic", industry:"医療", genre:"clinic", tagline:"地域に寄り添う医療", accent:"#5AA0B0", seed:30868 },
+    { id:"clinic10", no:110, title:"Mizuki Clinic", industry:"医療", genre:"clinic", tagline:"予防から治療まで", accent:"#4AA56A", seed:47987 },
+    { id:"clinic11", no:111, title:"Yamato Clinic", industry:"医療", genre:"clinic", tagline:"通いやすいクリニック", accent:"#4AA56A", seed:90577 },
+    { id:"clinic12", no:112, title:"Akari Clinic", industry:"医療", genre:"clinic", tagline:"やさしい歯科診療", accent:"#4AA56A", seed:91642 },
+    { id:"clinic13", no:113, title:"Tomoshibi Clinic", industry:"医療", genre:"clinic", tagline:"やさしい歯科診療", accent:"#5AA0B0", seed:89738 },
+    { id:"clinic14", no:114, title:"Hibiki Clinic", industry:"医療", genre:"clinic", tagline:"こころと体のケア", accent:"#4AA56A", seed:17442 },
+    { id:"clinic15", no:115, title:"Kaze Clinic", industry:"医療", genre:"clinic", tagline:"専門医による診断", accent:"#2C9CA8", seed:77575 },
+    { id:"clinic16", no:116, title:"Mori Clinic", industry:"医療", genre:"clinic", tagline:"専門医による診断", accent:"#4AA56A", seed:93647 },
+    { id:"clinic17", no:117, title:"Nami Clinic", industry:"医療", genre:"clinic", tagline:"予防から治療まで", accent:"#3B82C4", seed:69081 },
+    { id:"clinic18", no:118, title:"Yuki Clinic", industry:"医療", genre:"clinic", tagline:"やさしい歯科診療", accent:"#4AA56A", seed:12142 },
+    { id:"clinic19", no:119, title:"Tsubasa Clinic", industry:"医療", genre:"clinic", tagline:"専門医による診断", accent:"#3AA0A0", seed:24549 },
+    { id:"clinic20", no:120, title:"Kotori Clinic", industry:"医療", genre:"clinic", tagline:"地域に寄り添う医療", accent:"#5AA0B0", seed:58258 },
+    { id:"estate01", no:121, title:"Aoi Hotel", industry:"不動産", genre:"estate", tagline:"住まいと資産の提案", accent:"#7A5A3A", seed:16911 },
+    { id:"estate02", no:122, title:"Kanata Hotel", industry:"不動産", genre:"estate", tagline:"上質な滞在を", accent:"#9A7B4A", seed:1450 },
+    { id:"estate03", no:123, title:"Tsumugi Hotel", industry:"不動産", genre:"estate", tagline:"非日常のステイ", accent:"#9A7B4A", seed:32180 },
+    { id:"estate04", no:124, title:"Hinode Hotel", industry:"不動産", genre:"estate", tagline:"街に暮らすホテル", accent:"#6A5A6A", seed:38743 },
+    { id:"estate05", no:125, title:"Komorebi Hotel", industry:"不動産", genre:"estate", tagline:"上質な滞在を", accent:"#6A5A6A", seed:87348 },
+    { id:"estate06", no:126, title:"Nagi Hotel", industry:"不動産", genre:"estate", tagline:"住まいと資産の提案", accent:"#9A7B4A", seed:83945 },
+    { id:"estate07", no:127, title:"Hikari Hotel", industry:"不動産", genre:"estate", tagline:"静けさのリゾート", accent:"#3A4A3E", seed:93602 },
+    { id:"estate08", no:128, title:"Sora Hotel", industry:"不動産", genre:"estate", tagline:"洗練された住空間", accent:"#6A5A6A", seed:40063 },
+    { id:"estate09", no:129, title:"Tsuki Hotel", industry:"不動産", genre:"estate", tagline:"静けさのリゾート", accent:"#6A5A6A", seed:83208 },
+    { id:"estate10", no:130, title:"Mizuki Hotel", industry:"不動産", genre:"estate", tagline:"住まいと資産の提案", accent:"#8A6A4A", seed:50569 },
+    { id:"estate11", no:131, title:"Yamato Hotel", industry:"不動産", genre:"estate", tagline:"街に暮らすホテル", accent:"#3A4A3E", seed:22667 },
+    { id:"estate12", no:132, title:"Akari Hotel", industry:"不動産", genre:"estate", tagline:"非日常のステイ", accent:"#8A6A4A", seed:82754 },
+    { id:"estate13", no:133, title:"Tomoshibi Hotel", industry:"不動産", genre:"estate", tagline:"非日常のステイ", accent:"#7A5A3A", seed:31506 },
+    { id:"estate14", no:134, title:"Hibiki Hotel", industry:"不動産", genre:"estate", tagline:"上質な滞在を", accent:"#8A6A4A", seed:10874 },
+    { id:"estate15", no:135, title:"Kaze Hotel", industry:"不動産", genre:"estate", tagline:"洗練された住空間", accent:"#8A6A4A", seed:35029 },
+    { id:"estate16", no:136, title:"Mori Hotel", industry:"不動産", genre:"estate", tagline:"住まいと資産の提案", accent:"#9A7B4A", seed:83245 },
+    { id:"estate17", no:137, title:"Nami Hotel", industry:"不動産", genre:"estate", tagline:"街に暮らすホテル", accent:"#6A5A6A", seed:11363 },
+    { id:"estate18", no:138, title:"Yuki Hotel", industry:"不動産", genre:"estate", tagline:"静けさのリゾート", accent:"#3A4A3E", seed:58542 },
+    { id:"estate19", no:139, title:"Tsubasa Hotel", industry:"不動産", genre:"estate", tagline:"街に暮らすホテル", accent:"#9A7B4A", seed:57015 },
+    { id:"estate20", no:140, title:"Kotori Hotel", industry:"不動産", genre:"estate", tagline:"静けさのリゾート", accent:"#3A4A3E", seed:55242 },
+    { id:"fashion01", no:141, title:"Aoi Atelier", industry:"ファッション", genre:"fashion", tagline:"上質な素材から", accent:"#1A1A1A", seed:57495 },
+    { id:"fashion02", no:142, title:"Kanata Atelier", industry:"ファッション", genre:"fashion", tagline:"時を超える一着", accent:"#5A4A4A", seed:73234 },
+    { id:"fashion03", no:143, title:"Tsumugi Atelier", industry:"ファッション", genre:"fashion", tagline:"日常を仕立てる", accent:"#1A1A1A", seed:42460 },
+    { id:"fashion04", no:144, title:"Hinode Atelier", industry:"ファッション", genre:"fashion", tagline:"職人の縫製", accent:"#7A6A5A", seed:75327 },
+    { id:"fashion05", no:145, title:"Komorebi Atelier", industry:"ファッション", genre:"fashion", tagline:"普遍のデザイン", accent:"#1A1A1A", seed:45020 },
+    { id:"fashion06", no:146, title:"Nagi Atelier", industry:"ファッション", genre:"fashion", tagline:"上質な素材から", accent:"#5A4A4A", seed:47089 },
+    { id:"fashion07", no:147, title:"Hikari Atelier", industry:"ファッション", genre:"fashion", tagline:"時を超える一着", accent:"#A03050", seed:37386 },
+    { id:"fashion08", no:148, title:"Sora Atelier", industry:"ファッション", genre:"fashion", tagline:"上質な素材から", accent:"#1A1A1A", seed:30695 },
+    { id:"fashion09", no:149, title:"Tsuki Atelier", industry:"ファッション", genre:"fashion", tagline:"普遍のデザイン", accent:"#3A3A6A", seed:16048 },
+    { id:"fashion10", no:150, title:"Mizuki Atelier", industry:"ファッション", genre:"fashion", tagline:"ミニマルな美学", accent:"#5A4A4A", seed:90769 },
+    { id:"fashion11", no:151, title:"Yamato Atelier", industry:"ファッション", genre:"fashion", tagline:"ミニマルな美学", accent:"#A03050", seed:45651 },
+    { id:"fashion12", no:152, title:"Akari Atelier", industry:"ファッション", genre:"fashion", tagline:"普遍のデザイン", accent:"#5A4A4A", seed:71114 },
+    { id:"fashion13", no:153, title:"Tomoshibi Atelier", industry:"ファッション", genre:"fashion", tagline:"日常を仕立てる", accent:"#1A1A1A", seed:85050 },
+    { id:"fashion14", no:154, title:"Hibiki Atelier", industry:"ファッション", genre:"fashion", tagline:"時を超える一着", accent:"#A03050", seed:78466 },
+    { id:"fashion15", no:155, title:"Kaze Atelier", industry:"ファッション", genre:"fashion", tagline:"ミニマルな美学", accent:"#5A4A4A", seed:60189 },
+    { id:"fashion16", no:156, title:"Mori Atelier", industry:"ファッション", genre:"fashion", tagline:"ミニマルな美学", accent:"#A03050", seed:67861 },
+    { id:"fashion17", no:157, title:"Nami Atelier", industry:"ファッション", genre:"fashion", tagline:"ミニマルな美学", accent:"#1A1A1A", seed:33355 },
+    { id:"fashion18", no:158, title:"Yuki Atelier", industry:"ファッション", genre:"fashion", tagline:"日常を仕立てる", accent:"#7A6A5A", seed:81462 },
+    { id:"fashion19", no:159, title:"Tsubasa Atelier", industry:"ファッション", genre:"fashion", tagline:"職人の縫製", accent:"#5A4A4A", seed:93119 },
+    { id:"fashion20", no:160, title:"Kotori Atelier", industry:"ファッション", genre:"fashion", tagline:"普遍のデザイン", accent:"#1A1A1A", seed:72690 },
+    { id:"travel01", no:161, title:"Aoi Travel", industry:"旅行", genre:"travel", tagline:"非日常への扉", accent:"#E0824B", seed:16191 },
+    { id:"travel02", no:162, title:"Kanata Travel", industry:"旅行", genre:"travel", tagline:"心に残る旅路", accent:"#2C7AB0", seed:79044 },
+    { id:"travel03", no:163, title:"Tsumugi Travel", industry:"旅行", genre:"travel", tagline:"旅をデザインする", accent:"#E0824B", seed:29786 },
+    { id:"travel04", no:164, title:"Hinode Travel", industry:"旅行", genre:"travel", tagline:"非日常への扉", accent:"#2AA06A", seed:35127 },
+    { id:"travel05", no:165, title:"Komorebi Travel", industry:"旅行", genre:"travel", tagline:"旅をデザインする", accent:"#1E88C4", seed:70810 },
+    { id:"travel06", no:166, title:"Nagi Travel", industry:"旅行", genre:"travel", tagline:"非日常への扉", accent:"#2C7AB0", seed:99909 },
+    { id:"travel07", no:167, title:"Hikari Travel", industry:"旅行", genre:"travel", tagline:"心に残る旅路", accent:"#1E88C4", seed:59020 },
+    { id:"travel08", no:168, title:"Sora Travel", industry:"旅行", genre:"travel", tagline:"非日常への扉", accent:"#2AA06A", seed:12527 },
+    { id:"travel09", no:169, title:"Tsuki Travel", industry:"旅行", genre:"travel", tagline:"心に残る旅路", accent:"#E0824B", seed:36806 },
+    { id:"travel10", no:170, title:"Mizuki Travel", industry:"旅行", genre:"travel", tagline:"非日常への扉", accent:"#1E88C4", seed:53925 },
+    { id:"travel11", no:171, title:"Yamato Travel", industry:"旅行", genre:"travel", tagline:"特別な体験を", accent:"#1E88C4", seed:96515 },
+    { id:"travel12", no:172, title:"Akari Travel", industry:"旅行", genre:"travel", tagline:"旅をデザインする", accent:"#1E88C4", seed:97580 },
+    { id:"travel13", no:173, title:"Tomoshibi Travel", industry:"旅行", genre:"travel", tagline:"旅をデザインする", accent:"#E0824B", seed:95676 },
+    { id:"travel14", no:174, title:"Hibiki Travel", industry:"旅行", genre:"travel", tagline:"地域と出会う旅", accent:"#1E88C4", seed:23380 },
+    { id:"travel15", no:175, title:"Kaze Travel", industry:"旅行", genre:"travel", tagline:"特別な体験を", accent:"#2AA06A", seed:16217 },
+    { id:"travel16", no:176, title:"Mori Travel", industry:"旅行", genre:"travel", tagline:"まだ見ぬ景色へ", accent:"#1E88C4", seed:99585 },
+    { id:"travel17", no:177, title:"Nami Travel", industry:"旅行", genre:"travel", tagline:"非日常への扉", accent:"#2C7AB0", seed:75019 },
+    { id:"travel18", no:178, title:"Yuki Travel", industry:"旅行", genre:"travel", tagline:"旅をデザインする", accent:"#1E88C4", seed:18080 },
+    { id:"travel19", no:179, title:"Tsubasa Travel", industry:"旅行", genre:"travel", tagline:"まだ見ぬ景色へ", accent:"#2AA06A", seed:30487 },
+    { id:"travel20", no:180, title:"Kotori Travel", industry:"旅行", genre:"travel", tagline:"心に残る旅路", accent:"#E0824B", seed:64196 },
+    { id:"art01", no:181, title:"Aoi Gallery", industry:"アート", genre:"art", tagline:"作家とともに", accent:"#7A30A0", seed:19629 },
+    { id:"art02", no:182, title:"Kanata Gallery", industry:"アート", genre:"art", tagline:"創造の実験室", accent:"#C0A030", seed:35368 },
+    { id:"art03", no:183, title:"Tsumugi Gallery", industry:"アート", genre:"art", tagline:"現代美術ギャラリー", accent:"#7A30A0", seed:4594 },
+    { id:"art04", no:184, title:"Hinode Gallery", industry:"アート", genre:"art", tagline:"空間と作品", accent:"#E0533B", seed:37461 },
+    { id:"art05", no:185, title:"Komorebi Gallery", industry:"アート", genre:"art", tagline:"余白を編集する", accent:"#7A30A0", seed:7154 },
+    { id:"art06", no:186, title:"Nagi Gallery", industry:"アート", genre:"art", tagline:"作家とともに", accent:"#C0A030", seed:9223 },
+    { id:"art07", no:187, title:"Hikari Gallery", industry:"アート", genre:"art", tagline:"創造の実験室", accent:"#1A1A1A", seed:99520 },
+    { id:"art08", no:188, title:"Sora Gallery", industry:"アート", genre:"art", tagline:"作家とともに", accent:"#7A30A0", seed:92829 },
+    { id:"art09", no:189, title:"Tsuki Gallery", industry:"アート", genre:"art", tagline:"創造の実験室", accent:"#E0533B", seed:10886 },
+    { id:"art10", no:190, title:"Mizuki Gallery", industry:"アート", genre:"art", tagline:"見ることの更新", accent:"#C0A030", seed:52903 },
+    { id:"art11", no:191, title:"Yamato Gallery", industry:"アート", genre:"art", tagline:"見ることの更新", accent:"#1A1A1A", seed:7785 },
+    { id:"art12", no:192, title:"Akari Gallery", industry:"アート", genre:"art", tagline:"余白を編集する", accent:"#C0A030", seed:33248 },
+    { id:"art13", no:193, title:"Tomoshibi Gallery", industry:"アート", genre:"art", tagline:"現代美術ギャラリー", accent:"#7A30A0", seed:47184 },
+    { id:"art14", no:194, title:"Hibiki Gallery", industry:"アート", genre:"art", tagline:"創造の実験室", accent:"#1A1A1A", seed:40600 },
+    { id:"art15", no:195, title:"Kaze Gallery", industry:"アート", genre:"art", tagline:"見ることの更新", accent:"#C0A030", seed:22323 },
+    { id:"art16", no:196, title:"Mori Gallery", industry:"アート", genre:"art", tagline:"見ることの更新", accent:"#1A1A1A", seed:29995 },
+    { id:"art17", no:197, title:"Nami Gallery", industry:"アート", genre:"art", tagline:"見ることの更新", accent:"#7A30A0", seed:95489 },
+    { id:"art18", no:198, title:"Yuki Gallery", industry:"アート", genre:"art", tagline:"現代美術ギャラリー", accent:"#E0533B", seed:43596 },
+    { id:"art19", no:199, title:"Tsubasa Gallery", industry:"アート", genre:"art", tagline:"空間と作品", accent:"#C0A030", seed:55253 },
+    { id:"art20", no:200, title:"Kotori Gallery", industry:"アート", genre:"art", tagline:"余白を編集する", accent:"#7A30A0", seed:34824 },
+  ];
+
+  state = {
+    preloading: true,
+    stage: 'cover',        // 'cover' | 'catalog'
+    coverShown: true,
+    coverOpened: false,
+    theme: 'urushi',
+    filter: 'すべて',
+    page: 0,
+    entering: false,
+    flip: null,            // { dir, angle, transition }
+    hoverId: null,
+    focusId: null,
+    themeHover: null,
+    cursorBig: false,
+    reduced: false,
+    useCursor: false,
+    ready: false,
+    showTopDevice: false,
+    hideHint: false,
+    showTop: false,
+    siteOpen: false,
+    siteCard: null,
+    siteLoading: false,
+  };
+
+  // ---- lifecycle ----
+  componentDidMount() {
+    this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fine = window.matchMedia('(pointer: fine)').matches;
+    this.useCursor = (this.props.customCursor ?? true) && !this.reduced && fine && window.innerWidth >= 1024;
+    this.applyTheme();
+    if (this.rootEl && this.useCursor) this.rootEl.style.cursor = 'none';
+
+    this._key = (e) => {
+      if (this.state.stage !== 'catalog' || this.state.flip || this.state.coverShown || this.state.preloading) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); this.goNext(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); this.goPrev(); }
+    };
+    this._pm = (e) => {
+      if (this.useCursor && this.cursorEl) this.cursorEl.style.transform = `translate(${e.clientX}px,${e.clientY}px) translate(-50%,-50%)`;
+      if (this.dragging) this.onPointerMove(e);
+    };
+    this._pu = (e) => { if (this.dragging) this.onPointerUp(e); };
+    window.addEventListener('keydown', this._key);
+    window.addEventListener('pointermove', this._pm);
+    window.addEventListener('pointerup', this._pu);
+
+    this.isTouch = window.matchMedia('(pointer: coarse)').matches;
+    this.showTopDevice = this.isTouch || window.innerWidth < 1024;
+    this._sc = () => this.updateScroll();
+    window.addEventListener('scroll', this._sc, { passive: true });
+    document.addEventListener('scroll', this._sc, { passive: true });
+
+    this._t1 = setTimeout(() => this.setState({ preloading: false }), this.reduced ? 250 : 1550);
+    this.setState({ reduced: this.reduced, useCursor: this.useCursor, ready: true, showTopDevice: this.showTopDevice });
+  }
+  componentDidUpdate() { this.applyTheme(); this.updateScroll(); }
+  updateScroll() {
+    const y = window.scrollY || document.documentElement.scrollTop || 0;
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const prog = Math.max(0, Math.min(1, y / max));
+    if (this.ringEl) this.ringEl.style.strokeDashoffset = String(150.8 * (1 - prog));
+    const hideHint = (y > 120 || max < 80);
+    const showTop = !!this.showTopDevice && y > 300;
+    if (hideHint !== this.state.hideHint || showTop !== this.state.showTop) this.setState({ hideHint, showTop });
+  }
+  scrollTop = () => {
+    const start = window.scrollY || document.documentElement.scrollTop || 0;
+    if (this.reduced || start < 4) { window.scrollTo(0, 0); return; }
+    const t0 = performance.now();
+    const dur = Math.min(950, Math.max(420, start * 0.62));
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / dur);
+      window.scrollTo(0, start * (1 - ease(p)));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  // ===== SITE VIEWER =====
+  openSite = (card) => () => {
+    try { document.body.style.overflow = 'hidden'; } catch(e){}
+    const site = this.siteUrl(card);
+    this.setState({ siteCard: { ...card, site }, siteOpen: true, siteLoading: true, hoverId: null });
+    clearTimeout(this._loadT);
+    this._loadT = setTimeout(() => this.setState({ siteLoading: false }), 900);
+  };
+  closeSite = () => {
+    try { document.body.style.overflow = ''; } catch(e){}
+    this.setState({ siteOpen: false });
+    clearTimeout(this._siteT);
+    this._siteT = setTimeout(() => this.setState(s => s.siteOpen ? null : ({ siteCard: null })), 480);
+  };
+  onSiteLoad = () => { this.setState({ siteLoading: false }); };
+
+  componentWillUnmount() {
+    window.removeEventListener('keydown', this._key);
+    window.removeEventListener('pointermove', this._pm);
+    window.removeEventListener('pointerup', this._pu);
+    window.removeEventListener('scroll', this._sc);
+    document.removeEventListener('scroll', this._sc);
+    clearTimeout(this._t1); clearTimeout(this._t2); clearTimeout(this._t3); clearTimeout(this._flipT); clearTimeout(this._pvT); clearTimeout(this._toastT);
+  }
+
+  setRoot = (el) => { this.rootEl = el; };
+  setStage = (el) => { this.stageEl = el; };
+  setHeader = (el) => { this.headerEl = el; };
+  setCursor = (el) => { this.cursorEl = el; };
+  setRing = (el) => { this.ringEl = el; if (el) this.updateScroll(); };
+
+  applyTheme() {
+    const t = this.THEMES[this.state.theme] || this.THEMES.sumi;
+    const el = this.rootEl; if (!el) return;
+    const lightTheme = this.state.theme !== 'urushi';
+    const eAcc = (this.state.filter !== 'すべて' && lightTheme && this.INDA[this.state.filter]) ? this.INDA[this.state.filter] : t.accent;
+    const map = { '--bg':t.bg, '--surface':t.surface, '--ink':t.ink, '--sub':t.sub, '--line':t.line, '--accent':eAcc, '--accent-2':t.accent2, '--shadow':t.shadow };
+    for (const k in map) el.style.setProperty(k, map[k]);
+  }
+
+  rgba(hex, a) {
+    hex = String(hex).replace('#','');
+    if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
+    const n = parseInt(hex, 16);
+    return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`;
+  }
+
+  // ---- data ----
+  filtered() {
+    return this.state.filter === 'すべて' ? this.DATA : this.DATA.filter(d => d.industry === this.state.filter);
+  }
+  perPage() { return 12; }
+  pages() {
+    const list = this.filtered(); const pp = this.perPage(); const out = [];
+    for (let i = 0; i < list.length; i += pp) out.push(list.slice(i, i + pp));
+    return out.length ? out : [[]];
+  }
+  binding() { return this.props.bookBinding === 'right' ? 'right' : 'left'; }
+  sign() { return this.binding() === 'right' ? 1 : -1; }
+
+  // ---- navigation ----
+  scheduleEnteringOff() {
+    clearTimeout(this._t3);
+    this._t3 = setTimeout(() => this.setState({ entering: false }), this.reduced ? 700 : 2100);
+  }
+  onOpen = () => {
+    if (this.state.stage === 'catalog') return;
+    this.setState({ stage:'catalog', coverOpened:true, entering:true, page:0 });
+    this.scheduleEnteringOff();
+    clearTimeout(this._t2);
+    this._t2 = setTimeout(() => this.setState({ coverShown:false }), this.reduced ? 250 : 1200);
+  };
+  onClose = () => {
+    this.setState({ coverShown:true, coverOpened:true, flip:null, hoverId:null });
+    requestAnimationFrame(() => requestAnimationFrame(() => this.setState({ coverOpened:false })));
+    clearTimeout(this._t2);
+    this._t2 = setTimeout(() => this.setState({ stage:'cover' }), this.reduced ? 250 : 1200);
+  };
+  selectFilter = (name) => () => {
+    if (name === this.state.filter) return;
+    this.setState({ filter:name, page:0, flip:null, hoverId:null, entering:true });
+    this.scheduleEnteringOff();
+  };
+  onShowAll = () => this.selectFilter('すべて')();
+  selectTheme = (key) => () => this.setState({ theme:key });
+
+  hasNext() { return this.state.page < this.pages().length - 1; }
+  hasPrev() { return this.state.page > 0; }
+
+  startFlip(dir) {
+    const s = this.sign();
+    const start = dir === 'next' ? 0 : 180 * s;
+    const target = dir === 'next' ? 180 * s : 0;
+    this.setState({ flip:{ dir, angle:start, transition:false }, hoverId:null });
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      this.setState(st => st.flip ? ({ flip:{ ...st.flip, angle:target, transition:true } }) : null);
+    }));
+    clearTimeout(this._flipT);
+    this._flipT = setTimeout(() => this.finishFlip(dir === 'next' ? 1 : -1), this.reduced ? 260 : 1000);
+  }
+  finishFlip(delta) {
+    this.setState(st => ({ page: st.page + delta, flip:null }));
+  }
+  goNext = () => {
+    if (this.state.flip || !this.hasNext()) return;
+    if (this.reduced) { this.setState(st => ({ page: st.page + 1 })); return; }
+    this.startFlip('next');
+  };
+  goPrev = () => {
+    if (this.state.flip) return;
+    if (!this.hasPrev()) { this.onClose(); return; }
+    if (this.reduced) { this.setState(st => ({ page: st.page - 1 })); return; }
+    this.startFlip('prev');
+  };
+
+  // ---- drag flip ----
+  onPointerDown = (e) => {
+    if (this.reduced || this.state.flip || this.state.preloading || this.state.coverShown) return;
+    if (e.target.closest && e.target.closest('a')) { /* still allow drag but remember */ }
+    this.dragStartX = e.clientX; this.dragStartY = e.clientY; this.dragging = true; this.dragDir = null; this.dragProgress = 0; this.dragMoved = false;
+  };
+  onPointerMove = (e) => {
+    if (!this.dragging) return;
+    const dx = e.clientX - this.dragStartX;
+    const dy = e.clientY - this.dragStartY;
+    if (!this.dragDir) {
+      if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy)) return;
+      if (dx < 0 && this.hasNext()) this.dragDir = 'next';
+      else if (dx > 0 && this.hasPrev()) this.dragDir = 'prev';
+      else { this.dragging = false; return; }
+    }
+    this.dragMoved = true;
+    const w = (this.stageEl && this.stageEl.offsetWidth) || 1000;
+    const s = this.sign();
+    const p = Math.max(0, Math.min(1, Math.abs(dx) / (w * 0.7)));
+    this.dragProgress = p;
+    const angle = this.dragDir === 'next' ? 180 * s * p : 180 * s * (1 - p);
+    if (!this.state.flip) this.setState({ flip:{ dir:this.dragDir, angle, transition:false } });
+    else this.setState(st => ({ flip:{ ...st.flip, angle, transition:false } }));
+  };
+  onPointerUp = () => {
+    if (!this.dragging) return;
+    this.dragging = false;
+    if (!this.state.flip || !this.dragDir) { this.setState({ flip:null }); return; }
+    const dir = this.dragDir; const s = this.sign();
+    const complete = this.dragProgress > 0.32;
+    const target = (dir === 'next') ? (complete ? 180 * s : 0) : (complete ? 0 : 180 * s);
+    this.setState(st => st.flip ? ({ flip:{ ...st.flip, angle:target, transition:true } }) : null);
+    clearTimeout(this._flipT);
+    this._flipT = setTimeout(() => {
+      if (complete) this.finishFlip(dir === 'next' ? 1 : -1);
+      else this.setState({ flip:null });
+    }, 620);
+  };
+
+  // ---- hover ----
+  cardEnter = (id) => () => this.setState({ hoverId:id, cursorBig:true });
+  cardLeave = () => () => this.setState({ hoverId:null, cursorBig:false });
+  cardFocus = (id) => () => this.setState({ hoverId:id, focusId:id });
+  cardBlur = () => () => this.setState({ hoverId:null, focusId:null });
+
+  onSkip = () => this.setState({ preloading:false });
+
+  // ---- card view model ----
+  buildCards(list, interactive) {
+    const da = this.state.theme === 'urushi';
+    return list.map((c, idx) => {
+      const acc = this.INDA[c.industry] || '#666';
+      const hovered = interactive && this.state.hoverId === c.id && !this.state.entering;
+      const focused = interactive && this.state.focusId === c.id;
+      const entering = interactive && this.state.entering;
+      const delay = idx * 110;
+      let cardStyle = "position:relative; display:block; width:100%; text-align:left; font:inherit; -webkit-appearance:none; text-decoration:none; color:var(--ink); background:var(--surface); border:none; border-radius:8px; padding:13px 13px 17px; cursor:pointer; -webkit-tap-highlight-color:transparent;";
+      if (entering) {
+        cardStyle += this.reduced
+          ? ` opacity:0; animation:cardFade .6s ease ${Math.min(idx*55,360)}ms both; box-shadow:0 6px 20px var(--shadow);`
+          : ` opacity:0; box-shadow:0 6px 20px var(--shadow); animation:cardIn var(--dur-enter) cubic-bezier(0.16,1,0.3,1) ${delay}ms both;`;
+      } else {
+        cardStyle += ` transform:translateY(${hovered?-10:0}px); box-shadow:${hovered?'0 22px 48px var(--shadow), 0 0 36px -10px var(--accent)':'0 6px 20px var(--shadow)'}; transition:transform .32s cubic-bezier(0.33,1,0.68,1), box-shadow .32s cubic-bezier(0.33,1,0.68,1); outline:${focused?'2px solid var(--accent)':'none'}; outline-offset:3px;`;
+      }
+      return {
+        id:c.id, no:'No.'+String(c.no).padStart(2,'0'), title:c.title, industry:c.industry,
+        tagline:c.tagline, initialCh:c.title[0].toUpperCase(),
+        aria:`${c.title}（${c.industry}）— サイトを見る`,
+        onOpen:this.openSite(c),
+        onEnter:this.cardEnter(c.id), onLeave:this.cardLeave(), onFocus:this.cardFocus(c.id), onBlur:this.cardBlur(),
+        cardStyle,
+        numStyle:"font-family:'Space Mono',monospace; font-size:.72rem; letter-spacing:.08em; color:var(--sub); margin-bottom:10px;",
+        coverWrap:"position:relative; aspect-ratio:3/4; border-radius:6px; overflow:hidden; background:var(--surface); box-shadow:inset 0 0 0 1px var(--line);",
+        coverInner:`position:absolute; inset:0; ${hovered?'animation:coverDrift 6.5s ease-in-out infinite;':'transform:scale(1); transition:transform .6s cubic-bezier(0.33,1,0.68,1);'}`,
+        sheen:`position:absolute; top:-25%; left:0; width:42%; height:150%; pointer-events:none; background:linear-gradient(90deg, transparent, ${da?'rgba(255,255,255,.16)':'rgba(255,255,255,.42)'}, transparent); transform:translateX(-150%) skewX(-14deg); opacity:0; ${hovered?'animation:coverSheen 2.6s ease-in-out infinite .15s;':''}`,
+        imgStyle:`position:absolute; inset:0; background:${this.coverFor(c.genre, acc)}; ${hovered?'filter:saturate(1.06) contrast(1.03);':''}`,
+        initial:`position:absolute; left:0; right:0; top:43%; transform:translateY(-50%); text-align:center; font-family:'Fraunces','Shippori Mincho',serif; font-weight:600; font-size:4.4rem; line-height:1; color:${this.DARKG.has(c.genre)?'rgba(248,243,236,.92)':this.rgba(acc,.85)}; text-shadow:${this.DARKG.has(c.genre)?'0 2px 24px rgba(0,0,0,.3)':'none'}; user-select:none; will-change:transform; ${hovered?'animation:glyphBreath 3.4s ease-in-out infinite;':''}`,
+        coverTag:`position:absolute; left:13px; right:13px; bottom:12px; font-family:'Space Mono',monospace; font-size:.58rem; letter-spacing:.04em; color:${this.DARKG.has(c.genre)?'rgba(248,243,236,.78)':this.rgba(acc,.95)}; opacity:${hovered?0:1}; transition:opacity .22s ease;`,
+        dogBack:`position:absolute; top:0; right:0; width:0; height:0; border-style:solid; border-width:0 40px 40px 0; border-color:transparent ${this.rgba(acc,da?0.55:0.24)} transparent transparent; transform-origin:top right; transform:scale(${hovered?1:0}); transition:transform .26s cubic-bezier(0.33,1,0.68,1);`,
+        dogFold:`position:absolute; top:0; right:0; width:0; height:0; border-style:solid; border-width:0 30px 30px 0; border-color:transparent var(--bg) transparent transparent; filter:drop-shadow(-2px 3px 3px var(--shadow)); transform-origin:top right; transform:scale(${hovered?1:0}); transition:transform .26s cubic-bezier(0.33,1,0.68,1) .02s;`,
+        label:`position:absolute; left:11px; bottom:11px; display:inline-flex; align-items:center; gap:4px; font-family:'Zen Kaku Gothic New',sans-serif; font-size:.74rem; font-weight:600; color:var(--accent); background:var(--surface); padding:4px 10px; border-radius:999px; box-shadow:0 3px 12px var(--shadow); opacity:${hovered?1:0}; transform:translateX(${hovered?4:-2}px); transition:opacity .22s ease, transform .22s ease; pointer-events:none;`,
+        titleStyle:"font-family:'Shippori Mincho',serif; font-weight:600; font-size:1.0625rem; line-height:1.4; margin-top:13px; color:var(--ink);",
+        tagStyle:"display:inline-block; margin-top:9px; font-family:'Zen Kaku Gothic New',sans-serif; font-size:.74rem; font-weight:500; letter-spacing:.02em; color:var(--sub); border:1px solid var(--line); padding:3px 11px; border-radius:999px;",
+      };
+    });
+  }
+
+  renderVals() {
+    const st = this.state;
+    const pages = this.pages();
+    const cp = Math.max(0, Math.min(st.page, pages.length - 1));
+    const flip = st.flip;
+    const originSide = this.binding();
+
+    // base / flip card sets
+    let baseList, flipList = [], baseInteractive = true;
+    if (flip) {
+      baseInteractive = false;
+      if (flip.dir === 'next') { baseList = pages[cp+1] || []; flipList = pages[cp] || []; }
+      else { baseList = pages[cp] || []; flipList = pages[cp-1] || []; }
+    } else { baseList = pages[cp] || []; }
+
+    const baseCards = this.buildCards(baseList, baseInteractive);
+    const flipCards = this.buildCards(flipList, false);
+
+    // flip styles
+    const angle = flip ? flip.angle : 0;
+    const a = Math.abs(angle) / 180;
+    const ramp = (a < 0.5 ? a * 2 : (1 - a) * 2) * 0.4;
+    const flipStyle = `position:absolute; top:0; left:0; width:100%; transform-origin:${originSide} center; transform-style:preserve-3d; transform:rotateY(${angle}deg); transition:${flip && flip.transition ? 'transform var(--dur-turn) cubic-bezier(0.76,0,0.24,1)' : 'none'}; z-index:5; will-change:transform; pointer-events:none;`;
+    const flipFrontStyle = "position:absolute; inset:0; -webkit-backface-visibility:hidden; backface-visibility:hidden; background:var(--bg);";
+    const flipBackStyle = "position:absolute; inset:0; -webkit-backface-visibility:hidden; backface-visibility:hidden; transform:rotateY(180deg); background:var(--surface); background-image:repeating-linear-gradient(135deg, rgba(125,125,125,0.05) 0 1px, transparent 1px 18px); box-shadow:inset 0 0 70px var(--shadow);";
+    const flipShadowStyle = `position:absolute; inset:0; pointer-events:none; background:linear-gradient(${originSide==='left'?'90deg':'270deg'}, ${this.rgba('#000000',ramp)} 0%, ${this.rgba('#000000',0)} 62%);`;
+
+    // filters
+    const filters = this.INDUSTRIES.map(name => {
+      const active = st.filter === name;
+      return {
+        label:name, active, onSelect:this.selectFilter(name),
+        style:`position:relative; background:none; border:none; cursor:pointer; font-family:'Zen Kaku Gothic New',sans-serif; font-size:.92rem; font-weight:${active?600:500}; color:${active?'var(--accent)':'var(--sub)'}; padding:7px 8px; white-space:nowrap; transition:color .3s ease;`,
+        underline:`position:absolute; left:8px; right:8px; bottom:0; height:2px; background:var(--accent); transform:scaleX(${active?1:0}); transform-origin:left; transition:transform .32s cubic-bezier(0.33,1,0.68,1);`,
+      };
+    });
+
+    // theme swatches
+    const themeSwatches = this.THEME_KEYS.map(key => {
+      const t = this.THEMES[key];
+      const active = st.theme === key;
+      const hov = st.themeHover === key;
+      return {
+        label:this.THEME_LABELS[key], active,
+        onSelect:this.selectTheme(key),
+        onEnter:() => this.setState({ themeHover:key }), onLeave:() => this.setState({ themeHover:null }),
+        dotStyle:`width:10px; height:10px; border-radius:50%; background:${t.accent}; opacity:${active||hov?1:0.5}; transform:scale(${active?1.2:1}); box-shadow:${active?`0 0 0 2px var(--bg), 0 0 0 3.5px ${t.accent}`:'none'}; transition:opacity .3s ease, transform .3s ease, box-shadow .3s ease;`,
+        labelStyle:`font-family:'Space Mono',monospace; font-size:.66rem; letter-spacing:.04em; color:var(--sub); white-space:nowrap; pointer-events:none; opacity:${active||hov?1:0}; transform:translateX(${active||hov?0:8}px); transition:opacity .3s ease, transform .3s ease;`,
+      };
+    });
+
+    // pager
+    const pageCount = pages.length;
+    const manyPages = pageCount > 9;
+    const pagerDots = manyPages ? [] : pages.map((_, i) => ({
+      style:`width:${i===cp?20:7}px; height:7px; border-radius:999px; background:${i===cp?'var(--accent)':'var(--line)'}; transition:width .32s cubic-bezier(0.33,1,0.68,1), background-color .32s ease;`,
+    }));
+    const pBtn = (disabled) => `background:none; border:none; font-family:'Zen Kaku Gothic New',sans-serif; font-size:.9rem; font-weight:600; color:${disabled?'var(--line)':'var(--ink)'}; cursor:${disabled?'default':'pointer'}; padding:8px 14px; border-radius:999px; transition:color .2s ease; white-space:nowrap;`;
+
+    // cover
+    const coverOpened = st.coverOpened;
+    const coverOverlayStyle = `position:fixed; inset:0; z-index:80; perspective:2600px; opacity:${coverOpened?0:1}; transition:opacity var(--dur-open) cubic-bezier(0.33,1,0.68,1); ${coverOpened?'pointer-events:none;':''}`;
+    const openAngle = this.reduced ? 0 : (this.binding()==='right' ? 108 : -108);
+    const coverPanelStyle = `position:absolute; inset:0; background-color:var(--bg); color:var(--ink); cursor:pointer; transform-origin:${originSide} center; transform-style:preserve-3d; transform:rotateY(${coverOpened?openAngle:0}deg); transition:transform var(--dur-open) cubic-bezier(0.76,0,0.24,1); overflow:hidden; will-change:transform; box-shadow:${coverOpened?'40px 0 120px rgba(0,0,0,.5)':'none'};`;
+    const coverIndexStr = this.DATA.slice(0,9).map(d=>`${String(d.no).padStart(2,'0')} ${d.title}`).join('\u2003·\u2003');
+
+    // scroll affordances
+    const scrollHintStyle = `position:fixed; right:30px; bottom:36px; z-index:55; display:flex; flex-direction:column; align-items:center; gap:13px; pointer-events:none; animation:hintIn .55s cubic-bezier(0.16,1,0.3,1) both;`;
+    const topWrapStyle = `position:fixed; right:22px; bottom:26px; z-index:56; width:54px; height:54px; animation:topIn .45s cubic-bezier(0.16,1,0.3,1) both;`;
+    const showHint = !st.hideHint;
+
+    // cursor
+    const cursorStyle = `position:fixed; left:0; top:0; z-index:9999; display:flex; align-items:center; justify-content:center; pointer-events:none; border-radius:50%; mix-blend-mode:difference; border:1px solid #fff; width:${st.cursorBig?64:13}px; height:${st.cursorBig?64:13}px; transition:width .25s cubic-bezier(0.33,1,0.68,1), height .25s cubic-bezier(0.33,1,0.68,1);`;
+    const cursorLabelStyle = `font-family:'Space Mono',monospace; font-size:.6rem; letter-spacing:.04em; color:#fff; opacity:${st.cursorBig?1:0}; transition:opacity .2s ease;`;
+
+    // ---- site viewer view-model ----
+    const sc = st.siteCard;
+    const siteOverlayStyle = `position:fixed; inset:0; z-index:90; background:var(--bg); opacity:${st.siteOpen?1:0}; transform:translateY(${st.siteOpen?'0':'2%'}); pointer-events:${st.siteOpen?'auto':'none'}; transition:transform .42s cubic-bezier(0.33,1,0.68,1);`;
+    const siteSrc = sc ? sc.site : '';
+    const siteSpinnerStyle = `position:absolute; inset:0; display:${st.siteLoading?'flex':'none'}; align-items:center; justify-content:center; background:var(--bg); pointer-events:none; z-index:2;`;
+
+    return {
+      preloading: st.preloading,
+      coverShown: st.coverShown,
+      showCatalog: st.stage === 'catalog',
+      siteOpen: st.siteOpen, siteCard: sc, siteName: sc ? sc.title : '', siteTagline: sc ? sc.tagline : '',
+      siteSrc, siteOverlayStyle, siteSpinnerStyle, siteLoading: st.siteLoading,
+      closeSite:this.closeSite,
+      paperTexture: (this.props.paperTexture ?? true),
+      useCursor: st.useCursor,
+      cursorStyle, cursorLabelStyle, cursorLabel: st.cursorBig ? 'ひらく' : '',
+      coverOverlayStyle, coverPanelStyle, coverIndexStr,
+      onOpen:this.onOpen, onClose:this.onClose, onSkip:this.onSkip, onShowAll:this.onShowAll,
+      setRoot:this.setRoot, setStage:this.setStage, setCursor:this.setCursor, setHeader:this.setHeader,
+      setRing:this.setRing, scrollTop:this.scrollTop,
+      scrollHintStyle, topWrapStyle, showHint, showTop: st.showTop,
+      onPointerDown:this.onPointerDown,
+      filters, themeSwatches,
+      filteredEmpty: this.filtered().length === 0,
+      hasResults: this.filtered().length > 0,
+      enterX: this.binding()==='right' ? '56px' : '-56px',
+      baseCards, flipCards,
+      flipActive: !!flip,
+      flipStyle, flipFrontStyle, flipBackStyle, flipShadowStyle,
+      pagerDots, pageNum: cp + 1, pageCount,
+      onPrev:this.goPrev, onNext:this.goNext,
+      prevStyle: pBtn(false),
+      nextStyle: pBtn(!this.hasNext()),
+    };
+  }
+}
+</script>
+</body>
+</html>

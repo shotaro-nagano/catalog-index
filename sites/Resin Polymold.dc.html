@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style data-omelette-injected>html,body{background:transparent}</style><script data-omelette-injected>(()=>{var j=[];var x=false;var S=30000;var f=3000;document.addEventListener("DOMContentLoaded",()=>{const H=window.Babel;const G="om-src-id";if(H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[G])){H.registerPlugin(G,({types:Y})=>({visitor:{JSXOpeningElement(U,Q){const J=U.node;if(J.name&&J.name.type==="JSXMemberExpression")return;for(let V=0;V<J.attributes.length;V++){const L=J.attributes[V];if(L.type==="JSXAttribute"&&L.name&&L.name.name==="data-om-id")return}const W=Q.file&&Q.file.opts&&Q.file.opts.filename||"?";const Z=J.loc&&J.loc.start;const z=`jsx:${W}:${J.start??0}:${Z?Z.line:0}:${Z?Z.column+1:0}`;J.attributes.push(Y.jsxAttribute(Y.jsxIdentifier("data-om-id"),Y.stringLiteral(z)))}}}))}const k="om-text-extract";let A=false;if(x&&H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[k])){const Y=window.React;if(Y&&Y.useSyncExternalStore&&Y.createElement){A=true;const U={};const Q=new Set;let J=0;window.__omTextO=U;window.__omTextSet=(z)=>{for(const V in z){const L=z[V];if(L==null)delete U[V];else U[V]=L}J++;Q.forEach((V)=>V())};const W=(z)=>{Q.add(z);return()=>Q.delete(z)};const Z=()=>J;window.__OmT=function z(V){Y.useSyncExternalStore(W,Z,Z);return Y.createElement("span",{"data-om-text":V.i,className:"__om-t"},V.i in U?U[V.i]:V.children)};H.registerPlugin(k,({types:z})=>{const V={style:1,script:1,noscript:1,textarea:1,title:1,option:1,text:1,tspan:1,textPath:1};const L={placeholder:1,alt:1,title:1,label:1,"aria-label":1,"aria-description":1,"aria-placeholder":1};const _=($,C)=>z.logicalExpression("??",z.memberExpression(z.logicalExpression("||",z.memberExpression(z.identifier("window"),z.identifier("__omTextO")),z.objectExpression([])),z.stringLiteral($),true),C);const E=($)=>$.file&&$.file.opts&&$.file.opts.filename||"?";const B=($)=>$.file&&$.file.code||"";const b=($,C)=>{const X=(F)=>F&&F.start!=null&&F.end!=null&&(F.type==="StringLiteral"||F.type==="TemplateLiteral"&&F.expressions.length===0)?[F.start,F.end]:null;const N=X(C);if(N)return N;if(C&&C.type==="Identifier"){const F=$.scope.getBinding(C.name);if(F&&F.constant&&F.path.node.type==="VariableDeclarator"){return X(F.path.node.init)}}return null};const M=($,C,X)=>{const N=$.node;let F=false;const w=(K,q)=>{F=true;return z.jsxElement(z.jsxOpeningElement(z.jsxIdentifier("__OmT"),[z.jsxAttribute(z.jsxIdentifier("i"),z.stringLiteral(K))],false),z.jsxClosingElement(z.jsxIdentifier("__OmT")),[q],false)};const D=N.children.map((K)=>{if(K.type==="JSXText"){if(K.start==null||K.end==null)return K;const q=X.slice(K.start,K.end);const R=q.length-q.trimStart().length;const m=q.length-q.trimEnd().length;if(R+m>=q.length)return K;return w(`txt:${C}:${K.start+R}:${K.end-m}`,K)}if(K.type==="JSXExpressionContainer"){const q=b($,K.expression);if(q)return w(`str:${C}:${q[0]}:${q[1]}`,K)}return K});if(F)N.children=D};return{visitor:{JSXOpeningElement($,C){const X=$.node;const N=E(C);const F={};for(let w=0;w<X.attributes.length;w++){const D=X.attributes[w];if(D.type!=="JSXAttribute"||!D.name)continue;const K=D.name.name;if(!L[K])continue;if(!D.value||D.value.type!=="StringLiteral")continue;if(D.value.start==null||D.value.end==null)continue;const q=`txt:${N}:${D.value.start}:${D.value.end}`;F[K]=q;D.value=z.jsxExpressionContainer(_(q,z.stringLiteral(D.value.value)))}if(Object.keys(F).length){X.attributes.push(z.jsxAttribute(z.jsxIdentifier("data-om-text-attrs"),z.stringLiteral(JSON.stringify(F))))}},JSXElement($,C){const X=$.node.openingElement;const N=X&&X.name&&X.name.name;if(N==="__OmT")return;if(typeof N==="string"&&V[N])return;M($,E(C),B(C))},JSXFragment($,C){M($,E(C),B(C))}}}})}}const u=A?["transform-react-jsx-source",G,k]:["transform-react-jsx-source",G];document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((Y,U)=>{const Q=Y.getAttribute("data-plugins")||"";const J=u.filter((W)=>Q.indexOf(W)<0);if(J.length){Y.setAttribute("data-plugins",Q?`${Q},${J.join(",")}`:J.join(","))}if(!Y.hasAttribute("data-filename")){Y.setAttribute("data-filename",Y.getAttribute("src")||`inline-${U}`)}})});var y=window.parent;if(y&&y!==window){const H=(Q,J)=>{try{y.postMessage({__omelette_log:true,type:Q,data:J},"*")}catch{}};["log","warn","error"].forEach((Q)=>{const J=console[Q];console[Q]=(...W)=>{const Z=W.map((z)=>{try{return typeof z==="object"?JSON.stringify(z):String(z)}catch{try{return String(z)}catch{return"[unstringifiable]"}}}).join(" ");H(Q,Z);J.apply(console,W)}});window.addEventListener("error",(Q)=>{const J=Q.target;if(J&&J!==window&&J.tagName){const W=J.src||J.href||"";H("resource_error",`${J.tagName} failed to load: ${W}`)}else{H("error",`${Q.message||"Unknown error"} at ${Q.filename||"?"}:${Q.lineno||0}:${Q.colno||0}`)}},true);window.addEventListener("unhandledrejection",(Q)=>{const J=Q.reason;const W=J instanceof Error?`${J.message} ${J.stack}`:String(J);H("error",`Unhandled rejection: ${W}`)});const G=()=>{try{y.postMessage({type:"omelette:height",height:document.documentElement.scrollHeight},"*")}catch{}};if(document.readyState==="complete")G();else window.addEventListener("load",G);if(window.ResizeObserver)new ResizeObserver(G).observe(document.documentElement);const k={};let A=0;window.claude={complete(Q){return new Promise((J,W)=>{if(!j.length){W(new Error("claude.complete: no parent origin"));return}const Z=`c${++A}`;const z=()=>setTimeout(()=>{delete k[Z];W(new Error(`claude.complete: no data for ${S/1000}s`))},S);const V=z();k[Z]={resolve:J,reject:W,text:"",t:V,arm:z};try{for(const L of j){y.postMessage({__om_api:true,id:Z,body:Q},L)}}catch(L){clearTimeout(V);delete k[Z];W(L)}})}};const u={};let Y=0;window.omelette={writeFile:(Q,J)=>new Promise((W,Z)=>{if(!j.length){W();return}const z=`f${++Y}`;const V=setTimeout(()=>{delete u[z];W()},f);u[z]={resolve:W,reject:Z,t:V};try{for(const L of j){y.postMessage({__om_file:true,id:z,op:"write",path:Q,content:J},L)}}catch{clearTimeout(V);delete u[z];W()}})};const U=(Q)=>{try{return JSON.stringify(Q)}catch{return JSON.stringify(String(Q))}};window.addEventListener("message",(Q)=>{if(j.indexOf(Q.origin)<0)return;if(Q.source!==y)return;const J=Q.data;if(!J)return;if(J.type==="omelette-preview-refresh"){if(typeof J.token!=="string"||!/^[0-9a-f.-]+(\.(rc|pr-[0-9]+))?(\.[0-9]+\.[0-9a-f]{16})?$/.test(J.token))return;const z=Math.max(1,Math.floor((J.expiresAt||0)-Date.now()/1000));document.cookie="__Host-omelette-preview="+J.token+"; Path=/; Secure; SameSite=None; Partitioned; Max-Age="+z;return}if(J.__om_file_r){const z=u[J.id];if(!z)return;clearTimeout(z.t);delete u[J.id];if(J.ok)z.resolve();else z.reject(new Error(J.error||"write failed"));return}if(J.__om_api_r){const z=k[J.id];if(!z)return;if(J.error!=null){clearTimeout(z.t);delete k[J.id];z.reject(new Error(J.error));return}if(J.chunk!=null){clearTimeout(z.t);z.t=z.arm();z.text+=J.chunk;return}if(J.done){clearTimeout(z.t);delete k[J.id];z.resolve(J.text!=null?J.text:z.text);return}return}if(!J.__om_eval)return;const W=J;const Z=(z)=>{Q.source.postMessage({...z,__om_eval_r:1,id:W.id},Q.origin)};try{const z=(0,eval)(W.code);if(z&&typeof z.then==="function"){z.then((V)=>Z({ok:1,v:U(V)}),(V)=>Z({ok:0,e:String(V)}))}else{Z({ok:1,v:U(z)})}}catch(z){Z({ok:0,e:String(z)})}})}})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#0F1115;--surface:#171A20;--ink:#EDF0F2;--sub:#8A929C;--line:#262B33;--lime:#C6F03A;--lime2:#A8D62A;--gray:#5A6470;--cyan:#46D6C8}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:'Zen Kaku Gothic New',sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:16px;overflow-x:hidden}
+  .sg{font-family:'Space Grotesk',sans-serif}
+  a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+  .wrap{width:100%;max-width:1100px;margin:0 auto;padding:0 24px}
+  .reveal{animation:rise both;animation-timeline:view();animation-range:entry 2% cover 32%}
+  @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 24px;transition:background .4s,padding .4s,border-color .4s;border-bottom:1px solid transparent}
+  .nav.solid{background:rgba(15,17,21,.9);backdrop-filter:blur(10px);padding:12px 24px;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.12rem;letter-spacing:-.01em}
+  .brand .mk{width:30px;height:30px;border-radius:8px;background:var(--lime);color:#0F1115;display:grid;place-items:center;font-weight:700;font-size:1rem}
+  .brand small{display:block;font-family:'Zen Kaku Gothic New';font-size:.52rem;letter-spacing:.22em;color:var(--sub);font-weight:500}
+  .nav-links{display:none;gap:26px;align-items:center}
+  .nav-links a{font-size:.9rem;white-space:nowrap}.nav-links a:hover{color:var(--lime)}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--lime);color:#0F1115;border:none;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.94rem;padding:13px 26px;border-radius:8px;transition:background .3s,transform .3s}
+  .btn:hover{background:var(--lime2);transform:translateY(-2px)}
+  .btn.line{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.line:hover{border-color:var(--lime);color:var(--lime)}
+  .menu-btn{display:grid;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+  .menu-btn span{width:24px;height:2.5px;background:var(--ink);border-radius:3px;transition:.3s}
+  .menu-btn.x span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}.menu-btn.x span:nth-child(2){opacity:0}.menu-btn.x span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+  .drawer{position:fixed;inset:0;z-index:49;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;pointer-events:none;transition:opacity .4s}
+  .drawer.open{opacity:1;pointer-events:auto}.drawer a{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.5rem}
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:124px 0 80px;overflow:hidden;background:radial-gradient(70% 70% at 78% 30%,#19211A,#0F1115)}
+  .mold{position:absolute;right:12vw;top:50%;transform:translateY(-50%);width:min(40vw,300px);height:min(40vw,300px);z-index:0}
+  .mold .ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--line)}
+  .mold .ring:nth-child(2){inset:14%;border-color:rgba(198,240,58,.3)}
+  .mold .ring:nth-child(3){inset:28%;border-color:rgba(198,240,58,.2)}
+  .mold .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:36%;height:36%;border-radius:14px;background:linear-gradient(135deg,var(--lime),var(--cyan));box-shadow:0 0 50px rgba(198,240,58,.3);animation:spin 12s linear infinite}
+  .pellets{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .pellets i{position:absolute;width:8px;height:8px;border-radius:3px;background:var(--lime);opacity:0;animation:flow var(--d) linear infinite}
+  .hero .wrap{position:relative;z-index:3}
+  .kick{display:inline-flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.78rem;letter-spacing:.1em;color:var(--lime);border:1px solid var(--line);padding:6px 14px;border-radius:999px}
+  .kick::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime)}
+  h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(2.6rem,8vw,5rem);line-height:1.04;letter-spacing:-.02em;margin:20px 0 0}
+  h1 em{font-style:normal;color:var(--lime)}
+  .hero p{color:var(--sub);max-width:38ch;margin:22px 0 32px;font-size:1.05rem}
+  .hero-cta{display:flex;gap:13px;flex-wrap:wrap}
+  .anim{animation:heroRise 1s cubic-bezier(.16,1,.3,1) both}
+  @keyframes heroRise{from{transform:translateY(26px)}to{transform:none}}
+  .specs{display:flex;gap:26px;flex-wrap:wrap;margin-top:42px;padding-top:24px;border-top:1px solid var(--line)}
+  .sp .v{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.7rem;color:var(--lime)}
+  .sp .k{font-size:.72rem;color:var(--sub);letter-spacing:.04em}
+  section{padding:clamp(64px,10vw,116px) 0}
+  .ey{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.78rem;letter-spacing:.14em;color:var(--lime);text-transform:uppercase}
+  h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.1;letter-spacing:-.01em;margin:12px 0 0}
+  .lead{color:var(--sub);max-width:56ch;margin-top:14px}
+  .svc{display:grid;grid-template-columns:1fr;gap:1px;margin-top:48px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .sc{background:var(--bg);padding:30px 26px;transition:background .3s}
+  .sc:hover{background:var(--surface)}
+  .sc .n{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.72rem;color:var(--lime)}
+  .sc h3{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.24rem;margin:12px 0 10px}
+  .sc p{color:var(--sub);font-size:.9rem}
+  .stats{background:var(--surface);border-block:1px solid var(--line)}
+  .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 24px;margin-top:40px}
+  .stat .v{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(2.2rem,6vw,3.4rem);line-height:1}
+  .stat .v em{color:var(--lime);font-style:normal}
+  .stat .k{color:var(--sub);font-size:.86rem;margin-top:8px}
+  .company .wrap{display:grid;grid-template-columns:1fr;gap:36px}
+  .crow{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.94rem}
+  .crow span:first-child{font-family:'Space Grotesk',sans-serif;color:var(--sub);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase}
+  .cta{text-align:center;background:linear-gradient(150deg,#1A2418,#0F1115);border-top:1px solid var(--line)}
+  footer{border-top:1px solid var(--line);padding:50px 0 38px}
+  .ft{display:flex;flex-direction:column;gap:18px;justify-content:space-between}
+  .fl{display:flex;gap:20px;flex-wrap:wrap;font-size:.88rem;color:var(--sub)}
+  .copy{margin-top:36px;font-family:'Space Grotesk',sans-serif;font-size:.74rem;color:var(--sub);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+  @keyframes flow{0%{transform:translateY(0);opacity:0}10%{opacity:1}100%{transform:translateY(-200px);opacity:0}}
+  @media(min-width:640px){.stat-grid{grid-template-columns:repeat(4,1fr)}}
+  @media(min-width:760px){.svc{grid-template-columns:repeat(3,1fr)}.company .wrap{grid-template-columns:1.1fr .9fr;gap:54px}.ft{flex-direction:row;align-items:flex-start}}
+  @media(min-width:880px){.nav-links{display:flex}.menu-btn,.drawer{display:none}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important}.reveal{opacity:1;transform:none}.pellets{display:none}.mold .core{animation:none}}
+</style>
+</helmet>
+
+<div>
+  <nav class="nav {{ navClass }}">
+    <a href="#top" class="brand"><span class="mk">P</span><span>POLYMOLD<small>樹脂成形</small></span></a>
+    <div class="nav-links">
+      <a href="#service">技術</a><a href="#stats">設備</a><a href="#company">会社概要</a><a href="#contact">お問い合わせ</a>
+    </div>
+    <button type="button" class="menu-btn {{ menuClass }}" aria-label="メニュー" onClick="{{ toggleMenu }}"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="drawer {{ drawerClass }}"><a href="#service" onClick="{{ closeMenu }}">技術</a><a href="#stats" onClick="{{ closeMenu }}">設備</a><a href="#company" onClick="{{ closeMenu }}">会社概要</a></div>
+
+  <header class="hero" id="top">
+    <div class="mold" aria-hidden="true"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="core"></div></div>
+    <div class="pellets" aria-hidden="true"><i style="right:18vw;bottom:20%;--d:4s"></i><i style="right:24vw;bottom:24%;--d:5s;animation-delay:-2s"></i><i style="right:14vw;bottom:18%;--d:4.5s;animation-delay:-3s"></i></div>
+    <div class="wrap">
+      <span class="kick sg anim" style="animation-delay:.05s">PRECISION INJECTION MOLDING / 静岡県浜松市</span>
+      <h1 class="sg anim" style="animation-delay:.18s">樹脂で、<br><em>かたちにする</em>。</h1>
+      <p class="anim" style="animation-delay:.34s">医療機器から自動車部品まで。金型設計から量産・組立まで一貫対応する、精密射出成形メーカーです。</p>
+      <div class="hero-cta anim" style="animation-delay:.5s">
+        <a href="#contact" class="btn">試作の相談 <span>→</span></a>
+        <a href="#service" class="btn line">技術を見る</a>
+      </div>
+      <div class="specs anim" style="animation-delay:.66s">
+        <div class="sp"><div class="v sg">±0.01<span style="font-size:.6em">mm</span></div><div class="k">成形精度</div></div>
+        <div class="sp"><div class="v sg">48</div><div class="k">成形機台数</div></div>
+        <div class="sp"><div class="v sg">24h</div><div class="k">無人稼働</div></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="service">
+    <div class="wrap">
+      <div class="reveal"><div class="ey">Service</div><h2 class="sg">設計から量産まで、一貫。</h2><p class="lead">金型の設計・製作を社内で完結。試作から月産百万個の量産まで、品質を安定供給します。</p></div>
+      <div class="svc">
+        <div class="sc reveal"><div class="n sg">S-01</div><h3 class="sg">金型設計・製作</h3><p>3D CADで流動解析を行い、ヒケ・ソリを抑えた金型を社内で製作します。</p></div>
+        <div class="sc reveal"><div class="n sg">S-02</div><h3 class="sg">精密射出成形</h3><p>エンプラ・スーパーエンプラまで対応。±0.01mmの寸法精度で安定成形。</p></div>
+        <div class="sc reveal"><div class="n sg">S-03</div><h3 class="sg">インサート・組立</h3><p>金属インサート成形、二色成形、組立・検査まで一括で承ります。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stats" class="stats">
+    <div class="wrap">
+      <div class="reveal"><div class="ey">Capability</div><h2 class="sg">数字で見る生産力。</h2></div>
+      <div class="stat-grid">
+        <div class="stat reveal"><div class="v sg"><em>48</em>台</div><div class="k">射出成形機（5〜850t）</div></div>
+        <div class="stat reveal"><div class="v sg">±0.01</div><div class="k">成形精度 (mm)</div></div>
+        <div class="stat reveal"><div class="v sg">99.8<em>%</em></div><div class="k">品質合格率</div></div>
+        <div class="stat reveal"><div class="v sg">1972</div><div class="k">創業</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="company" class="company">
+    <div class="wrap">
+      <div class="reveal"><div class="ey">Company</div><h2 class="sg">会社概要</h2>
+        <div style="margin-top:24px">
+          <div class="crow"><span>商号</span><span>ポリモールド工業株式会社</span></div>
+          <div class="crow"><span>創業</span><span>1972年</span></div>
+          <div class="crow"><span>代表</span><span>代表取締役 樹脂田 成</span></div>
+          <div class="crow"><span>所在地</span><span>静岡県浜松市東区XX</span></div>
+          <div class="crow"><span>従業員</span><span>126名</span></div>
+          <div class="crow"><span>認証</span><span>ISO 9001 / ISO 13485（医療）</span></div>
+        </div>
+      </div>
+      <div class="reveal" style="background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:30px">
+        <div class="ey">Quality Policy</div>
+        <p class="sg" style="font-size:1.4rem;line-height:1.4;margin:14px 0 14px">「見えない一個まで、<br>同じ品質で。」</p>
+        <p style="color:var(--sub);font-size:.9rem">全数の寸法をインライン検査し、トレーサビリティを確保。医療・車載の厳しい基準に応えます。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="cta">
+    <div class="wrap reveal">
+      <div class="ey">Contact</div>
+      <h2 class="sg" style="margin-top:12px">その部品、<br>樹脂で軽くできます。</h2>
+      <p class="lead" style="margin:18px auto 30px">図面・3Dデータをお送りいただければ、成形可否と工法のご提案をお返しします。NDA対応可。</p>
+      <a href="#" class="btn">試作・お見積り依頼 <span>→</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="ft">
+        <div><div class="brand"><span class="mk">P</span><span class="sg">POLYMOLD</span></div><p style="color:var(--sub);font-size:.86rem;margin-top:12px;max-width:30ch">静岡・浜松の精密樹脂成形メーカー。金型設計から量産・組立まで一貫対応。</p></div>
+        <nav class="fl"><a href="#service">技術</a><a href="#stats">設備</a><a href="#company">会社概要</a></nav>
+      </div>
+      <div class="copy"><span>© 2026 POLYMOLD Industry Co., Ltd.</span><span>ISO 9001 / 13485 CERTIFIED</span></div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { scrolled:false, menu:false };
+  componentDidMount(){ this._sc=()=>{ const s=(window.scrollY||0)>40; if(s!==this.state.scrolled) this.setState({scrolled:s}); }; window.addEventListener('scroll',this._sc,{passive:true}); }
+  componentWillUnmount(){ window.removeEventListener('scroll',this._sc); }
+  toggleMenu=()=>this.setState(s=>({menu:!s.menu}));
+  closeMenu=()=>this.setState({menu:false});
+  renderVals(){ return { navClass:this.state.scrolled?'solid':'', menuClass:this.state.menu?'x':'', drawerClass:this.state.menu?'open':'', toggleMenu:this.toggleMenu, closeMenu:this.closeMenu }; }
+}
+</script>
+</body>
+</html>

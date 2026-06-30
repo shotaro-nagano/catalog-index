@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style data-omelette-injected>html,body{background:transparent}</style><script data-omelette-injected>(()=>{var j=[];var x=false;var S=30000;var f=3000;document.addEventListener("DOMContentLoaded",()=>{const H=window.Babel;const G="om-src-id";if(H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[G])){H.registerPlugin(G,({types:Y})=>({visitor:{JSXOpeningElement(U,Q){const J=U.node;if(J.name&&J.name.type==="JSXMemberExpression")return;for(let V=0;V<J.attributes.length;V++){const L=J.attributes[V];if(L.type==="JSXAttribute"&&L.name&&L.name.name==="data-om-id")return}const W=Q.file&&Q.file.opts&&Q.file.opts.filename||"?";const Z=J.loc&&J.loc.start;const z=`jsx:${W}:${J.start??0}:${Z?Z.line:0}:${Z?Z.column+1:0}`;J.attributes.push(Y.jsxAttribute(Y.jsxIdentifier("data-om-id"),Y.stringLiteral(z)))}}}))}const k="om-text-extract";let A=false;if(x&&H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[k])){const Y=window.React;if(Y&&Y.useSyncExternalStore&&Y.createElement){A=true;const U={};const Q=new Set;let J=0;window.__omTextO=U;window.__omTextSet=(z)=>{for(const V in z){const L=z[V];if(L==null)delete U[V];else U[V]=L}J++;Q.forEach((V)=>V())};const W=(z)=>{Q.add(z);return()=>Q.delete(z)};const Z=()=>J;window.__OmT=function z(V){Y.useSyncExternalStore(W,Z,Z);return Y.createElement("span",{"data-om-text":V.i,className:"__om-t"},V.i in U?U[V.i]:V.children)};H.registerPlugin(k,({types:z})=>{const V={style:1,script:1,noscript:1,textarea:1,title:1,option:1,text:1,tspan:1,textPath:1};const L={placeholder:1,alt:1,title:1,label:1,"aria-label":1,"aria-description":1,"aria-placeholder":1};const _=($,C)=>z.logicalExpression("??",z.memberExpression(z.logicalExpression("||",z.memberExpression(z.identifier("window"),z.identifier("__omTextO")),z.objectExpression([])),z.stringLiteral($),true),C);const E=($)=>$.file&&$.file.opts&&$.file.opts.filename||"?";const B=($)=>$.file&&$.file.code||"";const b=($,C)=>{const X=(F)=>F&&F.start!=null&&F.end!=null&&(F.type==="StringLiteral"||F.type==="TemplateLiteral"&&F.expressions.length===0)?[F.start,F.end]:null;const N=X(C);if(N)return N;if(C&&C.type==="Identifier"){const F=$.scope.getBinding(C.name);if(F&&F.constant&&F.path.node.type==="VariableDeclarator"){return X(F.path.node.init)}}return null};const M=($,C,X)=>{const N=$.node;let F=false;const w=(K,q)=>{F=true;return z.jsxElement(z.jsxOpeningElement(z.jsxIdentifier("__OmT"),[z.jsxAttribute(z.jsxIdentifier("i"),z.stringLiteral(K))],false),z.jsxClosingElement(z.jsxIdentifier("__OmT")),[q],false)};const D=N.children.map((K)=>{if(K.type==="JSXText"){if(K.start==null||K.end==null)return K;const q=X.slice(K.start,K.end);const R=q.length-q.trimStart().length;const m=q.length-q.trimEnd().length;if(R+m>=q.length)return K;return w(`txt:${C}:${K.start+R}:${K.end-m}`,K)}if(K.type==="JSXExpressionContainer"){const q=b($,K.expression);if(q)return w(`str:${C}:${q[0]}:${q[1]}`,K)}return K});if(F)N.children=D};return{visitor:{JSXOpeningElement($,C){const X=$.node;const N=E(C);const F={};for(let w=0;w<X.attributes.length;w++){const D=X.attributes[w];if(D.type!=="JSXAttribute"||!D.name)continue;const K=D.name.name;if(!L[K])continue;if(!D.value||D.value.type!=="StringLiteral")continue;if(D.value.start==null||D.value.end==null)continue;const q=`txt:${N}:${D.value.start}:${D.value.end}`;F[K]=q;D.value=z.jsxExpressionContainer(_(q,z.stringLiteral(D.value.value)))}if(Object.keys(F).length){X.attributes.push(z.jsxAttribute(z.jsxIdentifier("data-om-text-attrs"),z.stringLiteral(JSON.stringify(F))))}},JSXElement($,C){const X=$.node.openingElement;const N=X&&X.name&&X.name.name;if(N==="__OmT")return;if(typeof N==="string"&&V[N])return;M($,E(C),B(C))},JSXFragment($,C){M($,E(C),B(C))}}}})}}const u=A?["transform-react-jsx-source",G,k]:["transform-react-jsx-source",G];document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((Y,U)=>{const Q=Y.getAttribute("data-plugins")||"";const J=u.filter((W)=>Q.indexOf(W)<0);if(J.length){Y.setAttribute("data-plugins",Q?`${Q},${J.join(",")}`:J.join(","))}if(!Y.hasAttribute("data-filename")){Y.setAttribute("data-filename",Y.getAttribute("src")||`inline-${U}`)}})});var y=window.parent;if(y&&y!==window){const H=(Q,J)=>{try{y.postMessage({__omelette_log:true,type:Q,data:J},"*")}catch{}};["log","warn","error"].forEach((Q)=>{const J=console[Q];console[Q]=(...W)=>{const Z=W.map((z)=>{try{return typeof z==="object"?JSON.stringify(z):String(z)}catch{try{return String(z)}catch{return"[unstringifiable]"}}}).join(" ");H(Q,Z);J.apply(console,W)}});window.addEventListener("error",(Q)=>{const J=Q.target;if(J&&J!==window&&J.tagName){const W=J.src||J.href||"";H("resource_error",`${J.tagName} failed to load: ${W}`)}else{H("error",`${Q.message||"Unknown error"} at ${Q.filename||"?"}:${Q.lineno||0}:${Q.colno||0}`)}},true);window.addEventListener("unhandledrejection",(Q)=>{const J=Q.reason;const W=J instanceof Error?`${J.message} ${J.stack}`:String(J);H("error",`Unhandled rejection: ${W}`)});const G=()=>{try{y.postMessage({type:"omelette:height",height:document.documentElement.scrollHeight},"*")}catch{}};if(document.readyState==="complete")G();else window.addEventListener("load",G);if(window.ResizeObserver)new ResizeObserver(G).observe(document.documentElement);const k={};let A=0;window.claude={complete(Q){return new Promise((J,W)=>{if(!j.length){W(new Error("claude.complete: no parent origin"));return}const Z=`c${++A}`;const z=()=>setTimeout(()=>{delete k[Z];W(new Error(`claude.complete: no data for ${S/1000}s`))},S);const V=z();k[Z]={resolve:J,reject:W,text:"",t:V,arm:z};try{for(const L of j){y.postMessage({__om_api:true,id:Z,body:Q},L)}}catch(L){clearTimeout(V);delete k[Z];W(L)}})}};const u={};let Y=0;window.omelette={writeFile:(Q,J)=>new Promise((W,Z)=>{if(!j.length){W();return}const z=`f${++Y}`;const V=setTimeout(()=>{delete u[z];W()},f);u[z]={resolve:W,reject:Z,t:V};try{for(const L of j){y.postMessage({__om_file:true,id:z,op:"write",path:Q,content:J},L)}}catch{clearTimeout(V);delete u[z];W()}})};const U=(Q)=>{try{return JSON.stringify(Q)}catch{return JSON.stringify(String(Q))}};window.addEventListener("message",(Q)=>{if(j.indexOf(Q.origin)<0)return;if(Q.source!==y)return;const J=Q.data;if(!J)return;if(J.type==="omelette-preview-refresh"){if(typeof J.token!=="string"||!/^[0-9a-f.-]+(\.(rc|pr-[0-9]+))?(\.[0-9]+\.[0-9a-f]{16})?$/.test(J.token))return;const z=Math.max(1,Math.floor((J.expiresAt||0)-Date.now()/1000));document.cookie="__Host-omelette-preview="+J.token+"; Path=/; Secure; SameSite=None; Partitioned; Max-Age="+z;return}if(J.__om_file_r){const z=u[J.id];if(!z)return;clearTimeout(z.t);delete u[J.id];if(J.ok)z.resolve();else z.reject(new Error(J.error||"write failed"));return}if(J.__om_api_r){const z=k[J.id];if(!z)return;if(J.error!=null){clearTimeout(z.t);delete k[J.id];z.reject(new Error(J.error));return}if(J.chunk!=null){clearTimeout(z.t);z.t=z.arm();z.text+=J.chunk;return}if(J.done){clearTimeout(z.t);delete k[J.id];z.resolve(J.text!=null?J.text:z.text);return}return}if(!J.__om_eval)return;const W=J;const Z=(z)=>{Q.source.postMessage({...z,__om_eval_r:1,id:W.id},Q.origin)};try{const z=(0,eval)(W.code);if(z&&typeof z.then==="function"){z.then((V)=>Z({ok:1,v:U(V)}),(V)=>Z({ok:0,e:String(V)}))}else{Z({ok:1,v:U(z)})}}catch(z){Z({ok:0,e:String(z)})}})}})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{--bg:#F4EDE2;--surface:#FBF7EF;--ink:#2A1B12;--sub:#7B6A5B;--line:#E4D9C8;--acc:#B4502A;--acc2:#8A3A1E;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{background:var(--bg);color:var(--ink);font-family:'Zen Kaku Gothic New',sans-serif;line-height:1.85;font-size:16px;overflow-x:hidden;}
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 22px;}
+  .serif{font-family:'Fraunces',serif;}
+  .reveal{animation:revealUp both;animation-timeline:view();animation-range:entry 2% cover 30%;}
+  @keyframes revealUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:none;}}
+  /* nav */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 22px;transition:background .4s ease,padding .4s ease,box-shadow .4s ease;}
+  .nav.solid{background:rgba(244,237,226,.9);backdrop-filter:blur(12px);padding:12px 22px;box-shadow:0 1px 0 var(--line);}
+  .nav .brand{font-family:'Fraunces',serif;font-weight:600;font-size:1.25rem;letter-spacing:.01em;color:#F6EEE3;transition:color .4s ease;}
+  .nav.solid .brand{color:var(--ink);}
+  .nav .brand .jp{font-family:'Shippori Mincho',serif;font-size:.66rem;letter-spacing:.3em;color:var(--acc);display:block;margin-top:1px;}
+  .nav-links{display:none;}
+  .menu-btn{display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;}
+  .menu-btn span{width:24px;height:2px;background:#F6EEE3;transition:transform .3s,opacity .3s,background .4s;}
+  .nav.solid .menu-btn span{background:var(--ink);}
+  .menu-btn.x span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .menu-btn.x span:nth-child(2){opacity:0;}
+  .menu-btn.x span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  .drawer{position:fixed;inset:0;z-index:49;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;opacity:0;pointer-events:none;transition:opacity .4s ease;}
+  .drawer.open{opacity:1;pointer-events:auto;}
+  .drawer a{font-family:'Fraunces',serif;font-size:1.7rem;color:var(--ink);}
+  .drawer .jpl{font-family:'Zen Kaku Gothic New';font-size:.8rem;color:var(--sub);letter-spacing:.2em;}
+  /* hero */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:0 0 9vh;overflow:hidden;}
+  .hero-bg{position:absolute;inset:0;background-image:url(../images/aoyama-hero.png);background-size:cover;background-position:center;}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,8,.34),rgba(20,12,8,.06) 40%,rgba(20,12,8,.5));}
+  .hero .wrap{position:relative;z-index:2;color:#F6EEE3;}
+  .kicker{font-family:'Space Mono','Zen Kaku Gothic New',monospace;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;}
+  .hero h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(2.6rem,9vw,5.4rem);line-height:1.04;letter-spacing:-.01em;margin:18px 0 0;text-wrap:balance;}
+  .hero p{max-width:34ch;margin:22px 0 30px;font-size:clamp(.98rem,2.4vw,1.12rem);color:#EADDCF;}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#fff;padding:15px 26px;border-radius:2px;font-weight:700;font-size:.95rem;border:none;cursor:pointer;transition:transform .2s ease,background .2s ease;}
+  .btn:hover{transform:translateY(-2px);background:var(--acc2);}
+  .btn.ghost{background:transparent;color:#F6EEE3;border:1px solid rgba(246,238,227,.5);}
+  .btn.ghost:hover{background:rgba(246,238,227,.12);}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;}
+  .scrollcue{position:absolute;right:22px;bottom:30px;z-index:2;writing-mode:vertical-rl;font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.3em;color:#EADDCF;display:flex;align-items:center;gap:10px;}
+  .scrollcue::after{content:"";width:1px;height:46px;background:linear-gradient(#EADDCF,transparent);animation:cue 1.8s ease-in-out infinite;}
+  /* sections */
+  section{padding:clamp(64px,11vw,128px) 0;}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--acc);}
+  h2{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(1.9rem,5.5vw,3.2rem);line-height:1.12;letter-spacing:-.01em;margin:14px 0 0;text-wrap:balance;}
+  .lead{color:var(--sub);font-size:1.04rem;margin-top:18px;max-width:60ch;}
+  .split{display:grid;grid-template-columns:1fr;gap:38px;align-items:center;}
+  .story-img{position:relative;border-radius:6px;overflow:hidden;box-shadow:0 30px 70px rgba(60,30,10,.18);aspect-ratio:4/5;}
+  .story-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.16,1,.3,1);}
+  .story-img:hover img{transform:scale(1.05);}
+  .stat-row{display:flex;gap:30px;flex-wrap:wrap;margin-top:30px;}
+  .stat .n{font-family:'Fraunces',serif;font-size:2rem;color:var(--acc);}
+  .stat .l{font-size:.82rem;color:var(--sub);}
+  .beans{display:grid;grid-template-columns:1fr;gap:22px;margin-top:46px;}
+  .bean{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:26px;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s;}
+  .bean:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(60,30,10,.12);}
+  .bean .dot{width:46px;height:46px;border-radius:50%;margin-bottom:18px;}
+  .bean h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.3rem;}
+  .bean .org{font-size:.8rem;color:var(--sub);margin:3px 0 14px;letter-spacing:.04em;}
+  .bean .notes{font-size:.92rem;color:var(--sub);min-height:3em;}
+  .bean .price{font-family:'Fraunces',serif;font-size:1.4rem;margin-top:16px;display:flex;align-items:baseline;gap:6px;}
+  .bean .price small{font-size:.7rem;color:var(--sub);}
+  .steps{display:grid;grid-template-columns:1fr;gap:30px;margin-top:46px;}
+  .step{border-top:1px solid var(--line);padding-top:22px;}
+  .step .num{font-family:'Fraunces',serif;font-size:2.4rem;color:var(--acc);line-height:1;}
+  .step h3{font-size:1.12rem;margin:12px 0 8px;font-weight:700;}
+  .step p{font-size:.92rem;color:var(--sub);}
+  .shop{background:var(--ink);color:#F4EDE2;}
+  .shop .wrap{display:grid;grid-template-columns:1fr;gap:40px;}
+  .shop h2{color:#F4EDE2;}
+  .info-row{display:flex;justify-content:space-between;gap:18px;padding:15px 0;border-bottom:1px solid rgba(244,237,226,.16);font-size:.95rem;}
+  .info-row span:first-child{color:#C9B7A4;letter-spacing:.08em;font-size:.82rem;}
+  .map{border-radius:8px;overflow:hidden;min-height:280px;position:relative;background:#3A2A20;}
+  .map .pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);color:var(--acc);font-size:2rem;}
+  .map .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(244,237,226,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(244,237,226,.07) 1px,transparent 1px);background-size:34px 34px;}
+  .cta{text-align:center;background:linear-gradient(160deg,#B4502A,#7A2E14);color:#fff;}
+  .cta h2{color:#fff;}
+  .cta .lead{color:rgba(255,255,255,.82);margin:18px auto 30px;}
+  footer{background:var(--bg);border-top:1px solid var(--line);padding:54px 0 40px;}
+  .foot-top{display:flex;flex-direction:column;gap:22px;justify-content:space-between;}
+  .foot-links{display:flex;gap:22px;flex-wrap:wrap;font-size:.9rem;color:var(--sub);}
+  .foot-bottom{margin-top:40px;font-size:.78rem;color:var(--sub);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  @keyframes cue{0%,100%{opacity:.3;}50%{opacity:1;}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(34px);}to{opacity:1;transform:none;}}
+  .hero .anim{animation:heroRise 1s cubic-bezier(.16,1,.3,1) both;}
+  @keyframes heroRise{from{transform:translateY(26px);}to{transform:none;}}
+  @media(min-width:760px){
+    .split{grid-template-columns:1.05fr .95fr;gap:60px;}
+    .beans{grid-template-columns:repeat(3,1fr);}
+    .steps{grid-template-columns:repeat(3,1fr);}
+    .shop .wrap{grid-template-columns:1fr 1fr;align-items:center;}
+    .foot-top{flex-direction:row;align-items:flex-start;}
+  }
+  @media(min-width:880px){
+    .nav-links{display:flex;gap:30px;align-items:center;}
+    .nav-links a{font-size:.9rem;color:#F6EEE3;position:relative;padding:4px 0;transition:color .4s ease;}
+    .nav.solid .nav-links a{color:var(--ink);}
+    .nav-links a:last-child{color:var(--acc) !important;}
+    .nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--acc);transition:width .3s;}
+    .nav-links a:hover::after{width:100%;}
+    .menu-btn{display:none;}
+    .drawer{display:none;}
+  }
+</style>
+</helmet>
+
+<div>
+  <nav class="nav {{ navClass }}">
+    <a href="#top" class="brand">Aoyama<span class="jp">珈琲焙煎所</span></a>
+    <div class="nav-links">
+      <a href="#story">焙煎所について</a>
+      <a href="#beans">豆を選ぶ</a>
+      <a href="#roast">焙煎のこだわり</a>
+      <a href="#shop">店舗案内</a>
+      <a href="#order" style="color:var(--acc);font-weight:700;">オンライン購入</a>
+    </div>
+    <button type="button" class="menu-btn {{ menuClass }}" aria-label="メニュー" onClick="{{ toggleMenu }}"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="drawer {{ drawerClass }}">
+    <a href="#story" onClick="{{ closeMenu }}">焙煎所について</a>
+    <a href="#beans" onClick="{{ closeMenu }}">豆を選ぶ</a>
+    <a href="#roast" onClick="{{ closeMenu }}">焙煎のこだわり</a>
+    <a href="#shop" onClick="{{ closeMenu }}">店舗案内</a>
+    <a href="#order" onClick="{{ closeMenu }}" style="color:var(--acc);">オンライン購入</a>
+  </div>
+
+  <header class="hero" id="top">
+    <div class="hero-bg"></div>
+    <div class="wrap">
+      <div class="kicker anim" style="animation-delay:.1s;">Specialty Coffee · Minami-Aoyama · Since 2017</div>
+      <h1 class="anim" style="animation-delay:.25s;">一杯のために、<br>豆と向き合う。</h1>
+      <p class="anim" style="animation-delay:.5s;">青山の小さな焙煎所から。生産者の個性を、深すぎず浅すぎない一点の焙煎で引き出します。</p>
+      <div class="hero-cta anim" style="animation-delay:.7s;">
+        <a href="#order" class="btn">豆を購入する <span>→</span></a>
+        <a href="#story" class="btn ghost">焙煎所のこと</a>
+      </div>
+    </div>
+    <div class="scrollcue">SCROLL</div>
+  </header>
+
+  <section id="story">
+    <div class="wrap split">
+      <div class="reveal">
+        <div class="eyebrow">About the Roastery</div>
+        <h2 class="serif">小さな焙煎機の前で、<br>毎朝、火と対話する。</h2>
+        <p class="lead">2017年、骨董通りの裏路地に5坪の焙煎所をひらきました。焙煎士・中村蓮が、1バッチ12kgの直火式焙煎機で、生豆の水分と密度を指先で確かめながら、その日の温度と湿度に合わせて焙煎曲線を描きます。</p>
+        <p class="lead">扱うのは、生産地まで足を運んで選んだスペシャルティグレードのみ。誰がどんな畑で育てたかが見える豆だけを、少量ずつ焼いています。</p>
+        <div class="stat-row">
+          <div class="stat"><div class="n serif">12<small style="font-size:.6em;">kg</small></div><div class="l">1バッチ焙煎量</div></div>
+          <div class="stat"><div class="n serif">9</div><div class="l">取り扱い産地</div></div>
+          <div class="stat"><div class="n serif">48h</div><div class="l">焙煎後の最適熟成</div></div>
+        </div>
+      </div>
+      <div class="story-img reveal" style="transition-delay:.12s;"><img src="../images/aoyama-detail.png" alt="焙煎した珈琲豆"></div>
+    </div>
+  </section>
+
+  <section id="beans" style="background:var(--surface);border-block:1px solid var(--line);">
+    <div class="wrap">
+      <div class="reveal"><div class="eyebrow">Our Beans</div><h2 class="serif">今月の豆。</h2><p class="lead">毎月入れ替わる、旬のシングルオリジンと定番ブレンド。100g / 200gでお選びいただけます。</p></div>
+      <div class="beans">
+        <sc-for list="{{ beans }}" as="b" hint-placeholder-count="3">
+          <article class="bean reveal" style="transition-delay:{{ b.delay }};">
+            <div class="dot" style="background:{{ b.color }};"></div>
+            <h3 class="serif">{{ b.name }}</h3>
+            <div class="org">{{ b.origin }}</div>
+            <div class="notes">{{ b.notes }}</div>
+            <div class="price serif">¥{{ b.price }} <small>/ 200g</small></div>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="roast">
+    <div class="wrap">
+      <div class="reveal"><div class="eyebrow">The Craft</div><h2 class="serif">焙煎のこだわり、三つ。</h2></div>
+      <div class="steps">
+        <div class="step reveal"><div class="num serif">01</div><h3>生豆の見極め</h3><p>ハンドピックで欠点豆を一粒ずつ取り除き、密度の揃った豆だけを焙煎に回します。雑味の芽を、火を入れる前に摘む。</p></div>
+        <div class="step reveal" style="transition-delay:.1s;"><div class="num serif">02</div><h3>一点の焙煎</h3><p>豆ごとに最適な“一点”を狙い、ハゼの音と香りで着地点を判断。深すぎず浅すぎない、素材の輪郭が立つ焙煎度に。</p></div>
+        <div class="step reveal" style="transition-delay:.2s;"><div class="num serif">03</div><h3>焼きたてを届ける</h3><p>注文を受けてから焙煎し、ガス抜きの48時間を経て発送。いちばん華やぐタイミングでご自宅へ。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop" class="shop">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow">Shop & Roastery</div>
+        <h2 class="serif">青山の路地で、<br>お待ちしています。</h2>
+        <div style="margin-top:26px;">
+          <div class="info-row"><span>所在地</span><span>東京都港区南青山5-12-XX</span></div>
+          <div class="info-row"><span>営業時間</span><span>10:00 – 19:00</span></div>
+          <div class="info-row"><span>定休日</span><span>火曜日</span></div>
+          <div class="info-row"><span>最寄</span><span>表参道駅 B1出口より徒歩6分</span></div>
+          <div class="info-row"><span>電話</span><span>03-XXXX-XXXX</span></div>
+        </div>
+      </div>
+      <div class="map reveal" style="transition-delay:.1s;"><div class="grid"></div><div class="pin">●</div></div>
+    </div>
+  </section>
+
+  <section id="order" class="cta">
+    <div class="wrap reveal">
+      <div class="eyebrow" style="color:rgba(255,255,255,.8);">Online Store</div>
+      <h2 class="serif">焼きたての一杯を、<br>あなたの台所へ。</h2>
+      <p class="lead">全国送料一律¥350、5,000円以上で送料無料。定期便なら毎月10%オフでお届けします。</p>
+      <a href="#" class="btn" style="background:#fff;color:var(--acc);">オンラインストアへ <span>→</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-top">
+        <div>
+          <div class="brand serif" style="font-size:1.4rem;">Aoyama Coffee Roasters</div>
+          <p style="color:var(--sub);font-size:.86rem;margin-top:10px;max-width:30ch;">青山の小さな焙煎所。一杯のための一点の焙煎を。</p>
+        </div>
+        <div class="foot-links">
+          <a href="#story">焙煎所について</a><a href="#beans">豆を選ぶ</a><a href="#shop">店舗案内</a><a href="#order">オンライン</a>
+        </div>
+      </div>
+      <div class="foot-bottom"><span>© 2026 Aoyama Coffee Roasters</span><span>Instagram · X · Newsletter</span></div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { scrolled:false, menu:false };
+  beans = [
+    { name:'Yirgacheffe', origin:'エチオピア / イルガチェフェ', notes:'ジャスミンと白桃。紅茶のように軽やかで華やかな余韻。', price:'1,480', color:'#C8743B', delay:'0s' },
+    { name:'Antigua', origin:'グアテマラ / アンティグア', notes:'ミルクチョコと焦がしカラメル。まろやかでバランスのよい一杯。', price:'1,380', color:'#8A4A2A', delay:'.1s' },
+    { name:'Aoyama Blend', origin:'ブレンド / 中深煎り', notes:'ビターカカオとローストナッツ。ミルクにも負けない定番。', price:'1,280', color:'#5A3320', delay:'.2s' },
+  ];
+  componentDidMount() {
+    this._sc = () => { const s = (window.scrollY||0) > 40; if (s !== this.state.scrolled) this.setState({ scrolled:s }); };
+    window.addEventListener('scroll', this._sc, { passive:true });
+  }
+  componentWillUnmount(){ window.removeEventListener('scroll', this._sc); }
+  toggleMenu = () => this.setState(s=>({menu:!s.menu}));
+  closeMenu = () => this.setState({menu:false});
+  renderVals(){
+    return {
+      beans:this.beans,
+      navClass:this.state.scrolled?'solid':'',
+      menuClass:this.state.menu?'x':'',
+      drawerClass:this.state.menu?'open':'',
+      toggleMenu:this.toggleMenu, closeMenu:this.closeMenu,
+    };
+  }
+}
+</script>
+</body>
+</html>

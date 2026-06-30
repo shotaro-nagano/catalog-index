@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style data-omelette-injected>html,body{background:transparent}</style><script data-omelette-injected>(()=>{var j=[];var x=false;var S=30000;var f=3000;document.addEventListener("DOMContentLoaded",()=>{const H=window.Babel;const G="om-src-id";if(H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[G])){H.registerPlugin(G,({types:Y})=>({visitor:{JSXOpeningElement(U,Q){const J=U.node;if(J.name&&J.name.type==="JSXMemberExpression")return;for(let V=0;V<J.attributes.length;V++){const L=J.attributes[V];if(L.type==="JSXAttribute"&&L.name&&L.name.name==="data-om-id")return}const W=Q.file&&Q.file.opts&&Q.file.opts.filename||"?";const Z=J.loc&&J.loc.start;const z=`jsx:${W}:${J.start??0}:${Z?Z.line:0}:${Z?Z.column+1:0}`;J.attributes.push(Y.jsxAttribute(Y.jsxIdentifier("data-om-id"),Y.stringLiteral(z)))}}}))}const k="om-text-extract";let A=false;if(x&&H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[k])){const Y=window.React;if(Y&&Y.useSyncExternalStore&&Y.createElement){A=true;const U={};const Q=new Set;let J=0;window.__omTextO=U;window.__omTextSet=(z)=>{for(const V in z){const L=z[V];if(L==null)delete U[V];else U[V]=L}J++;Q.forEach((V)=>V())};const W=(z)=>{Q.add(z);return()=>Q.delete(z)};const Z=()=>J;window.__OmT=function z(V){Y.useSyncExternalStore(W,Z,Z);return Y.createElement("span",{"data-om-text":V.i,className:"__om-t"},V.i in U?U[V.i]:V.children)};H.registerPlugin(k,({types:z})=>{const V={style:1,script:1,noscript:1,textarea:1,title:1,option:1,text:1,tspan:1,textPath:1};const L={placeholder:1,alt:1,title:1,label:1,"aria-label":1,"aria-description":1,"aria-placeholder":1};const _=($,C)=>z.logicalExpression("??",z.memberExpression(z.logicalExpression("||",z.memberExpression(z.identifier("window"),z.identifier("__omTextO")),z.objectExpression([])),z.stringLiteral($),true),C);const E=($)=>$.file&&$.file.opts&&$.file.opts.filename||"?";const B=($)=>$.file&&$.file.code||"";const b=($,C)=>{const X=(F)=>F&&F.start!=null&&F.end!=null&&(F.type==="StringLiteral"||F.type==="TemplateLiteral"&&F.expressions.length===0)?[F.start,F.end]:null;const N=X(C);if(N)return N;if(C&&C.type==="Identifier"){const F=$.scope.getBinding(C.name);if(F&&F.constant&&F.path.node.type==="VariableDeclarator"){return X(F.path.node.init)}}return null};const M=($,C,X)=>{const N=$.node;let F=false;const w=(K,q)=>{F=true;return z.jsxElement(z.jsxOpeningElement(z.jsxIdentifier("__OmT"),[z.jsxAttribute(z.jsxIdentifier("i"),z.stringLiteral(K))],false),z.jsxClosingElement(z.jsxIdentifier("__OmT")),[q],false)};const D=N.children.map((K)=>{if(K.type==="JSXText"){if(K.start==null||K.end==null)return K;const q=X.slice(K.start,K.end);const R=q.length-q.trimStart().length;const m=q.length-q.trimEnd().length;if(R+m>=q.length)return K;return w(`txt:${C}:${K.start+R}:${K.end-m}`,K)}if(K.type==="JSXExpressionContainer"){const q=b($,K.expression);if(q)return w(`str:${C}:${q[0]}:${q[1]}`,K)}return K});if(F)N.children=D};return{visitor:{JSXOpeningElement($,C){const X=$.node;const N=E(C);const F={};for(let w=0;w<X.attributes.length;w++){const D=X.attributes[w];if(D.type!=="JSXAttribute"||!D.name)continue;const K=D.name.name;if(!L[K])continue;if(!D.value||D.value.type!=="StringLiteral")continue;if(D.value.start==null||D.value.end==null)continue;const q=`txt:${N}:${D.value.start}:${D.value.end}`;F[K]=q;D.value=z.jsxExpressionContainer(_(q,z.stringLiteral(D.value.value)))}if(Object.keys(F).length){X.attributes.push(z.jsxAttribute(z.jsxIdentifier("data-om-text-attrs"),z.stringLiteral(JSON.stringify(F))))}},JSXElement($,C){const X=$.node.openingElement;const N=X&&X.name&&X.name.name;if(N==="__OmT")return;if(typeof N==="string"&&V[N])return;M($,E(C),B(C))},JSXFragment($,C){M($,E(C),B(C))}}}})}}const u=A?["transform-react-jsx-source",G,k]:["transform-react-jsx-source",G];document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((Y,U)=>{const Q=Y.getAttribute("data-plugins")||"";const J=u.filter((W)=>Q.indexOf(W)<0);if(J.length){Y.setAttribute("data-plugins",Q?`${Q},${J.join(",")}`:J.join(","))}if(!Y.hasAttribute("data-filename")){Y.setAttribute("data-filename",Y.getAttribute("src")||`inline-${U}`)}})});var y=window.parent;if(y&&y!==window){const H=(Q,J)=>{try{y.postMessage({__omelette_log:true,type:Q,data:J},"*")}catch{}};["log","warn","error"].forEach((Q)=>{const J=console[Q];console[Q]=(...W)=>{const Z=W.map((z)=>{try{return typeof z==="object"?JSON.stringify(z):String(z)}catch{try{return String(z)}catch{return"[unstringifiable]"}}}).join(" ");H(Q,Z);J.apply(console,W)}});window.addEventListener("error",(Q)=>{const J=Q.target;if(J&&J!==window&&J.tagName){const W=J.src||J.href||"";H("resource_error",`${J.tagName} failed to load: ${W}`)}else{H("error",`${Q.message||"Unknown error"} at ${Q.filename||"?"}:${Q.lineno||0}:${Q.colno||0}`)}},true);window.addEventListener("unhandledrejection",(Q)=>{const J=Q.reason;const W=J instanceof Error?`${J.message} ${J.stack}`:String(J);H("error",`Unhandled rejection: ${W}`)});const G=()=>{try{y.postMessage({type:"omelette:height",height:document.documentElement.scrollHeight},"*")}catch{}};if(document.readyState==="complete")G();else window.addEventListener("load",G);if(window.ResizeObserver)new ResizeObserver(G).observe(document.documentElement);const k={};let A=0;window.claude={complete(Q){return new Promise((J,W)=>{if(!j.length){W(new Error("claude.complete: no parent origin"));return}const Z=`c${++A}`;const z=()=>setTimeout(()=>{delete k[Z];W(new Error(`claude.complete: no data for ${S/1000}s`))},S);const V=z();k[Z]={resolve:J,reject:W,text:"",t:V,arm:z};try{for(const L of j){y.postMessage({__om_api:true,id:Z,body:Q},L)}}catch(L){clearTimeout(V);delete k[Z];W(L)}})}};const u={};let Y=0;window.omelette={writeFile:(Q,J)=>new Promise((W,Z)=>{if(!j.length){W();return}const z=`f${++Y}`;const V=setTimeout(()=>{delete u[z];W()},f);u[z]={resolve:W,reject:Z,t:V};try{for(const L of j){y.postMessage({__om_file:true,id:z,op:"write",path:Q,content:J},L)}}catch{clearTimeout(V);delete u[z];W()}})};const U=(Q)=>{try{return JSON.stringify(Q)}catch{return JSON.stringify(String(Q))}};window.addEventListener("message",(Q)=>{if(j.indexOf(Q.origin)<0)return;if(Q.source!==y)return;const J=Q.data;if(!J)return;if(J.type==="omelette-preview-refresh"){if(typeof J.token!=="string"||!/^[0-9a-f.-]+(\.(rc|pr-[0-9]+))?(\.[0-9]+\.[0-9a-f]{16})?$/.test(J.token))return;const z=Math.max(1,Math.floor((J.expiresAt||0)-Date.now()/1000));document.cookie="__Host-omelette-preview="+J.token+"; Path=/; Secure; SameSite=None; Partitioned; Max-Age="+z;return}if(J.__om_file_r){const z=u[J.id];if(!z)return;clearTimeout(z.t);delete u[J.id];if(J.ok)z.resolve();else z.reject(new Error(J.error||"write failed"));return}if(J.__om_api_r){const z=k[J.id];if(!z)return;if(J.error!=null){clearTimeout(z.t);delete k[J.id];z.reject(new Error(J.error));return}if(J.chunk!=null){clearTimeout(z.t);z.t=z.arm();z.text+=J.chunk;return}if(J.done){clearTimeout(z.t);delete k[J.id];z.resolve(J.text!=null?J.text:z.text);return}return}if(!J.__om_eval)return;const W=J;const Z=(z)=>{Q.source.postMessage({...z,__om_eval_r:1,id:W.id},Q.origin)};try{const z=(0,eval)(W.code);if(z&&typeof z.then==="function"){z.then((V)=>Z({ok:1,v:U(V)}),(V)=>Z({ok:0,e:String(V)}))}else{Z({ok:1,v:U(z)})}}catch(z){Z({ok:0,e:String(z)})}})}})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#16120C;--surface:#211A11;--ink:#F3E9D6;--sub:#B09B7C;--line:#33291B;--amber:#E0962A;--amber2:#F2B23E;--copper:#B5642C;--hop:#8A9A3E}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:'Zen Kaku Gothic New',sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:16px;overflow-x:hidden}
+  .ar{font-family:'Archivo',sans-serif}
+  a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+  .wrap{width:100%;max-width:1060px;margin:0 auto;padding:0 24px}
+  .reveal{animation:rise both;animation-timeline:view();animation-range:entry 2% cover 32%}
+  @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 24px;transition:background .4s,padding .4s,box-shadow .4s}
+  .nav.solid{background:rgba(22,18,12,.92);backdrop-filter:blur(10px);padding:12px 24px;box-shadow:0 1px 0 var(--line)}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand .mk{width:42px;height:42px;border-radius:8px;background:linear-gradient(150deg,var(--amber2),var(--copper));color:#1a1308;display:grid;place-items:center;font-family:'Archivo',sans-serif;font-weight:900;font-size:1.2rem}
+  .brand .tx{font-family:'Archivo',sans-serif;font-weight:800;font-size:1.18rem;letter-spacing:-.01em}
+  .brand .tx small{display:block;font-family:'Zen Kaku Gothic New';font-size:.5rem;letter-spacing:.28em;color:var(--amber);font-weight:500}
+  .nav-links{display:none;gap:26px;align-items:center}
+  .nav-links a{font-family:'Archivo',sans-serif;font-weight:600;font-size:.92rem;letter-spacing:.02em;white-space:nowrap}.nav-links a:hover{color:var(--amber2)}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--amber2),var(--amber));color:#1a1308;border:none;cursor:pointer;font-family:'Archivo',sans-serif;font-weight:800;font-size:.96rem;padding:14px 28px;border-radius:6px;transition:transform .3s,box-shadow .3s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(224,150,42,.3)}
+  .btn.line{background:transparent;color:var(--amber2);border:2px solid var(--copper)}.btn.line:hover{border-color:var(--amber2);color:var(--amber2)}
+  .menu-btn{display:grid;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+  .menu-btn span{width:24px;height:2.5px;background:var(--ink);border-radius:3px;transition:.3s}
+  .menu-btn.x span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}.menu-btn.x span:nth-child(2){opacity:0}.menu-btn.x span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+  .drawer{position:fixed;inset:0;z-index:49;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;pointer-events:none;transition:opacity .4s}
+  .drawer.open{opacity:1;pointer-events:auto}.drawer a{font-family:'Archivo',sans-serif;font-weight:800;font-size:1.6rem}
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 0 70px;overflow:hidden;background:linear-gradient(180deg,#221A10,#16120C)}
+  .glass{position:absolute;right:12vw;top:50%;transform:translateY(-50%);width:min(34vw,240px);height:min(48vw,360px);border-radius:10px 10px 16px 16px;background:linear-gradient(180deg,rgba(242,178,62,.18),rgba(224,150,42,.55));border:2px solid rgba(243,233,214,.2);overflow:hidden;z-index:0}
+  .glass .foam{position:absolute;left:0;right:0;top:0;height:22%;background:repeating-radial-gradient(circle at 20% 50%,#F3E9D6 0 6px,transparent 7px 14px),#EDE2CC;opacity:.9}
+  .glass b{position:absolute;bottom:6%;width:8px;height:8px;border-radius:50%;background:rgba(243,233,214,.7);animation:bub var(--d) linear infinite}
+  .hero .wrap{position:relative;z-index:3}
+  .kick{display:inline-block;font-family:'Archivo',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.04em;color:#1a1308;background:var(--amber);padding:6px 14px;border-radius:6px}
+  h1{font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(2.8rem,10vw,6rem);line-height:.98;letter-spacing:-.02em;margin:20px 0 0;text-transform:uppercase}
+  h1 .jp{display:block;font-family:'Zen Kaku Gothic New';font-weight:700;font-size:.2em;letter-spacing:.1em;text-transform:none;color:var(--ink);margin-top:14px}
+  h1 em{font-style:normal;color:var(--amber2)}
+  .hero p{color:var(--sub);max-width:32ch;margin:22px 0 32px;font-size:1.05rem}
+  .hero-cta{display:flex;gap:13px;flex-wrap:wrap}
+  .anim{animation:heroRise 1s cubic-bezier(.16,1,.3,1) both}
+  @keyframes heroRise{from{transform:translateY(26px)}to{transform:none}}
+  section{padding:clamp(64px,10vw,116px) 0}
+  .ey{font-family:'Archivo',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.16em;color:var(--amber2);text-transform:uppercase}
+  h2{font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;letter-spacing:-.01em;margin:12px 0 0}
+  .lead{color:var(--sub);max-width:54ch;margin-top:14px}
+  .taps{display:grid;grid-template-columns:1fr;gap:16px;margin-top:46px}
+  .tap{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:24px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;transition:transform .3s,border-color .3s}
+  .tap:hover{transform:translateY(-4px);border-color:var(--amber)}
+  .tap .ibu{width:56px;height:56px;border-radius:8px;flex:none;display:grid;place-items:center;font-family:'Archivo',sans-serif;font-weight:900;font-size:.7rem;color:#1a1308;text-align:center;line-height:1.1}
+  .tap h3{font-family:'Archivo',sans-serif;font-weight:800;font-size:1.24rem}
+  .tap .st{font-size:.82rem;color:var(--sub)}
+  .tap .pr{font-family:'Archivo',sans-serif;font-weight:800;font-size:1.2rem;color:var(--amber2);white-space:nowrap}
+  .brew{background:var(--surface);border-block:1px solid var(--line)}
+  .bgrid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:42px}
+  .bc{border:1px solid var(--line);border-radius:8px;padding:24px;background:rgba(224,150,42,.04)}
+  .bc .no{font-family:'Archivo',sans-serif;font-weight:900;font-size:2rem;color:var(--amber)}
+  .bc h3{font-family:'Archivo',sans-serif;font-weight:700;font-size:1.2rem;margin:4px 0 8px}
+  .bc p{color:var(--sub);font-size:.9rem}
+  .shop .irow{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .shop .irow span:first-child{font-family:'Archivo',sans-serif;font-weight:600;color:var(--sub);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+  .cta{text-align:center}
+  .cta .box{background:linear-gradient(150deg,#B5642C,#7A3F18);border-radius:12px;padding:clamp(40px,7vw,68px) 26px;color:#F3E9D6}
+  .cta .ey{color:#F3D9A8}.cta p{color:#EBD3AE;margin:14px auto 26px;max-width:38ch}
+  .cta .btn{background:#16120C;color:var(--amber2)}
+  footer{padding:50px 0 38px;border-top:1px solid var(--line)}
+  .ft{display:flex;flex-direction:column;gap:18px;justify-content:space-between}
+  .fl{display:flex;gap:20px;flex-wrap:wrap;font-size:.88rem;color:var(--sub)}
+  .copy{margin-top:34px;font-family:'Archivo',sans-serif;font-weight:600;font-size:.8rem;color:var(--sub);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  @keyframes bub{0%{transform:translateY(0);opacity:0}10%{opacity:.8}100%{transform:translateY(-300px);opacity:0}}
+  @media(min-width:680px){.bgrid{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:760px){.shop .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.ft{flex-direction:row;align-items:flex-start}}
+  @media(min-width:860px){.nav-links{display:flex}.menu-btn,.drawer{display:none}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important}.reveal{opacity:1;transform:none}.glass b{display:none}}
+</style>
+</helmet>
+
+<div>
+  <nav class="nav {{ navClass }}">
+    <a href="#top" class="brand"><span class="mk">H</span><span class="tx">HOPS ANCHOR<small>BREWING CO.</small></span></a>
+    <div class="nav-links">
+      <a href="#taps">タップリスト</a><a href="#brew">醸造のこと</a><a href="#shop">タップルーム</a><a href="#shop">缶を買う</a>
+    </div>
+    <button type="button" class="menu-btn {{ menuClass }}" aria-label="メニュー" onClick="{{ toggleMenu }}"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="drawer {{ drawerClass }}"><a href="#taps" onClick="{{ closeMenu }}">タップリスト</a><a href="#brew" onClick="{{ closeMenu }}">醸造のこと</a><a href="#shop" onClick="{{ closeMenu }}">タップルーム</a></div>
+
+  <header class="hero" id="top">
+    <div class="glass" aria-hidden="true"><div class="foam"></div><b style="left:30%;--d:4s"></b><b style="left:50%;--d:5s;animation-delay:-1.5s"></b><b style="left:66%;--d:4.5s;animation-delay:-2.5s"></b><b style="left:42%;--d:5.5s;animation-delay:-3.5s"></b></div>
+    <div class="wrap">
+      <div class="kick ar anim" style="animation-delay:.05s">蔵前・ブルワリー&amp;タップルーム</div>
+      <h1 class="ar anim" style="animation-delay:.18s">FRESH<br><em>FROM TANK</em><span class="jp">タンク直結、できたてのクラフトビール</span></h1>
+      <p class="anim" style="animation-delay:.34s">醸造所に併設したタップルーム。発酵タンクから注ぐ、いちばん新鮮な一杯を、蔵前の夜に。</p>
+      <div class="hero-cta anim" style="animation-delay:.5s">
+        <a href="#taps" class="btn">タップリスト <span>→</span></a>
+        <a href="#shop" class="btn line">タップルーム情報</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="taps">
+    <div class="wrap">
+      <div class="reveal"><div class="ey">On Tap Now</div><h2 class="ar">今、つながっている10種。</h2><p class="lead">定番から実験的な一杯まで、常時10タップ。ハーフパイント／パイントでどうぞ。価格はパイント・税込。</p></div>
+      <div class="taps">
+        <div class="tap reveal"><div class="ibu" style="background:#F2B23E">IPA<br>62</div><div><h3 class="ar">蔵前 HAZY IPA</h3><div class="st">柑橘とトロピカル、にごりの定番 / ABV 6.2%</div></div><div class="pr ar">¥1,100</div></div>
+        <div class="tap reveal"><div class="ibu" style="background:#C98A3D">SESSION<br>24</div><div><h3 class="ar">隅田 GOLDEN ALE</h3><div class="st">軽やかで飲みやすい黄金色 / ABV 4.5%</div></div><div class="pr ar">¥950</div></div>
+        <div class="tap reveal"><div class="ibu" style="background:#6E4A28;color:#F3E9D6">STOUT<br>40</div><div><h3 class="ar">夜更け COFFEE STOUT</h3><div class="st">焙煎珈琲を漬け込んだ漆黒 / ABV 5.8%</div></div><div class="pr ar">¥1,150</div></div>
+        <div class="tap reveal"><div class="ibu" style="background:#8A9A3E">SOUR<br>12</div><div><h3 class="ar">季節の FRUIT SOUR</h3><div class="st">旬の果実で醸す爽やかな酸味 / ABV 4.0%</div></div><div class="pr ar">¥1,200</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="brew" class="brew">
+    <div class="wrap">
+      <div class="reveal"><div class="ey">Our Brewing</div><h2 class="ar">小さく、攻めて、新鮮に。</h2></div>
+      <div class="bgrid">
+        <div class="bc reveal"><div class="no ar">01</div><h3 class="ar">マイクロバッチ</h3><p>500L単位の小仕込み。回転を速くして、いつでも新鮮な状態でお出しします。</p></div>
+        <div class="bc reveal"><div class="no ar">02</div><h3 class="ar">タンク直結</h3><p>醸造タンクからタップへ直接。酸化を最小限に、フレッシュなまま一杯に。</p></div>
+        <div class="bc reveal"><div class="no ar">03</div><h3 class="ar">実験を恐れない</h3><p>地元の果実や茶葉も使い、季節ごとに新作を。定番に飽きさせません。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop" class="shop">
+    <div class="wrap">
+      <div class="reveal"><div class="ey">Taproom</div><h2 class="ar">蔵前の、醸造所の隣。</h2>
+        <div style="margin-top:22px">
+          <div class="irow"><span>Address</span><span>台東区蔵前2-XX</span></div>
+          <div class="irow"><span>Hours</span><span>16:00–23:00 / 土日 14:00–23:00</span></div>
+          <div class="irow"><span>Closed</span><span>火曜</span></div>
+          <div class="irow"><span>To Go</span><span>クラウラー（缶詰め）・グロウラー対応</span></div>
+        </div>
+      </div>
+      <div class="reveal" style="background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:30px">
+        <div class="ey">Head Brewer</div>
+        <p class="ar" style="font-size:1.3rem;line-height:1.4;margin:12px 0 12px">「鮮度は、いちばんの隠し味だ。」</p>
+        <p style="color:var(--sub);font-size:.92rem">ヘッドブルワー　穂積 灯（ほづみ あかり）／ 米ポートランドの醸造所で修業、蔵前で開業。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap reveal"><div class="box">
+      <div class="ey">Crowler To Go</div>
+      <h2 class="ar">できたてを、<br>缶で持ち帰る。</h2>
+      <p>その場で缶詰め（クラウラー）。お土産・ギフトにどうぞ。オンライン発送も準備中です。</p>
+      <a href="#" class="btn">缶を予約する →</a>
+    </div></div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="ft">
+        <div><div class="brand"><span class="mk">H</span><span class="tx ar">HOPS ANCHOR</span></div><p style="color:var(--sub);font-size:.86rem;margin-top:10px;max-width:30ch">蔵前のマイクロブルワリー＆タップルーム。タンク直結、できたての一杯を。</p></div>
+        <nav class="fl"><a href="#taps">タップリスト</a><a href="#brew">醸造のこと</a><a href="#shop">タップルーム</a></nav>
+      </div>
+      <div class="copy"><span>© 2026 Hops Anchor Brewing Co.</span><span>蔵前 ・ クラフトビール醸造所</span></div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { scrolled:false, menu:false };
+  componentDidMount(){ this._sc=()=>{ const s=(window.scrollY||0)>40; if(s!==this.state.scrolled) this.setState({scrolled:s}); }; window.addEventListener('scroll',this._sc,{passive:true}); }
+  componentWillUnmount(){ window.removeEventListener('scroll',this._sc); }
+  toggleMenu=()=>this.setState(s=>({menu:!s.menu}));
+  closeMenu=()=>this.setState({menu:false});
+  renderVals(){ return { navClass:this.state.scrolled?'solid':'', menuClass:this.state.menu?'x':'', drawerClass:this.state.menu?'open':'', toggleMenu:this.toggleMenu, closeMenu:this.closeMenu }; }
+}
+</script>
+</body>
+</html>

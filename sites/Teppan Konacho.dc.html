@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style data-omelette-injected>html,body{background:transparent}</style><script data-omelette-injected>(()=>{var j=[];var x=false;var S=30000;var f=3000;document.addEventListener("DOMContentLoaded",()=>{const H=window.Babel;const G="om-src-id";if(H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[G])){H.registerPlugin(G,({types:Y})=>({visitor:{JSXOpeningElement(U,Q){const J=U.node;if(J.name&&J.name.type==="JSXMemberExpression")return;for(let V=0;V<J.attributes.length;V++){const L=J.attributes[V];if(L.type==="JSXAttribute"&&L.name&&L.name.name==="data-om-id")return}const W=Q.file&&Q.file.opts&&Q.file.opts.filename||"?";const Z=J.loc&&J.loc.start;const z=`jsx:${W}:${J.start??0}:${Z?Z.line:0}:${Z?Z.column+1:0}`;J.attributes.push(Y.jsxAttribute(Y.jsxIdentifier("data-om-id"),Y.stringLiteral(z)))}}}))}const k="om-text-extract";let A=false;if(x&&H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[k])){const Y=window.React;if(Y&&Y.useSyncExternalStore&&Y.createElement){A=true;const U={};const Q=new Set;let J=0;window.__omTextO=U;window.__omTextSet=(z)=>{for(const V in z){const L=z[V];if(L==null)delete U[V];else U[V]=L}J++;Q.forEach((V)=>V())};const W=(z)=>{Q.add(z);return()=>Q.delete(z)};const Z=()=>J;window.__OmT=function z(V){Y.useSyncExternalStore(W,Z,Z);return Y.createElement("span",{"data-om-text":V.i,className:"__om-t"},V.i in U?U[V.i]:V.children)};H.registerPlugin(k,({types:z})=>{const V={style:1,script:1,noscript:1,textarea:1,title:1,option:1,text:1,tspan:1,textPath:1};const L={placeholder:1,alt:1,title:1,label:1,"aria-label":1,"aria-description":1,"aria-placeholder":1};const _=($,C)=>z.logicalExpression("??",z.memberExpression(z.logicalExpression("||",z.memberExpression(z.identifier("window"),z.identifier("__omTextO")),z.objectExpression([])),z.stringLiteral($),true),C);const E=($)=>$.file&&$.file.opts&&$.file.opts.filename||"?";const B=($)=>$.file&&$.file.code||"";const b=($,C)=>{const X=(F)=>F&&F.start!=null&&F.end!=null&&(F.type==="StringLiteral"||F.type==="TemplateLiteral"&&F.expressions.length===0)?[F.start,F.end]:null;const N=X(C);if(N)return N;if(C&&C.type==="Identifier"){const F=$.scope.getBinding(C.name);if(F&&F.constant&&F.path.node.type==="VariableDeclarator"){return X(F.path.node.init)}}return null};const M=($,C,X)=>{const N=$.node;let F=false;const w=(K,q)=>{F=true;return z.jsxElement(z.jsxOpeningElement(z.jsxIdentifier("__OmT"),[z.jsxAttribute(z.jsxIdentifier("i"),z.stringLiteral(K))],false),z.jsxClosingElement(z.jsxIdentifier("__OmT")),[q],false)};const D=N.children.map((K)=>{if(K.type==="JSXText"){if(K.start==null||K.end==null)return K;const q=X.slice(K.start,K.end);const R=q.length-q.trimStart().length;const m=q.length-q.trimEnd().length;if(R+m>=q.length)return K;return w(`txt:${C}:${K.start+R}:${K.end-m}`,K)}if(K.type==="JSXExpressionContainer"){const q=b($,K.expression);if(q)return w(`str:${C}:${q[0]}:${q[1]}`,K)}return K});if(F)N.children=D};return{visitor:{JSXOpeningElement($,C){const X=$.node;const N=E(C);const F={};for(let w=0;w<X.attributes.length;w++){const D=X.attributes[w];if(D.type!=="JSXAttribute"||!D.name)continue;const K=D.name.name;if(!L[K])continue;if(!D.value||D.value.type!=="StringLiteral")continue;if(D.value.start==null||D.value.end==null)continue;const q=`txt:${N}:${D.value.start}:${D.value.end}`;F[K]=q;D.value=z.jsxExpressionContainer(_(q,z.stringLiteral(D.value.value)))}if(Object.keys(F).length){X.attributes.push(z.jsxAttribute(z.jsxIdentifier("data-om-text-attrs"),z.stringLiteral(JSON.stringify(F))))}},JSXElement($,C){const X=$.node.openingElement;const N=X&&X.name&&X.name.name;if(N==="__OmT")return;if(typeof N==="string"&&V[N])return;M($,E(C),B(C))},JSXFragment($,C){M($,E(C),B(C))}}}})}}const u=A?["transform-react-jsx-source",G,k]:["transform-react-jsx-source",G];document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((Y,U)=>{const Q=Y.getAttribute("data-plugins")||"";const J=u.filter((W)=>Q.indexOf(W)<0);if(J.length){Y.setAttribute("data-plugins",Q?`${Q},${J.join(",")}`:J.join(","))}if(!Y.hasAttribute("data-filename")){Y.setAttribute("data-filename",Y.getAttribute("src")||`inline-${U}`)}})});var y=window.parent;if(y&&y!==window){const H=(Q,J)=>{try{y.postMessage({__omelette_log:true,type:Q,data:J},"*")}catch{}};["log","warn","error"].forEach((Q)=>{const J=console[Q];console[Q]=(...W)=>{const Z=W.map((z)=>{try{return typeof z==="object"?JSON.stringify(z):String(z)}catch{try{return String(z)}catch{return"[unstringifiable]"}}}).join(" ");H(Q,Z);J.apply(console,W)}});window.addEventListener("error",(Q)=>{const J=Q.target;if(J&&J!==window&&J.tagName){const W=J.src||J.href||"";H("resource_error",`${J.tagName} failed to load: ${W}`)}else{H("error",`${Q.message||"Unknown error"} at ${Q.filename||"?"}:${Q.lineno||0}:${Q.colno||0}`)}},true);window.addEventListener("unhandledrejection",(Q)=>{const J=Q.reason;const W=J instanceof Error?`${J.message} ${J.stack}`:String(J);H("error",`Unhandled rejection: ${W}`)});const G=()=>{try{y.postMessage({type:"omelette:height",height:document.documentElement.scrollHeight},"*")}catch{}};if(document.readyState==="complete")G();else window.addEventListener("load",G);if(window.ResizeObserver)new ResizeObserver(G).observe(document.documentElement);const k={};let A=0;window.claude={complete(Q){return new Promise((J,W)=>{if(!j.length){W(new Error("claude.complete: no parent origin"));return}const Z=`c${++A}`;const z=()=>setTimeout(()=>{delete k[Z];W(new Error(`claude.complete: no data for ${S/1000}s`))},S);const V=z();k[Z]={resolve:J,reject:W,text:"",t:V,arm:z};try{for(const L of j){y.postMessage({__om_api:true,id:Z,body:Q},L)}}catch(L){clearTimeout(V);delete k[Z];W(L)}})}};const u={};let Y=0;window.omelette={writeFile:(Q,J)=>new Promise((W,Z)=>{if(!j.length){W();return}const z=`f${++Y}`;const V=setTimeout(()=>{delete u[z];W()},f);u[z]={resolve:W,reject:Z,t:V};try{for(const L of j){y.postMessage({__om_file:true,id:z,op:"write",path:Q,content:J},L)}}catch{clearTimeout(V);delete u[z];W()}})};const U=(Q)=>{try{return JSON.stringify(Q)}catch{return JSON.stringify(String(Q))}};window.addEventListener("message",(Q)=>{if(j.indexOf(Q.origin)<0)return;if(Q.source!==y)return;const J=Q.data;if(!J)return;if(J.type==="omelette-preview-refresh"){if(typeof J.token!=="string"||!/^[0-9a-f.-]+(\.(rc|pr-[0-9]+))?(\.[0-9]+\.[0-9a-f]{16})?$/.test(J.token))return;const z=Math.max(1,Math.floor((J.expiresAt||0)-Date.now()/1000));document.cookie="__Host-omelette-preview="+J.token+"; Path=/; Secure; SameSite=None; Partitioned; Max-Age="+z;return}if(J.__om_file_r){const z=u[J.id];if(!z)return;clearTimeout(z.t);delete u[J.id];if(J.ok)z.resolve();else z.reject(new Error(J.error||"write failed"));return}if(J.__om_api_r){const z=k[J.id];if(!z)return;if(J.error!=null){clearTimeout(z.t);delete k[J.id];z.reject(new Error(J.error));return}if(J.chunk!=null){clearTimeout(z.t);z.t=z.arm();z.text+=J.chunk;return}if(J.done){clearTimeout(z.t);delete k[J.id];z.resolve(J.text!=null?J.text:z.text);return}return}if(!J.__om_eval)return;const W=J;const Z=(z)=>{Q.source.postMessage({...z,__om_eval_r:1,id:W.id},Q.origin)};try{const z=(0,eval)(W.code);if(z&&typeof z.then==="function"){z.then((V)=>Z({ok:1,v:U(V)}),(V)=>Z({ok:0,e:String(V)}))}else{Z({ok:1,v:U(z)})}}catch(z){Z({ok:0,e:String(z)})}})}})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=RocknRoll+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#211712;--surface:#2C1F18;--ink:#F4E9DC;--sub:#B49B86;--line:#3E2D22;--sauce:#7A3B1E;--sauce2:#5C2C16;--beni:#D64545;--cab:#9CB84A;--gold:#E8B23A}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:'Zen Kaku Gothic New',sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:16px;overflow-x:hidden}
+  .rr{font-family:'RocknRoll One',sans-serif}
+  a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+  .wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 24px}
+  .reveal{animation:rise both;animation-timeline:view();animation-range:entry 2% cover 30%}
+  @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px 24px;transition:background .4s,padding .4s,box-shadow .4s}
+  .nav.solid{background:rgba(33,23,18,.94);backdrop-filter:blur(8px);padding:11px 24px;box-shadow:0 1px 0 var(--line)}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand .mk{width:44px;height:44px;border-radius:10px;background:var(--beni);color:#fff;display:grid;place-items:center;font-family:'RocknRoll One',sans-serif;font-size:1.2rem;transform:rotate(-4deg)}
+  .brand .tx{font-family:'RocknRoll One',sans-serif;font-size:1.24rem;letter-spacing:.04em}
+  .brand .tx small{display:block;font-family:'Zen Kaku Gothic New';font-size:.5rem;letter-spacing:.28em;color:var(--gold);font-weight:700}
+  .nav-links{display:none;gap:24px;align-items:center}
+  .nav-links a{font-family:'RocknRoll One',sans-serif;font-size:.94rem;white-space:nowrap}.nav-links a:hover{color:var(--gold)}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--beni);color:#fff;border:none;cursor:pointer;font-family:'RocknRoll One',sans-serif;font-size:.98rem;padding:14px 28px;border-radius:10px;transition:background .3s,transform .3s}
+  .btn:hover{background:#bb3636;transform:translateY(-2px) rotate(-1deg)}
+  .btn.line{background:transparent;color:var(--gold);border:2px solid var(--gold)}.btn.line:hover{background:var(--gold);color:#211712}
+  .menu-btn{display:grid;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+  .menu-btn span{width:24px;height:2.5px;background:var(--ink);border-radius:3px;transition:.3s}
+  .menu-btn.x span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}.menu-btn.x span:nth-child(2){opacity:0}.menu-btn.x span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+  .drawer{position:fixed;inset:0;z-index:49;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;pointer-events:none;transition:opacity .4s}
+  .drawer.open{opacity:1;pointer-events:auto}.drawer a{font-family:'RocknRoll One',sans-serif;font-size:1.6rem}
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 0 70px;overflow:hidden;background:radial-gradient(90% 80% at 76% 26%,#3A271C,#211712)}
+  .teppan{position:absolute;right:-4vw;top:50%;transform:translateY(-50%);width:min(56vw,500px);height:min(56vw,500px);border-radius:50%;background:radial-gradient(circle at 42% 38%,#4A352A,#1A120D 72%);z-index:0;box-shadow:inset 0 0 60px rgba(0,0,0,.6)}
+  .teppan .okon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62%;height:62%;border-radius:50%;background:radial-gradient(circle at 40% 36%,#A85F33,#6E3A1E);box-shadow:inset 0 -10px 20px rgba(0,0,0,.3)}
+  .teppan .sauce-z{position:absolute;left:24%;top:30%;width:52%;height:40%;background:repeating-linear-gradient(115deg,transparent 0 6px,rgba(60,30,12,.5) 6px 9px);border-radius:50%}
+  .steam{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .steam i{position:absolute;bottom:36%;right:30%;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle,rgba(244,233,220,.1),transparent 70%);animation:steam var(--d) ease-in infinite;opacity:0}
+  .hero .wrap{position:relative;z-index:3}
+  .kick{display:inline-block;font-family:'RocknRoll One',sans-serif;font-size:.82rem;color:#211712;background:var(--gold);padding:6px 14px;border-radius:8px;transform:rotate(-1.5deg)}
+  h1{font-family:'RocknRoll One',sans-serif;font-size:clamp(2.6rem,9vw,5.2rem);line-height:1.16;margin:20px 0 0}
+  h1 em{font-style:normal;color:var(--gold)}
+  h1 .b{color:var(--beni)}
+  .hero p{color:var(--sub);max-width:30ch;margin:20px 0 30px;font-size:1.05rem}
+  .hero-cta{display:flex;gap:13px;flex-wrap:wrap}
+  .anim{animation:heroRise 1s cubic-bezier(.16,1,.3,1) both}
+  @keyframes heroRise{from{transform:translateY(26px)}to{transform:none}}
+  section{padding:clamp(64px,10vw,116px) 0}
+  .ey{display:inline-block;font-family:'RocknRoll One',sans-serif;font-size:.8rem;color:var(--gold)}
+  h2{font-family:'RocknRoll One',sans-serif;font-size:clamp(2rem,6vw,3.2rem);line-height:1.2;margin:10px 0 0}
+  .lead{color:var(--sub);max-width:54ch;margin-top:14px}
+  .menu-list{display:grid;grid-template-columns:1fr;gap:16px;margin-top:46px}
+  .mrow{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:22px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;transition:transform .3s,border-color .3s}
+  .mrow:hover{transform:translateY(-4px);border-color:var(--gold)}
+  .mrow .ic{width:54px;height:54px;border-radius:50%;flex:none;background:radial-gradient(circle at 40% 36%,#A85F33,#6E3A1E)}
+  .mrow h3{font-family:'RocknRoll One',sans-serif;font-size:1.2rem}
+  .mrow p{color:var(--sub);font-size:.84rem;margin-top:2px}
+  .mrow .pr{font-family:'RocknRoll One',sans-serif;font-size:1.2rem;color:var(--gold);white-space:nowrap}
+  .how{background:var(--sauce);color:#F6E6D2}
+  .how .ey{color:var(--gold)}.how h2{color:#fff}.how .lead{color:#E8CFB6}
+  .hgrid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:42px}
+  .hc{border:2px solid rgba(246,230,210,.25);border-radius:14px;padding:24px;background:rgba(0,0,0,.12)}
+  .hc .no{font-family:'RocknRoll One',sans-serif;font-size:1.9rem;color:var(--gold)}
+  .hc h3{font-family:'RocknRoll One',sans-serif;font-size:1.15rem;margin:2px 0 8px;color:#fff}
+  .hc p{color:#E8CFB6;font-size:.9rem}
+  .shop .irow{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .shop .irow span:first-child{font-family:'RocknRoll One',sans-serif;color:var(--gold);font-size:.84rem}
+  .cta{text-align:center}
+  .cta .box{background:var(--beni);border-radius:18px;padding:clamp(40px,7vw,68px) 26px;color:#fff}
+  .cta .ey{color:#FFE0B0}.cta p{color:#FFE0D6;margin:14px auto 26px;max-width:38ch}
+  .cta .btn{background:#211712;color:var(--gold)}
+  footer{padding:50px 0 38px;border-top:2px solid var(--line)}
+  .ft{display:flex;flex-direction:column;gap:18px;justify-content:space-between}
+  .fl{display:flex;gap:20px;flex-wrap:wrap;font-size:.88rem;color:var(--sub)}
+  .copy{margin-top:34px;font-family:'RocknRoll One',sans-serif;font-size:.8rem;color:var(--sub);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  @keyframes steam{0%{transform:translateY(0) scale(1);opacity:0}25%{opacity:.7}100%{transform:translateY(-160px) scale(2);opacity:0}}
+  @media(min-width:680px){.hgrid{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:760px){.shop .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.ft{flex-direction:row;align-items:flex-start}}
+  @media(min-width:860px){.nav-links{display:flex}.menu-btn,.drawer{display:none}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important}.reveal{opacity:1;transform:none}.steam{display:none}}
+</style>
+</helmet>
+
+<div>
+  <nav class="nav {{ navClass }}">
+    <a href="#top" class="brand"><span class="mk">粉</span><span class="tx">鉄板 粉長<small>KONACHO</small></span></a>
+    <div class="nav-links">
+      <a href="#menu">お品書き</a><a href="#how">焼き方</a><a href="#shop">店舗</a>
+    </div>
+    <button type="button" class="menu-btn {{ menuClass }}" aria-label="メニュー" onClick="{{ toggleMenu }}"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="drawer {{ drawerClass }}"><a href="#menu" onClick="{{ closeMenu }}">お品書き</a><a href="#how" onClick="{{ closeMenu }}">焼き方</a><a href="#shop" onClick="{{ closeMenu }}">店舗</a></div>
+
+  <header class="hero" id="top">
+    <div class="teppan" aria-hidden="true"><div class="okon"></div><div class="sauce-z"></div></div>
+    <div class="steam" aria-hidden="true"><i style="--d:5s"></i><i style="right:24%;--d:6s;animation-delay:-2s"></i><i style="right:38%;--d:5.5s;animation-delay:-3.5s"></i></div>
+    <div class="wrap">
+      <div class="kick rr anim" style="animation-delay:.05s">大阪・京橋　粉もん専門</div>
+      <h1 class="rr anim" style="animation-delay:.18s"><em>ジュ〜</em>ッと、<br><span class="b">焼きたて</span>がごちそう。</h1>
+      <p class="anim" style="animation-delay:.34s">目の前の鉄板で、アツアツを。ふわとろのお好み焼きと、外カリ中とろのとん平焼き。マヨは、たっぷりで。</p>
+      <div class="hero-cta anim" style="animation-delay:.5s">
+        <a href="#menu" class="btn">お品書き <span>→</span></a>
+        <a href="#shop" class="btn line">店舗・予約</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="reveal"><div class="ey rr">Menu</div><h2 class="rr">粉もん、ぜんぶ。</h2><p class="lead">お好み焼き・焼きそば・鉄板焼きまで。トッピングも自由に。価格は税込です。</p></div>
+      <div class="menu-list">
+        <div class="mrow reveal"><div class="ic"></div><div><h3 class="rr">豚玉</h3><p>定番中の定番。ふわふわ生地に豚バラ、削り節がおどる</p></div><div class="pr rr">¥880</div></div>
+        <div class="mrow reveal"><div class="ic"></div><div><h3 class="rr">粉長スペシャル</h3><p>豚・海老・いか・玉子全部のせ。看板メニュー</p></div><div class="pr rr">¥1,280</div></div>
+        <div class="mrow reveal"><div class="ic"></div><div><h3 class="rr">とん平焼き</h3><p>豚と玉子をふわっと。マヨとソースで</p></div><div class="pr rr">¥680</div></div>
+        <div class="mrow reveal"><div class="ic"></div><div><h3 class="rr">そば肉玉(焼きそば入り)</h3><p>麺入りのボリューム満点。男前の一枚</p></div><div class="pr rr">¥1,080</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="how">
+    <div class="wrap">
+      <div class="reveal"><div class="ey rr">Our Way</div><h2 class="rr">押さえつけたら、あかん。</h2></div>
+      <div class="hgrid">
+        <div class="hc reveal"><div class="no rr">1</div><h3 class="rr">生地はふわっと</h3><p>山芋をたっぷり、キャベツは粗めに。混ぜすぎず、空気を抱かせる。</p></div>
+        <div class="hc reveal"><div class="no rr">2</div><h3 class="rr">触らず焼く</h3><p>ひっくり返したら、ヘラで押さえない。ふわとろは、待つのが正解。</p></div>
+        <div class="hc reveal"><div class="no rr">3</div><h3 class="rr">特製ソース</h3><p>果実とスパイスを炊いた自家製ソース。マヨと青のりで仕上げる。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop" class="shop">
+    <div class="wrap">
+      <div class="reveal"><div class="ey rr">Shop</div><h2 class="rr">京橋、商店街の中ほど。</h2>
+        <div style="margin-top:22px">
+          <div class="irow"><span>所在地</span><span>大阪市都島区東野田町2-XX</span></div>
+          <div class="irow"><span>営業時間</span><span>17:00–24:00 / 土日 12:00–24:00</span></div>
+          <div class="irow"><span>定休日</span><span>火曜</span></div>
+          <div class="irow"><span>席</span><span>鉄板カウンター・座敷（全36席）</span></div>
+        </div>
+      </div>
+      <div class="reveal" style="background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:30px">
+        <div class="ey rr">大将より</div>
+        <p class="rr" style="font-size:1.2rem;line-height:1.5;margin:12px 0 12px;color:var(--gold)">「焼くんは、こっちの仕事。<br>食べるんに、集中してや。」</p>
+        <p style="color:var(--sub);font-size:.92rem">大将　粉川 長治（こながわ ちょうじ）／ 京橋で焼き続けて二十八年。焼きは全部おまかせで。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap reveal"><div class="box">
+      <div class="ey rr">Reservation</div>
+      <h2 class="rr">わいわい焼こか。</h2>
+      <p>宴会コース（飲み放題付き）もあります。鉄板を囲んで、にぎやかにどうぞ。</p>
+      <a href="#" class="btn">予約・お問い合わせ →</a>
+    </div></div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="ft">
+        <div><div class="brand"><span class="mk">粉</span><span class="tx rr">鉄板 粉長</span></div><p style="color:var(--sub);font-size:.86rem;margin-top:10px;max-width:30ch">大阪・京橋の粉もん専門店。目の前の鉄板で、ふわとろの焼きたてを。</p></div>
+        <nav class="fl"><a href="#menu">お品書き</a><a href="#how">焼き方</a><a href="#shop">店舗</a></nav>
+      </div>
+      <div class="copy"><span>© 2026 鉄板 粉長</span><span>大阪・京橋 ・ お好み焼き／鉄板焼き</span></div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { scrolled:false, menu:false };
+  componentDidMount(){ this._sc=()=>{ const s=(window.scrollY||0)>40; if(s!==this.state.scrolled) this.setState({scrolled:s}); }; window.addEventListener('scroll',this._sc,{passive:true}); }
+  componentWillUnmount(){ window.removeEventListener('scroll',this._sc); }
+  toggleMenu=()=>this.setState(s=>({menu:!s.menu}));
+  closeMenu=()=>this.setState({menu:false});
+  renderVals(){ return { navClass:this.state.scrolled?'solid':'', menuClass:this.state.menu?'x':'', drawerClass:this.state.menu?'open':'', toggleMenu:this.toggleMenu, closeMenu:this.closeMenu }; }
+}
+</script>
+</body>
+</html>

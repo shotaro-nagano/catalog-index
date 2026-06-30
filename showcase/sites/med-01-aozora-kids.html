@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<style data-omelette-injected>html,body{background:transparent}</style><script data-omelette-injected>(()=>{var j=[];var x=false;var S=30000;var f=3000;document.addEventListener("DOMContentLoaded",()=>{const H=window.Babel;const G="om-src-id";if(H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[G])){H.registerPlugin(G,({types:Y})=>({visitor:{JSXOpeningElement(U,Q){const J=U.node;if(J.name&&J.name.type==="JSXMemberExpression")return;for(let V=0;V<J.attributes.length;V++){const L=J.attributes[V];if(L.type==="JSXAttribute"&&L.name&&L.name.name==="data-om-id")return}const W=Q.file&&Q.file.opts&&Q.file.opts.filename||"?";const Z=J.loc&&J.loc.start;const z=`jsx:${W}:${J.start??0}:${Z?Z.line:0}:${Z?Z.column+1:0}`;J.attributes.push(Y.jsxAttribute(Y.jsxIdentifier("data-om-id"),Y.stringLiteral(z)))}}}))}const k="om-text-extract";let A=false;if(x&&H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[k])){const Y=window.React;if(Y&&Y.useSyncExternalStore&&Y.createElement){A=true;const U={};const Q=new Set;let J=0;window.__omTextO=U;window.__omTextSet=(z)=>{for(const V in z){const L=z[V];if(L==null)delete U[V];else U[V]=L}J++;Q.forEach((V)=>V())};const W=(z)=>{Q.add(z);return()=>Q.delete(z)};const Z=()=>J;window.__OmT=function z(V){Y.useSyncExternalStore(W,Z,Z);return Y.createElement("span",{"data-om-text":V.i,className:"__om-t"},V.i in U?U[V.i]:V.children)};H.registerPlugin(k,({types:z})=>{const V={style:1,script:1,noscript:1,textarea:1,title:1,option:1,text:1,tspan:1,textPath:1};const L={placeholder:1,alt:1,title:1,label:1,"aria-label":1,"aria-description":1,"aria-placeholder":1};const _=($,C)=>z.logicalExpression("??",z.memberExpression(z.logicalExpression("||",z.memberExpression(z.identifier("window"),z.identifier("__omTextO")),z.objectExpression([])),z.stringLiteral($),true),C);const E=($)=>$.file&&$.file.opts&&$.file.opts.filename||"?";const B=($)=>$.file&&$.file.code||"";const b=($,C)=>{const X=(F)=>F&&F.start!=null&&F.end!=null&&(F.type==="StringLiteral"||F.type==="TemplateLiteral"&&F.expressions.length===0)?[F.start,F.end]:null;const N=X(C);if(N)return N;if(C&&C.type==="Identifier"){const F=$.scope.getBinding(C.name);if(F&&F.constant&&F.path.node.type==="VariableDeclarator"){return X(F.path.node.init)}}return null};const M=($,C,X)=>{const N=$.node;let F=false;const w=(K,q)=>{F=true;return z.jsxElement(z.jsxOpeningElement(z.jsxIdentifier("__OmT"),[z.jsxAttribute(z.jsxIdentifier("i"),z.stringLiteral(K))],false),z.jsxClosingElement(z.jsxIdentifier("__OmT")),[q],false)};const D=N.children.map((K)=>{if(K.type==="JSXText"){if(K.start==null||K.end==null)return K;const q=X.slice(K.start,K.end);const R=q.length-q.trimStart().length;const m=q.length-q.trimEnd().length;if(R+m>=q.length)return K;return w(`txt:${C}:${K.start+R}:${K.end-m}`,K)}if(K.type==="JSXExpressionContainer"){const q=b($,K.expression);if(q)return w(`str:${C}:${q[0]}:${q[1]}`,K)}return K});if(F)N.children=D};return{visitor:{JSXOpeningElement($,C){const X=$.node;const N=E(C);const F={};for(let w=0;w<X.attributes.length;w++){const D=X.attributes[w];if(D.type!=="JSXAttribute"||!D.name)continue;const K=D.name.name;if(!L[K])continue;if(!D.value||D.value.type!=="StringLiteral")continue;if(D.value.start==null||D.value.end==null)continue;const q=`txt:${N}:${D.value.start}:${D.value.end}`;F[K]=q;D.value=z.jsxExpressionContainer(_(q,z.stringLiteral(D.value.value)))}if(Object.keys(F).length){X.attributes.push(z.jsxAttribute(z.jsxIdentifier("data-om-text-attrs"),z.stringLiteral(JSON.stringify(F))))}},JSXElement($,C){const X=$.node.openingElement;const N=X&&X.name&&X.name.name;if(N==="__OmT")return;if(typeof N==="string"&&V[N])return;M($,E(C),B(C))},JSXFragment($,C){M($,E(C),B(C))}}}})}}const u=A?["transform-react-jsx-source",G,k]:["transform-react-jsx-source",G];document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((Y,U)=>{const Q=Y.getAttribute("data-plugins")||"";const J=u.filter((W)=>Q.indexOf(W)<0);if(J.length){Y.setAttribute("data-plugins",Q?`${Q},${J.join(",")}`:J.join(","))}if(!Y.hasAttribute("data-filename")){Y.setAttribute("data-filename",Y.getAttribute("src")||`inline-${U}`)}})});var y=window.parent;if(y&&y!==window){const H=(Q,J)=>{try{y.postMessage({__omelette_log:true,type:Q,data:J},"*")}catch{}};["log","warn","error"].forEach((Q)=>{const J=console[Q];console[Q]=(...W)=>{const Z=W.map((z)=>{try{return typeof z==="object"?JSON.stringify(z):String(z)}catch{try{return String(z)}catch{return"[unstringifiable]"}}}).join(" ");H(Q,Z);J.apply(console,W)}});window.addEventListener("error",(Q)=>{const J=Q.target;if(J&&J!==window&&J.tagName){const W=J.src||J.href||"";H("resource_error",`${J.tagName} failed to load: ${W}`)}else{H("error",`${Q.message||"Unknown error"} at ${Q.filename||"?"}:${Q.lineno||0}:${Q.colno||0}`)}},true);window.addEventListener("unhandledrejection",(Q)=>{const J=Q.reason;const W=J instanceof Error?`${J.message} ${J.stack}`:String(J);H("error",`Unhandled rejection: ${W}`)});const G=()=>{try{y.postMessage({type:"omelette:height",height:document.documentElement.scrollHeight},"*")}catch{}};if(document.readyState==="complete")G();else window.addEventListener("load",G);if(window.ResizeObserver)new ResizeObserver(G).observe(document.documentElement);const k={};let A=0;window.claude={complete(Q){return new Promise((J,W)=>{if(!j.length){W(new Error("claude.complete: no parent origin"));return}const Z=`c${++A}`;const z=()=>setTimeout(()=>{delete k[Z];W(new Error(`claude.complete: no data for ${S/1000}s`))},S);const V=z();k[Z]={resolve:J,reject:W,text:"",t:V,arm:z};try{for(const L of j){y.postMessage({__om_api:true,id:Z,body:Q},L)}}catch(L){clearTimeout(V);delete k[Z];W(L)}})}};const u={};let Y=0;window.omelette={writeFile:(Q,J)=>new Promise((W,Z)=>{if(!j.length){W();return}const z=`f${++Y}`;const V=setTimeout(()=>{delete u[z];W()},f);u[z]={resolve:W,reject:Z,t:V};try{for(const L of j){y.postMessage({__om_file:true,id:z,op:"write",path:Q,content:J},L)}}catch{clearTimeout(V);delete u[z];W()}})};const U=(Q)=>{try{return JSON.stringify(Q)}catch{return JSON.stringify(String(Q))}};window.addEventListener("message",(Q)=>{if(j.indexOf(Q.origin)<0)return;if(Q.source!==y)return;const J=Q.data;if(!J)return;if(J.type==="omelette-preview-refresh"){if(typeof J.token!=="string"||!/^[0-9a-f.-]+(\.(rc|pr-[0-9]+))?(\.[0-9]+\.[0-9a-f]{16})?$/.test(J.token))return;const z=Math.max(1,Math.floor((J.expiresAt||0)-Date.now()/1000));document.cookie="__Host-omelette-preview="+J.token+"; Path=/; Secure; SameSite=None; Partitioned; Max-Age="+z;return}if(J.__om_file_r){const z=u[J.id];if(!z)return;clearTimeout(z.t);delete u[J.id];if(J.ok)z.resolve();else z.reject(new Error(J.error||"write failed"));return}if(J.__om_api_r){const z=k[J.id];if(!z)return;if(J.error!=null){clearTimeout(z.t);delete k[J.id];z.reject(new Error(J.error));return}if(J.chunk!=null){clearTimeout(z.t);z.t=z.arm();z.text+=J.chunk;return}if(J.done){clearTimeout(z.t);delete k[J.id];z.resolve(J.text!=null?J.text:z.text);return}return}if(!J.__om_eval)return;const W=J;const Z=(z)=>{Q.source.postMessage({...z,__om_eval_r:1,id:W.id},Q.origin)};try{const z=(0,eval)(W.code);if(z&&typeof z.then==="function"){z.then((V)=>Z({ok:1,v:U(V)}),(V)=>Z({ok:0,e:String(V)}))}else{Z({ok:1,v:U(z)})}}catch(z){Z({ok:0,e:String(z)})}})}})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青空こどもクリニック｜小児科・アレルギー科</title>
+<meta name="description" content="東京都世田谷区の小児科。青空のように、こどもの毎日に寄り添います。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--sky:#EAF6FF;--sky2:#D4ECFF;--ink:#214A63;--sub:#5E8199;--sun:#FFD23F;--coral:#FF7A5C;--leaf:#7BCBA4;--white:#fff;--line:#CDE6F5}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:'Zen Maru Gothic',sans-serif;color:var(--ink);background:var(--sky);line-height:1.9;font-size:16px;overflow-x:hidden}
+  .disp{font-family:'Baloo 2','Zen Maru Gothic',sans-serif}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 22px}
+  :focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+  .btn{display:inline-flex;align-items:center;gap:9px;background:var(--coral);color:#fff;font-family:'Baloo 2',sans-serif;font-weight:700;padding:15px 28px;border-radius:999px;border:none;cursor:pointer;box-shadow:0 12px 24px rgba(255,122,92,.32);transition:transform .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 18px 32px rgba(255,122,92,.4)}
+  .btn.sun{background:var(--sun);color:#5A4500;box-shadow:0 12px 24px rgba(255,210,63,.4)}
+  .btn.ghost{background:#fff;color:var(--ink);box-shadow:0 8px 20px rgba(33,74,99,.1)}
+  /* nav */
+  header.nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:14px 22px;transition:background .3s,box-shadow .3s,padding .3s}
+  header.nav.solid{background:rgba(234,246,255,.92);backdrop-filter:blur(10px);box-shadow:0 2px 0 var(--line);padding:10px 22px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.16rem;color:var(--ink)}
+  .brand .mk{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 50% 40%,var(--sun),#FFB400);box-shadow:0 0 0 4px rgba(255,210,63,.25)}
+  .nav-links{display:none;gap:24px;align-items:center}
+  .nav-links a{font-weight:700;font-size:.92rem;color:var(--ink);position:relative}
+  .nav-links a:hover{color:var(--coral)}
+  .menu-btn{display:grid;gap:5px;background:none;border:none;cursor:pointer;padding:9px}
+  .menu-btn span{width:24px;height:3px;border-radius:3px;background:var(--ink);transition:.3s}
+  .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+  #drawer{position:fixed;inset:0;z-index:55;background:var(--sky);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+  #drawer.open{opacity:1;visibility:visible}
+  #drawer a{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:1.5rem}
+  /* hero */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px 0 60px;background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 100%);overflow:hidden}
+  .sun{position:absolute;top:12%;right:8%;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 50% 45%,#FFE27A,var(--sun) 60%,#FFB400);box-shadow:0 0 60px rgba(255,210,63,.6);animation:sunPulse 6s ease-in-out infinite}
+  .cloud{position:absolute;background:#fff;border-radius:100px;opacity:.92;filter:drop-shadow(0 10px 20px rgba(33,74,99,.06))}
+  .cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+  .c1{width:120px;height:38px;top:22%;left:-140px;animation:drift1 26s linear infinite}
+  .c1::before{width:54px;height:54px;top:-26px;left:18px}.c1::after{width:38px;height:38px;top:-18px;left:62px}
+  .c2{width:90px;height:30px;top:55%;left:-120px;animation:drift2 34s linear infinite;opacity:.8}
+  .c2::before{width:42px;height:42px;top:-22px;left:14px}.c2::after{width:30px;height:30px;top:-12px;left:48px}
+  .c3{width:150px;height:46px;top:74%;left:-180px;animation:drift1 30s linear infinite 4s}
+  .c3::before{width:64px;height:64px;top:-32px;left:22px}.c3::after{width:46px;height:46px;top:-22px;left:78px}
+  .hero .wrap{position:relative;z-index:3;max-width:760px}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--leaf);font-weight:700;font-size:.82rem;padding:7px 16px;border-radius:999px;box-shadow:0 8px 18px rgba(33,74,99,.08)}
+  .pill::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--leaf)}
+  h1{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(2.4rem,8vw,4.4rem);line-height:1.12;letter-spacing:.01em;margin:18px 0 0;color:var(--ink)}
+  h1 .y{color:var(--coral)}
+  .hero p{font-size:clamp(1rem,2.6vw,1.18rem);color:var(--sub);margin:18px 0 28px;max-width:30ch}
+  .hero-cta{display:flex;gap:13px;flex-wrap:wrap}
+  .hours-card{margin-top:30px;display:inline-flex;flex-wrap:wrap;gap:6px 22px;background:#fff;border-radius:20px;padding:16px 22px;box-shadow:0 14px 30px rgba(33,74,99,.1)}
+  .hours-card b{font-family:'Baloo 2',sans-serif;color:var(--coral)}
+  /* reveal */
+  .rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+  .rv.in{opacity:1;transform:none}
+  /* sections */
+  section{padding:clamp(60px,10vw,110px) 0;position:relative}
+  .eyebrow{font-family:'Baloo 2',sans-serif;font-weight:700;color:var(--coral);letter-spacing:.04em}
+  h2{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(1.8rem,5.5vw,2.9rem);line-height:1.2;margin:8px 0 0;color:var(--ink)}
+  .lead{color:var(--sub);margin-top:14px;max-width:54ch}
+  .svc{display:grid;grid-template-columns:1fr;gap:18px;margin-top:44px}
+  .scard{background:#fff;border-radius:24px;padding:28px;box-shadow:0 14px 34px rgba(33,74,99,.08);transition:transform .3s,box-shadow .3s;border:2px solid transparent}
+  .scard:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(33,74,99,.14);border-color:var(--sky2)}
+  .scard .ico{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:1.7rem;margin-bottom:16px}
+  .scard h3{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:1.22rem}
+  .scard p{color:var(--sub);font-size:.93rem;margin-top:8px}
+  .greet{background:#fff}
+  .greet .wrap{display:grid;grid-template-columns:1fr;gap:34px;align-items:center}
+  .doc{aspect-ratio:1;border-radius:30px;background:linear-gradient(160deg,var(--sky2),#fff);display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--line)}
+  .doc .face{width:62%;height:62%;border-radius:50%;background:radial-gradient(circle at 50% 38%,#FFE9A8,#FFD23F);position:relative;box-shadow:0 16px 30px rgba(255,180,0,.25)}
+  .doc .face::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 38% 42%,#5A4500 5px,transparent 6px),radial-gradient(circle at 62% 42%,#5A4500 5px,transparent 6px),radial-gradient(circle at 50% 60%,transparent 14px,#5A4500 14px 16px,transparent 17px);background-size:100% 50%,100% 50%,100% 100%}
+  .info{display:grid;grid-template-columns:1fr;gap:14px;margin-top:30px}
+  .irow{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line)}
+  .irow span:first-child{color:var(--sub);font-size:.86rem}
+  .irow b{font-family:'Baloo 2',sans-serif}
+  .access{background:linear-gradient(180deg,var(--sky),var(--sky2))}
+  .map{border-radius:26px;overflow:hidden;min-height:240px;position:relative;background:#cfe9f7;margin-top:30px}
+  .map .roads{position:absolute;inset:0;background:linear-gradient(90deg,transparent 48%,#fff 48% 52%,transparent 52%),linear-gradient(0deg,transparent 60%,#fff 60% 64%,transparent 64%)}
+  .map .pin{position:absolute;left:50%;top:48%;transform:translate(-50%,-100%);font-size:2.4rem}
+  .cta{text-align:center}
+  .cta .box{background:linear-gradient(135deg,#FFE27A,var(--sun));border-radius:34px;padding:clamp(40px,8vw,72px) 26px;box-shadow:0 24px 50px rgba(255,180,0,.3)}
+  .cta h2{color:#5A4500}
+  .cta p{color:#7A6010;margin:12px auto 26px;max-width:40ch}
+  footer{background:var(--ink);color:#CDE6F5;padding:50px 0 36px}
+  footer .ft{display:flex;flex-direction:column;gap:20px;justify-content:space-between}
+  footer .brand{color:#fff}
+  footer .fl{display:flex;gap:20px;flex-wrap:wrap;font-size:.9rem}
+  footer .fl a:hover{color:var(--sun)}
+  .copy{margin-top:34px;font-size:.78rem;color:#7FA8C0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  @keyframes sunPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+  @keyframes drift1{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 360px))}}
+  @keyframes drift2{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 320px))}}
+  @media(min-width:760px){
+    .svc{grid-template-columns:repeat(3,1fr)}
+    .greet .wrap{grid-template-columns:.85fr 1.15fr;gap:56px}
+    .info{grid-template-columns:1fr 1fr}
+    footer .ft{flex-direction:row;align-items:flex-start}
+  }
+  @media(min-width:860px){.nav-links{display:flex}.menu-btn{display:none}#drawer{display:none}}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;scroll-behavior:auto!important}
+    .rv{opacity:1;transform:none;transition:none}
+    .cloud{display:none}
+  }
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a href="#top" class="brand"><span class="mk" aria-hidden="true"></span>青空こどもクリニック</a>
+  <nav class="nav-links" aria-label="メインメニュー">
+    <a href="#service">診療案内</a>
+    <a href="#greet">院長紹介</a>
+    <a href="#access">アクセス</a>
+    <a href="#contact" class="btn sun" style="padding:10px 20px">WEB予約</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-controls="drawer" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+<div id="drawer">
+  <a href="#service">診療案内</a><a href="#greet">院長紹介</a><a href="#access">アクセス</a><a href="#contact">WEB予約</a>
+</div>
+
+<main id="top">
+  <section class="hero" aria-label="ヒーロー">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="cloud c1" aria-hidden="true"></div>
+    <div class="cloud c2" aria-hidden="true"></div>
+    <div class="cloud c3" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="pill">世田谷区・桜新町　小児科／アレルギー科</span>
+      <h1 class="disp">青空みたいに、<br>のびのび<span class="y">そだつ</span>。</h1>
+      <p>こどもの「いつもと違う」に、やさしく寄り添うかかりつけ医。待ち時間も、ぐずらない工夫を。</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn">WEB予約・順番受付 →</a>
+        <a href="#service" class="btn ghost">診療案内を見る</a>
+      </div>
+      <div class="hours-card">
+        <span><b>午前</b> 9:00–12:30</span><span><b>午後</b> 15:00–18:00</span><span><b>休診</b> 木・日・祝</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="service" aria-label="診療案内">
+    <div class="wrap">
+      <div class="rv"><span class="eyebrow">SERVICE</span><h2 class="disp">診療案内</h2><p class="lead">かぜなどの一般診療から、予防接種・乳幼児健診、アレルギー相談まで。ご家族の不安に丁寧にお答えします。</p></div>
+      <div class="svc">
+        <div class="scard rv"><div class="ico" style="background:#EAF6FF">🩺</div><h3>一般小児科</h3><p>発熱・せき・腹痛・発疹など、こどもの体調不良を幅広く診療します。</p></div>
+        <div class="scard rv" style="transition-delay:.1s"><div class="ico" style="background:#FFF3D6">💉</div><h3>予防接種・健診</h3><p>定期・任意接種、乳幼児健診に対応。スケジュールもご相談ください。</p></div>
+        <div class="scard rv" style="transition-delay:.2s"><div class="ico" style="background:#FFE9E3">🌿</div><h3>アレルギー相談</h3><p>食物・ぜんそく・アトピーなど、生活に寄り添ったアドバイスを。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="greet" class="greet" aria-label="院長紹介">
+    <div class="wrap">
+      <div class="doc rv" aria-hidden="true"><div class="face"></div></div>
+      <div class="rv">
+        <span class="eyebrow">DOCTOR</span>
+        <h2 class="disp">「こわくない」を、<br>いちばん大切に。</h2>
+        <p class="lead">小さなお子さんが診察を「こわい」と感じないように、目線を合わせ、ゆっくりお話しすることを心がけています。保護者の方の心配ごとも、遠慮なくお聞かせください。</p>
+        <p class="lead" style="margin-top:14px">院長　<b style="font-family:'Baloo 2',sans-serif;color:var(--ink)">そらの けんた</b>（日本小児科学会 専門医）</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="access" class="access" aria-label="アクセス">
+    <div class="wrap">
+      <div class="rv"><span class="eyebrow">ACCESS</span><h2 class="disp">医院案内</h2></div>
+      <div class="info rv">
+        <div>
+          <div class="irow"><span>所在地</span><b>世田谷区桜新町2-XX-X 2F</b></div>
+          <div class="irow"><span>電話</span><b>03-XXXX-XXXX</b></div>
+          <div class="irow"><span>最寄</span><b>桜新町駅 徒歩3分</b></div>
+        </div>
+        <div>
+          <div class="irow"><span>診療科目</span><b>小児科・アレルギー科</b></div>
+          <div class="irow"><span>駐車場</span><b>3台（ベビーカーOK）</b></div>
+          <div class="irow"><span>予約</span><b>WEB順番受付</b></div>
+        </div>
+      </div>
+      <div class="map rv" role="img" aria-label="医院周辺の地図イメージ"><div class="roads"></div><div class="pin">📍</div></div>
+    </div>
+  </section>
+
+  <section class="cta" aria-label="予約案内">
+    <div class="wrap rv">
+      <div class="box">
+        <h2 class="disp">具合がわるいときは、<br>すぐにご相談を。</h2>
+        <p>WEBの順番受付なら、待ち時間を自宅で過ごせます。はじめての方も安心。</p>
+        <a href="#" class="btn">WEB予約はこちら →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <div class="brand disp" style="font-size:1.3rem;display:flex;align-items:center;gap:10px"><span class="mk" style="width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#FFE27A,#FFB400);display:inline-block"></span>青空こどもクリニック</div>
+        <p style="font-size:.86rem;margin-top:10px;max-width:28ch;color:#9CC2D8">青空のように、こどもの毎日に寄り添う小児科です。</p>
+      </div>
+      <nav class="fl" aria-label="フッターメニュー"><a href="#service">診療案内</a><a href="#greet">院長紹介</a><a href="#access">アクセス</a><a href="#">WEB予約</a></nav>
+    </div>
+    <div class="copy"><span>© 2026 青空こどもクリニック</span><span>世田谷区桜新町 ・ 小児科／アレルギー科</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var onScroll=function(){ nav.classList.toggle('solid', (window.scrollY||0)>30); };
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var btn=document.getElementById('menuBtn'), dr=document.getElementById('drawer');
+  function toggle(open){ var o=open!==undefined?open:!dr.classList.contains('open'); dr.classList.toggle('open',o); btn.setAttribute('aria-expanded',o); document.body.style.overflow=o?'hidden':''; }
+  btn.addEventListener('click',function(){toggle();});
+  dr.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){toggle(false);});});
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+  } else { document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');}); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style data-omelette-injected>html,body{background:transparent}</style><script data-omelette-injected>(()=>{var j=[];var x=false;var S=30000;var f=3000;document.addEventListener("DOMContentLoaded",()=>{const H=window.Babel;const G="om-src-id";if(H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[G])){H.registerPlugin(G,({types:Y})=>({visitor:{JSXOpeningElement(U,Q){const J=U.node;if(J.name&&J.name.type==="JSXMemberExpression")return;for(let V=0;V<J.attributes.length;V++){const L=J.attributes[V];if(L.type==="JSXAttribute"&&L.name&&L.name.name==="data-om-id")return}const W=Q.file&&Q.file.opts&&Q.file.opts.filename||"?";const Z=J.loc&&J.loc.start;const z=`jsx:${W}:${J.start??0}:${Z?Z.line:0}:${Z?Z.column+1:0}`;J.attributes.push(Y.jsxAttribute(Y.jsxIdentifier("data-om-id"),Y.stringLiteral(z)))}}}))}const k="om-text-extract";let A=false;if(x&&H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[k])){const Y=window.React;if(Y&&Y.useSyncExternalStore&&Y.createElement){A=true;const U={};const Q=new Set;let J=0;window.__omTextO=U;window.__omTextSet=(z)=>{for(const V in z){const L=z[V];if(L==null)delete U[V];else U[V]=L}J++;Q.forEach((V)=>V())};const W=(z)=>{Q.add(z);return()=>Q.delete(z)};const Z=()=>J;window.__OmT=function z(V){Y.useSyncExternalStore(W,Z,Z);return Y.createElement("span",{"data-om-text":V.i,className:"__om-t"},V.i in U?U[V.i]:V.children)};H.registerPlugin(k,({types:z})=>{const V={style:1,script:1,noscript:1,textarea:1,title:1,option:1,text:1,tspan:1,textPath:1};const L={placeholder:1,alt:1,title:1,label:1,"aria-label":1,"aria-description":1,"aria-placeholder":1};const _=($,C)=>z.logicalExpression("??",z.memberExpression(z.logicalExpression("||",z.memberExpression(z.identifier("window"),z.identifier("__omTextO")),z.objectExpression([])),z.stringLiteral($),true),C);const E=($)=>$.file&&$.file.opts&&$.file.opts.filename||"?";const B=($)=>$.file&&$.file.code||"";const b=($,C)=>{const X=(F)=>F&&F.start!=null&&F.end!=null&&(F.type==="StringLiteral"||F.type==="TemplateLiteral"&&F.expressions.length===0)?[F.start,F.end]:null;const N=X(C);if(N)return N;if(C&&C.type==="Identifier"){const F=$.scope.getBinding(C.name);if(F&&F.constant&&F.path.node.type==="VariableDeclarator"){return X(F.path.node.init)}}return null};const M=($,C,X)=>{const N=$.node;let F=false;const w=(K,q)=>{F=true;return z.jsxElement(z.jsxOpeningElement(z.jsxIdentifier("__OmT"),[z.jsxAttribute(z.jsxIdentifier("i"),z.stringLiteral(K))],false),z.jsxClosingElement(z.jsxIdentifier("__OmT")),[q],false)};const D=N.children.map((K)=>{if(K.type==="JSXText"){if(K.start==null||K.end==null)return K;const q=X.slice(K.start,K.end);const R=q.length-q.trimStart().length;const m=q.length-q.trimEnd().length;if(R+m>=q.length)return K;return w(`txt:${C}:${K.start+R}:${K.end-m}`,K)}if(K.type==="JSXExpressionContainer"){const q=b($,K.expression);if(q)return w(`str:${C}:${q[0]}:${q[1]}`,K)}return K});if(F)N.children=D};return{visitor:{JSXOpeningElement($,C){const X=$.node;const N=E(C);const F={};for(let w=0;w<X.attributes.length;w++){const D=X.attributes[w];if(D.type!=="JSXAttribute"||!D.name)continue;const K=D.name.name;if(!L[K])continue;if(!D.value||D.value.type!=="StringLiteral")continue;if(D.value.start==null||D.value.end==null)continue;const q=`txt:${N}:${D.value.start}:${D.value.end}`;F[K]=q;D.value=z.jsxExpressionContainer(_(q,z.stringLiteral(D.value.value)))}if(Object.keys(F).length){X.attributes.push(z.jsxAttribute(z.jsxIdentifier("data-om-text-attrs"),z.stringLiteral(JSON.stringify(F))))}},JSXElement($,C){const X=$.node.openingElement;const N=X&&X.name&&X.name.name;if(N==="__OmT")return;if(typeof N==="string"&&V[N])return;M($,E(C),B(C))},JSXFragment($,C){M($,E(C),B(C))}}}})}}const u=A?["transform-react-jsx-source",G,k]:["transform-react-jsx-source",G];document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((Y,U)=>{const Q=Y.getAttribute("data-plugins")||"";const J=u.filter((W)=>Q.indexOf(W)<0);if(J.length){Y.setAttribute("data-plugins",Q?`${Q},${J.join(",")}`:J.join(","))}if(!Y.hasAttribute("data-filename")){Y.setAttribute("data-filename",Y.getAttribute("src")||`inline-${U}`)}})});var y=window.parent;if(y&&y!==window){const H=(Q,J)=>{try{y.postMessage({__omelette_log:true,type:Q,data:J},"*")}catch{}};["log","warn","error"].forEach((Q)=>{const J=console[Q];console[Q]=(...W)=>{const Z=W.map((z)=>{try{return typeof z==="object"?JSON.stringify(z):String(z)}catch{try{return String(z)}catch{return"[unstringifiable]"}}}).join(" ");H(Q,Z);J.apply(console,W)}});window.addEventListener("error",(Q)=>{const J=Q.target;if(J&&J!==window&&J.tagName){const W=J.src||J.href||"";H("resource_error",`${J.tagName} failed to load: ${W}`)}else{H("error",`${Q.message||"Unknown error"} at ${Q.filename||"?"}:${Q.lineno||0}:${Q.colno||0}`)}},true);window.addEventListener("unhandledrejection",(Q)=>{const J=Q.reason;const W=J instanceof Error?`${J.message} ${J.stack}`:String(J);H("error",`Unhandled rejection: ${W}`)});const G=()=>{try{y.postMessage({type:"omelette:height",height:document.documentElement.scrollHeight},"*")}catch{}};if(document.readyState==="complete")G();else window.addEventListener("load",G);if(window.ResizeObserver)new ResizeObserver(G).observe(document.documentElement);const k={};let A=0;window.claude={complete(Q){return new Promise((J,W)=>{if(!j.length){W(new Error("claude.complete: no parent origin"));return}const Z=`c${++A}`;const z=()=>setTimeout(()=>{delete k[Z];W(new Error(`claude.complete: no data for ${S/1000}s`))},S);const V=z();k[Z]={resolve:J,reject:W,text:"",t:V,arm:z};try{for(const L of j){y.postMessage({__om_api:true,id:Z,body:Q},L)}}catch(L){clearTimeout(V);delete k[Z];W(L)}})}};const u={};let Y=0;window.omelette={writeFile:(Q,J)=>new Promise((W,Z)=>{if(!j.length){W();return}const z=`f${++Y}`;const V=setTimeout(()=>{delete u[z];W()},f);u[z]={resolve:W,reject:Z,t:V};try{for(const L of j){y.postMessage({__om_file:true,id:z,op:"write",path:Q,content:J},L)}}catch{clearTimeout(V);delete u[z];W()}})};const U=(Q)=>{try{return JSON.stringify(Q)}catch{return JSON.stringify(String(Q))}};window.addEventListener("message",(Q)=>{if(j.indexOf(Q.origin)<0)return;if(Q.source!==y)return;const J=Q.data;if(!J)return;if(J.type==="omelette-preview-refresh"){if(typeof J.token!=="string"||!/^[0-9a-f.-]+(\.(rc|pr-[0-9]+))?(\.[0-9]+\.[0-9a-f]{16})?$/.test(J.token))return;const z=Math.max(1,Math.floor((J.expiresAt||0)-Date.now()/1000));document.cookie="__Host-omelette-preview="+J.token+"; Path=/; Secure; SameSite=None; Partitioned; Max-Age="+z;return}if(J.__om_file_r){const z=u[J.id];if(!z)return;clearTimeout(z.t);delete u[J.id];if(J.ok)z.resolve();else z.reject(new Error(J.error||"write failed"));return}if(J.__om_api_r){const z=k[J.id];if(!z)return;if(J.error!=null){clearTimeout(z.t);delete k[J.id];z.reject(new Error(J.error));return}if(J.chunk!=null){clearTimeout(z.t);z.t=z.arm();z.text+=J.chunk;return}if(J.done){clearTimeout(z.t);delete k[J.id];z.resolve(J.text!=null?J.text:z.text);return}return}if(!J.__om_eval)return;const W=J;const Z=(z)=>{Q.source.postMessage({...z,__om_eval_r:1,id:W.id},Q.origin)};try{const z=(0,eval)(W.code);if(z&&typeof z.then==="function"){z.then((V)=>Z({ok:1,v:U(V)}),(V)=>Z({ok:0,e:String(V)}))}else{Z({ok:1,v:U(z)})}}catch(z){Z({ok:0,e:String(z)})}})}})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Zen+Maru+Gothic:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{--bg:#F4F1E8;--surface:#FCFAF2;--ink:#2C322A;--sub:#6E7567;--line:#E0DCCB;--moss:#5E7350;--moss2:#465840;--sun:#E7C66B;--bark:#9A7B53;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{background:var(--bg);color:var(--ink);font-family:'Zen Kaku Gothic New',sans-serif;line-height:2;font-size:16px;font-weight:300;overflow-x:hidden;}
+  a{color:inherit;text-decoration:none;}img{max-width:100%;display:block;}
+  .ts{font-family:'Tenor Sans',sans-serif;letter-spacing:.06em;}
+  .zm{font-family:'Zen Maru Gothic',sans-serif;}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 24px;}
+  .reveal{animation:rise both;animation-timeline:view();animation-range:entry 3% cover 32%;}
+  @keyframes rise{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:none;}}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px 26px;transition:.5s;}
+  .nav.solid{background:rgba(244,241,232,.92);backdrop-filter:blur(10px);padding:13px 26px;box-shadow:0 1px 0 var(--line);}
+  .brand{display:flex;align-items:center;gap:10px;line-height:1;}
+  .brand .leaf{width:22px;height:22px;border-radius:0 60% 0 60%;background:var(--moss);transform:rotate(45deg);}
+  .brand .jp{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:1.32rem;}
+  .brand .en{font-family:'Tenor Sans',sans-serif;font-size:.7rem;letter-spacing:.34em;color:var(--sub);text-transform:uppercase;}
+  .nav-links{display:none;gap:34px;align-items:center;}
+  .nav-links a{font-size:.74rem;letter-spacing:.18em;color:var(--sub);transition:color .3s;}
+  .nav-links a:hover{color:var(--moss);}
+  .btn{display:inline-flex;align-items:center;gap:9px;background:var(--moss);color:#FCFAF2;padding:15px 32px;border-radius:40px;letter-spacing:.12em;font-size:.78rem;border:none;cursor:pointer;transition:transform .25s,background .25s;}
+  .btn:hover{transform:translateY(-2px);background:var(--moss2);}
+  .btn.line{background:transparent;color:var(--moss2);border:1px solid var(--moss);}
+  .btn.line:hover{background:var(--moss);color:#FCFAF2;}
+  .menu-btn{display:grid;gap:5px;background:none;border:none;cursor:pointer;padding:8px;}
+  .menu-btn span{width:24px;height:2px;background:var(--ink);border-radius:2px;transition:.3s;}
+  .menu-btn.x span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .menu-btn.x span:nth-child(2){opacity:0;}
+  .menu-btn.x span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  .drawer{position:fixed;inset:0;z-index:49;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;opacity:0;pointer-events:none;transition:opacity .4s;}
+  .drawer.open{opacity:1;pointer-events:auto;}
+  .drawer a{font-family:'Zen Maru Gothic',sans-serif;font-weight:500;font-size:1.7rem;}
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:0 0 9vh;overflow:hidden;background:linear-gradient(160deg,#6C7F5C,#4A5C3E 60%,#374A2E);}
+  .dapple{position:absolute;inset:0;z-index:1;background:
+    radial-gradient(circle at 18% 22%,rgba(231,198,107,.5),transparent 9%),
+    radial-gradient(circle at 72% 16%,rgba(231,198,107,.42),transparent 7%),
+    radial-gradient(circle at 44% 38%,rgba(248,236,190,.45),transparent 8%),
+    radial-gradient(circle at 86% 54%,rgba(231,198,107,.4),transparent 7%),
+    radial-gradient(circle at 30% 66%,rgba(248,236,190,.4),transparent 9%),
+    radial-gradient(circle at 60% 80%,rgba(231,198,107,.38),transparent 8%),
+    radial-gradient(circle at 12% 86%,rgba(248,236,190,.36),transparent 7%);
+    animation:sway 9s ease-in-out infinite alternate;}
+  @keyframes sway{from{transform:translate(0,0) scale(1);}to{transform:translate(-14px,10px) scale(1.05);}}
+  .leaf-d{position:absolute;z-index:1;border-radius:0 70% 0 70%;background:rgba(40,55,34,.42);filter:blur(1px);animation:fall linear infinite;}
+  @keyframes fall{0%{transform:translateY(-12vh) rotate(0);opacity:0;}10%{opacity:.6;}100%{transform:translateY(112vh) rotate(220deg);opacity:0;}}
+  .hero .wrap{position:relative;z-index:3;}
+  .et{font-family:'Tenor Sans',sans-serif;font-size:.72rem;letter-spacing:.4em;color:var(--sun);text-transform:uppercase;}
+  .hero h1{font-family:'Zen Maru Gothic',sans-serif;font-weight:500;font-size:clamp(2.5rem,8vw,4.6rem);line-height:1.4;margin:16px 0 0;color:#FCFAF2;letter-spacing:.02em;}
+  .hero .sub{margin:22px 0 32px;color:rgba(252,250,242,.86);max-width:40ch;font-weight:300;}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;}
+  .anim{animation:hr 1.1s cubic-bezier(.16,1,.3,1) both;}
+  @keyframes hr{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+  section{padding:clamp(64px,11vw,128px) 0;}
+  h2{font-family:'Zen Maru Gothic',sans-serif;font-weight:500;font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.5;margin:14px 0 0;}
+  h2 em{font-style:normal;color:var(--moss);}
+  .lead{color:var(--sub);max-width:54ch;margin-top:18px;}
+  .concept .wrap{display:grid;grid-template-columns:1fr;gap:44px;align-items:center;}
+  .leaf-art{position:relative;width:100%;max-width:380px;margin:0 auto;aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle at 38% 32%,#7C8F6A,#4A5C3E);overflow:hidden;box-shadow:0 30px 70px rgba(70,88,64,.28);}
+  .leaf-art .v{position:absolute;left:50%;top:8%;width:2px;height:84%;background:rgba(252,250,242,.5);transform:translateX(-50%);}
+  .leaf-art .rib{position:absolute;left:50%;width:30%;height:2px;background:rgba(252,250,242,.34);transform-origin:left center;}
+  .quote{font-family:'Zen Maru Gothic',sans-serif;font-weight:500;font-size:clamp(1.4rem,4vw,2.1rem);line-height:1.8;}
+  .stylists{background:var(--surface);border-block:1px solid var(--line);}
+  .sgrid{display:grid;grid-template-columns:1fr;gap:24px;margin-top:46px;}
+  .scard{background:var(--bg);border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(70,88,64,.1);transition:transform .4s;}
+  .scard:hover{transform:translateY(-6px);}
+  .scard .ph{aspect-ratio:4/3;}
+  .scard .bd{padding:22px 22px 26px;}
+  .scard .role{font-family:'Tenor Sans',sans-serif;font-size:.66rem;letter-spacing:.2em;color:var(--moss);text-transform:uppercase;}
+  .scard h3{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:1.32rem;margin:7px 0 8px;}
+  .scard p{color:var(--sub);font-size:.9rem;line-height:1.85;}
+  .mlist{margin-top:30px;}
+  .mrow{display:flex;align-items:baseline;gap:14px;padding:22px 4px;border-bottom:1px solid var(--line);}
+  .mrow .nm{font-family:'Zen Maru Gothic',sans-serif;font-weight:500;font-size:1.22rem;white-space:nowrap;}
+  .mrow .ds{color:var(--sub);font-size:.86rem;flex:1;min-width:0;}
+  .mrow .pr{font-family:'Tenor Sans',sans-serif;font-size:1.2rem;white-space:nowrap;color:var(--moss2);}
+  .mrow .pr small{font-size:.66rem;color:var(--sub);}
+  .gal{background:var(--moss2);color:#FCFAF2;}
+  .gal h2{color:#FCFAF2;}.gal .lead{color:rgba(252,250,242,.78);}
+  .ggrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:44px;}
+  .gc{aspect-ratio:3/4;border-radius:14px;overflow:hidden;position:relative;transition:transform .4s;}
+  .gc:hover{transform:translateY(-5px);}
+  .gc span{position:absolute;left:14px;bottom:12px;font-family:'Tenor Sans',sans-serif;font-size:.64rem;letter-spacing:.16em;color:#fff;z-index:2;}
+  .access{background:var(--surface);border-top:1px solid var(--line);}
+  .access .wrap{display:grid;grid-template-columns:1fr;gap:40px;}
+  .info{margin-top:6px;}
+  .irow{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.94rem;}
+  .irow span:first-child{color:var(--moss);font-family:'Tenor Sans',sans-serif;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;align-self:center;white-space:nowrap;}
+  .map{border-radius:18px;background:linear-gradient(150deg,#7C8F6A,#4A5C3E);min-height:240px;position:relative;overflow:hidden;display:grid;place-items:center;}
+  .map .pin{width:18px;height:18px;border-radius:50% 50% 50% 0;background:var(--sun);transform:rotate(-45deg);box-shadow:0 0 0 8px rgba(231,198,107,.3);}
+  footer{padding:54px 0 40px;border-top:1px solid var(--line);}
+  .ft{display:flex;flex-direction:column;gap:20px;justify-content:space-between;}
+  .ft-links{display:flex;gap:22px;flex-wrap:wrap;font-size:.86rem;color:var(--sub);}
+  .ft-bot{margin-top:38px;font-family:'Tenor Sans',sans-serif;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  @media(min-width:820px){
+    .nav-links{display:flex;}.menu-btn,.drawer{display:none;}
+    .concept .wrap{grid-template-columns:.9fr 1.1fr;gap:60px;}
+    .sgrid{grid-template-columns:repeat(3,1fr);}
+    .ggrid{grid-template-columns:repeat(4,1fr);}
+    .access .wrap{grid-template-columns:1fr 1fr;gap:56px;}
+  }
+</style>
+</helmet>
+
+<div>
+  <nav class="nav {{ navClass }}">
+    <a href="#top" class="brand"><span class="leaf"></span><span><span class="jp">木漏れ日</span> <span class="en">Komorebi</span></span></a>
+    <div class="nav-links">
+      <a href="#concept">コンセプト</a><a href="#stylists">スタイリスト</a><a href="#menu">メニュー</a><a href="#gallery">スタイル</a><a href="#access">アクセス</a>
+    </div>
+    <button type="button" class="menu-btn {{ menuClass }}" aria-label="メニュー" onClick="{{ toggleMenu }}"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="drawer {{ drawerClass }}">
+    <a href="#concept" onClick="{{ closeMenu }}">コンセプト</a><a href="#stylists" onClick="{{ closeMenu }}">スタイリスト</a><a href="#menu" onClick="{{ closeMenu }}">メニュー</a><a href="#gallery" onClick="{{ closeMenu }}">スタイル</a><a href="#access" onClick="{{ closeMenu }}">アクセス</a>
+  </div>
+
+  <header class="hero" id="top">
+    <div class="dapple"></div>
+    <sc-for list="{{ leaves }}" as="lf" hint-placeholder-count="6"><div class="leaf-d" style="{{ lf }}"></div></sc-for>
+    <div class="wrap">
+      <div class="et anim" style="animation-delay:.05s;">Hideaway Hair Salon · Kamakura</div>
+      <h1 class="anim" style="animation-delay:.18s;">木漏れ日の中で、<br>髪をととのえる。</h1>
+      <p class="sub anim" style="animation-delay:.36s;">鎌倉の路地裏、緑にかこまれた一軒家サロン。予約は一日六組まで。せかさず、あなたの髪と暮らしに寄り添います。</p>
+      <div class="hero-cta anim" style="animation-delay:.52s;">
+        <a href="#access" class="btn">ご予約・アクセス</a>
+        <a href="#menu" class="btn line" style="color:#FCFAF2;border-color:rgba(252,250,242,.6);">メニューを見る</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="concept">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="leaf-art">
+          <div class="v"></div>
+          <sc-for list="{{ ribs }}" as="rb" hint-placeholder-count="8"><div class="rib" style="{{ rb }}"></div></sc-for>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="et" style="color:var(--moss);">Concept</div>
+        <h2 class="zm">急がない、<em>美容室</em>。</h2>
+        <p class="quote zm" style="margin-top:18px;">「整えるのは、<br>髪だけじゃない。」</p>
+        <p class="lead">完全予約制・マンツーマン。シャンプーからブローまで同じ手で。植物に囲まれた空間で、ハーブティーを片手に深呼吸。慌ただしい毎日に、緑のひと休みを。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="stylists" class="stylists">
+    <div class="wrap">
+      <div class="reveal"><div class="et" style="color:var(--moss);">Stylists</div><h2 class="zm">手の、ぬくもり。</h2><p class="lead">少人数だからこそ、ひとりひとりと長く。</p></div>
+      <div class="sgrid">
+        <sc-for list="{{ stylists }}" as="s" hint-placeholder-count="3">
+          <div class="scard reveal"><div class="ph" style="background:{{ s.bg }}"></div><div class="bd"><div class="role ts">{{ s.role }}</div><h3 class="zm">{{ s.name }}</h3><p>{{ s.bio }}</p></div></div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="reveal"><div class="et" style="color:var(--moss);">Menu</div><h2 class="zm">メニュー</h2><p class="lead">すべてカット・ハーブシャンプー・ブロー込み（税込）。オーガニック薬剤を使用。</p></div>
+      <div class="mlist">
+        <sc-for list="{{ menu }}" as="m" hint-placeholder-count="5">
+          <div class="mrow reveal"><span class="nm zm">{{ m.name }}</span><span class="ds">{{ m.desc }}</span><span class="pr ts">¥{{ m.price }}<small>{{ m.suffix }}</small></span></div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="gal">
+    <div class="wrap">
+      <div class="reveal"><div class="et" style="color:var(--sun);">Style Gallery</div><h2 class="zm">風になじむ、髪。</h2><p class="lead">乾かすだけで決まる、肩の力が抜けたスタイルを。</p></div>
+      <div class="ggrid">
+        <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="4">
+          <div class="gc reveal" style="background:{{ g.bg }}"><span class="ts">{{ g.label }}</span></div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="access" class="access">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="et" style="color:var(--moss);">Access</div>
+        <h2 class="zm">緑の路地の、<em>奥へ</em>。</h2>
+        <div class="info">
+          <div class="irow"><span>所在地</span><span>鎌倉市御成町X-XX</span></div>
+          <div class="irow"><span>営業時間</span><span>10:00 – 18:00</span></div>
+          <div class="irow"><span>定休日</span><span>火・水曜</span></div>
+          <div class="irow"><span>最寄</span><span>鎌倉駅 西口 徒歩6分</span></div>
+          <div class="irow"><span>ご予約</span><span>0467-XX-XXXX</span></div>
+        </div>
+        <div style="margin-top:28px;"><a href="#" class="btn">オンライン予約へ</a></div>
+      </div>
+      <div class="reveal"><div class="map"><div class="pin"></div></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="ft">
+        <div><a href="#top" class="brand"><span class="leaf"></span><span><span class="jp">木漏れ日</span> <span class="en">Komorebi</span></span></a><p style="color:var(--sub);font-size:.86rem;margin-top:12px;max-width:30ch;">鎌倉の隠れ家ヘアサロン。木漏れ日の中で、髪をととのえる。</p></div>
+        <div class="ft-links"><a href="#concept">コンセプト</a><a href="#menu">メニュー</a><a href="#gallery">スタイル</a><a href="#access">アクセス</a></div>
+      </div>
+      <div class="ft-bot"><span>© 2026 Komorebi Hair</span><span>Instagram · LINE</span></div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { scrolled:false, menu:false };
+  stylists = [
+    { role:'Owner', name:'森 奈緒', bio:'大手サロンで15年。ふんわりやわらかな質感と、扱いやすい再現性が信条。植物療法士の資格も。', bg:'radial-gradient(70% 60% at 42% 32%,#C8CFB8,#7C8F6A 80%,#4A5C3E)' },
+    { role:'Stylist', name:'高橋 蓮', bio:'ショート＆メンズカットが得意。骨格を活かした“乾かすだけ”の設計に定評。', bg:'radial-gradient(70% 60% at 40% 30%,#D8CDB6,#9A7B53 82%,#6A5232)' },
+    { role:'Stylist', name:'西村 葵', bio:'透明感カラーとハーブトリートメントのスペシャリスト。頭皮ケアも丁寧に。', bg:'radial-gradient(70% 60% at 44% 30%,#C2CCC0,#6E7567 82%,#3E463A)' },
+  ];
+  menu = [
+    { name:'カット', desc:'カウンセリング・ハーブシャンプー・ブロー込み', price:'5,500', suffix:'' },
+    { name:'カット＋カラー', desc:'オーガニック/ノンジアミンカラーをご用意', price:'11,000', suffix:'〜' },
+    { name:'ハーブトリートメント', desc:'植物由来の集中補修。髪と頭皮をすこやかに', price:'4,400', suffix:'' },
+    { name:'デジタルパーマ', desc:'乾かすだけで動く、やわらかなウェーブ', price:'12,100', suffix:'〜' },
+    { name:'ヘッドスパ（30分）', desc:'天然精油でめぐりをととのえる至福のひととき', price:'3,850', suffix:'' },
+  ];
+  gallery = [
+    { label:'AIRY SHORT', bg:'radial-gradient(70% 60% at 40% 30%,#A9B698,#5E7350 82%,#374A2E)' },
+    { label:'SHEER BOB', bg:'radial-gradient(70% 60% at 42% 30%,#CDBE9E,#9A7B53 82%,#5E4630)' },
+    { label:'NATURAL WAVE', bg:'radial-gradient(70% 60% at 40% 30%,#B7C0A6,#6E7567 82%,#3E463A)' },
+    { label:'EARTH COLOR', bg:'radial-gradient(70% 60% at 44% 30%,#C9A86E,#8A6A3E 82%,#54401E)' },
+  ];
+  leaves = [
+    'left:10%;width:16px;height:16px;animation-duration:13s;animation-delay:0s;',
+    'left:28%;width:11px;height:11px;animation-duration:17s;animation-delay:3s;',
+    'left:46%;width:19px;height:19px;animation-duration:11s;animation-delay:6s;',
+    'left:64%;width:13px;height:13px;animation-duration:15s;animation-delay:1.5s;',
+    'left:80%;width:16px;height:16px;animation-duration:19s;animation-delay:8s;',
+    'left:90%;width:10px;height:10px;animation-duration:14s;animation-delay:4.5s;',
+  ];
+  ribs = Array.from({length:8}).map((_,i)=>{ const t=12+i*9.4; const ang=i<4?-32:32; return `top:${t}%;left:50%;transform:rotate(${ang}deg);width:${26-Math.abs(3.5-i)*2}%;`; });
+  componentDidMount(){ this._sc=()=>{ const s=(window.scrollY||0)>40; if(s!==this.state.scrolled) this.setState({scrolled:s}); }; window.addEventListener('scroll',this._sc,{passive:true}); }
+  componentWillUnmount(){ window.removeEventListener('scroll',this._sc); }
+  toggleMenu = () => this.setState(s=>({menu:!s.menu}));
+  closeMenu = () => this.setState({menu:false});
+  renderVals(){
+    return { stylists:this.stylists, menu:this.menu, gallery:this.gallery, leaves:this.leaves, ribs:this.ribs, navClass:this.state.scrolled?'solid':'', menuClass:this.state.menu?'x':'', drawerClass:this.state.menu?'open':'', toggleMenu:this.toggleMenu, closeMenu:this.closeMenu }; }
+}
+</script>
+</body>
+</html>

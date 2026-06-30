@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<style data-omelette-injected>html,body{background:transparent}</style><script data-omelette-injected>(()=>{var j=[];var x=false;var S=30000;var f=3000;document.addEventListener("DOMContentLoaded",()=>{const H=window.Babel;const G="om-src-id";if(H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[G])){H.registerPlugin(G,({types:Y})=>({visitor:{JSXOpeningElement(U,Q){const J=U.node;if(J.name&&J.name.type==="JSXMemberExpression")return;for(let V=0;V<J.attributes.length;V++){const L=J.attributes[V];if(L.type==="JSXAttribute"&&L.name&&L.name.name==="data-om-id")return}const W=Q.file&&Q.file.opts&&Q.file.opts.filename||"?";const Z=J.loc&&J.loc.start;const z=`jsx:${W}:${J.start??0}:${Z?Z.line:0}:${Z?Z.column+1:0}`;J.attributes.push(Y.jsxAttribute(Y.jsxIdentifier("data-om-id"),Y.stringLiteral(z)))}}}))}const k="om-text-extract";let A=false;if(x&&H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[k])){const Y=window.React;if(Y&&Y.useSyncExternalStore&&Y.createElement){A=true;const U={};const Q=new Set;let J=0;window.__omTextO=U;window.__omTextSet=(z)=>{for(const V in z){const L=z[V];if(L==null)delete U[V];else U[V]=L}J++;Q.forEach((V)=>V())};const W=(z)=>{Q.add(z);return()=>Q.delete(z)};const Z=()=>J;window.__OmT=function z(V){Y.useSyncExternalStore(W,Z,Z);return Y.createElement("span",{"data-om-text":V.i,className:"__om-t"},V.i in U?U[V.i]:V.children)};H.registerPlugin(k,({types:z})=>{const V={style:1,script:1,noscript:1,textarea:1,title:1,option:1,text:1,tspan:1,textPath:1};const L={placeholder:1,alt:1,title:1,label:1,"aria-label":1,"aria-description":1,"aria-placeholder":1};const _=($,C)=>z.logicalExpression("??",z.memberExpression(z.logicalExpression("||",z.memberExpression(z.identifier("window"),z.identifier("__omTextO")),z.objectExpression([])),z.stringLiteral($),true),C);const E=($)=>$.file&&$.file.opts&&$.file.opts.filename||"?";const B=($)=>$.file&&$.file.code||"";const b=($,C)=>{const X=(F)=>F&&F.start!=null&&F.end!=null&&(F.type==="StringLiteral"||F.type==="TemplateLiteral"&&F.expressions.length===0)?[F.start,F.end]:null;const N=X(C);if(N)return N;if(C&&C.type==="Identifier"){const F=$.scope.getBinding(C.name);if(F&&F.constant&&F.path.node.type==="VariableDeclarator"){return X(F.path.node.init)}}return null};const M=($,C,X)=>{const N=$.node;let F=false;const w=(K,q)=>{F=true;return z.jsxElement(z.jsxOpeningElement(z.jsxIdentifier("__OmT"),[z.jsxAttribute(z.jsxIdentifier("i"),z.stringLiteral(K))],false),z.jsxClosingElement(z.jsxIdentifier("__OmT")),[q],false)};const D=N.children.map((K)=>{if(K.type==="JSXText"){if(K.start==null||K.end==null)return K;const q=X.slice(K.start,K.end);const R=q.length-q.trimStart().length;const m=q.length-q.trimEnd().length;if(R+m>=q.length)return K;return w(`txt:${C}:${K.start+R}:${K.end-m}`,K)}if(K.type==="JSXExpressionContainer"){const q=b($,K.expression);if(q)return w(`str:${C}:${q[0]}:${q[1]}`,K)}return K});if(F)N.children=D};return{visitor:{JSXOpeningElement($,C){const X=$.node;const N=E(C);const F={};for(let w=0;w<X.attributes.length;w++){const D=X.attributes[w];if(D.type!=="JSXAttribute"||!D.name)continue;const K=D.name.name;if(!L[K])continue;if(!D.value||D.value.type!=="StringLiteral")continue;if(D.value.start==null||D.value.end==null)continue;const q=`txt:${N}:${D.value.start}:${D.value.end}`;F[K]=q;D.value=z.jsxExpressionContainer(_(q,z.stringLiteral(D.value.value)))}if(Object.keys(F).length){X.attributes.push(z.jsxAttribute(z.jsxIdentifier("data-om-text-attrs"),z.stringLiteral(JSON.stringify(F))))}},JSXElement($,C){const X=$.node.openingElement;const N=X&&X.name&&X.name.name;if(N==="__OmT")return;if(typeof N==="string"&&V[N])return;M($,E(C),B(C))},JSXFragment($,C){M($,E(C),B(C))}}}})}}const u=A?["transform-react-jsx-source",G,k]:["transform-react-jsx-source",G];document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((Y,U)=>{const Q=Y.getAttribute("data-plugins")||"";const J=u.filter((W)=>Q.indexOf(W)<0);if(J.length){Y.setAttribute("data-plugins",Q?`${Q},${J.join(",")}`:J.join(","))}if(!Y.hasAttribute("data-filename")){Y.setAttribute("data-filename",Y.getAttribute("src")||`inline-${U}`)}})});var y=window.parent;if(y&&y!==window){const H=(Q,J)=>{try{y.postMessage({__omelette_log:true,type:Q,data:J},"*")}catch{}};["log","warn","error"].forEach((Q)=>{const J=console[Q];console[Q]=(...W)=>{const Z=W.map((z)=>{try{return typeof z==="object"?JSON.stringify(z):String(z)}catch{try{return String(z)}catch{return"[unstringifiable]"}}}).join(" ");H(Q,Z);J.apply(console,W)}});window.addEventListener("error",(Q)=>{const J=Q.target;if(J&&J!==window&&J.tagName){const W=J.src||J.href||"";H("resource_error",`${J.tagName} failed to load: ${W}`)}else{H("error",`${Q.message||"Unknown error"} at ${Q.filename||"?"}:${Q.lineno||0}:${Q.colno||0}`)}},true);window.addEventListener("unhandledrejection",(Q)=>{const J=Q.reason;const W=J instanceof Error?`${J.message} ${J.stack}`:String(J);H("error",`Unhandled rejection: ${W}`)});const G=()=>{try{y.postMessage({type:"omelette:height",height:document.documentElement.scrollHeight},"*")}catch{}};if(document.readyState==="complete")G();else window.addEventListener("load",G);if(window.ResizeObserver)new ResizeObserver(G).observe(document.documentElement);const k={};let A=0;window.claude={complete(Q){return new Promise((J,W)=>{if(!j.length){W(new Error("claude.complete: no parent origin"));return}const Z=`c${++A}`;const z=()=>setTimeout(()=>{delete k[Z];W(new Error(`claude.complete: no data for ${S/1000}s`))},S);const V=z();k[Z]={resolve:J,reject:W,text:"",t:V,arm:z};try{for(const L of j){y.postMessage({__om_api:true,id:Z,body:Q},L)}}catch(L){clearTimeout(V);delete k[Z];W(L)}})}};const u={};let Y=0;window.omelette={writeFile:(Q,J)=>new Promise((W,Z)=>{if(!j.length){W();return}const z=`f${++Y}`;const V=setTimeout(()=>{delete u[z];W()},f);u[z]={resolve:W,reject:Z,t:V};try{for(const L of j){y.postMessage({__om_file:true,id:z,op:"write",path:Q,content:J},L)}}catch{clearTimeout(V);delete u[z];W()}})};const U=(Q)=>{try{return JSON.stringify(Q)}catch{return JSON.stringify(String(Q))}};window.addEventListener("message",(Q)=>{if(j.indexOf(Q.origin)<0)return;if(Q.source!==y)return;const J=Q.data;if(!J)return;if(J.type==="omelette-preview-refresh"){if(typeof J.token!=="string"||!/^[0-9a-f.-]+(\.(rc|pr-[0-9]+))?(\.[0-9]+\.[0-9a-f]{16})?$/.test(J.token))return;const z=Math.max(1,Math.floor((J.expiresAt||0)-Date.now()/1000));document.cookie="__Host-omelette-preview="+J.token+"; Path=/; Secure; SameSite=None; Partitioned; Max-Age="+z;return}if(J.__om_file_r){const z=u[J.id];if(!z)return;clearTimeout(z.t);delete u[J.id];if(J.ok)z.resolve();else z.reject(new Error(J.error||"write failed"));return}if(J.__om_api_r){const z=k[J.id];if(!z)return;if(J.error!=null){clearTimeout(z.t);delete k[J.id];z.reject(new Error(J.error));return}if(J.chunk!=null){clearTimeout(z.t);z.t=z.arm();z.text+=J.chunk;return}if(J.done){clearTimeout(z.t);delete k[J.id];z.resolve(J.text!=null?J.text:z.text);return}return}if(!J.__om_eval)return;const W=J;const Z=(z)=>{Q.source.postMessage({...z,__om_eval_r:1,id:W.id},Q.origin)};try{const z=(0,eval)(W.code);if(z&&typeof z.then==="function"){z.then((V)=>Z({ok:1,v:U(V)}),(V)=>Z({ok:0,e:String(V)}))}else{Z({ok:1,v:U(z)})}}catch(z){Z({ok:0,e:String(z)})}})}})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMIÈRE 白金｜美容皮膚科</title>
+<meta name="description" content="東京・白金台の美容皮膚科 LUMIÈRE。肌そのものの光を、引き出す。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Shippori+Mincho:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#171019;--bg2:#1F1622;--surf:#241A28;--ink:#F0E8E4;--sub:#A99CA8;--gold:#C9A86A;--gold2:#E3CB97;--line:#352A3A}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:'Shippori Mincho',serif;background:var(--bg);color:var(--ink);line-height:2;font-size:16px;overflow-x:hidden}
+  .disp{font-family:'Cormorant Garamond',serif}
+  .sans{font-family:'Jost',sans-serif;letter-spacing:.28em;text-transform:uppercase}
+  a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+  .wrap{width:100%;max-width:1100px;margin:0 auto;padding:0 26px}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+  .gold{color:var(--gold)}
+  .btn{display:inline-flex;align-items:center;gap:12px;background:transparent;color:var(--gold2);border:1px solid var(--gold);padding:15px 30px;font-family:'Jost',sans-serif;letter-spacing:.18em;text-transform:uppercase;font-size:.74rem;cursor:pointer;transition:background .4s,color .4s}
+  .btn:hover{background:var(--gold);color:#1A1018}
+  .btn.fill{background:linear-gradient(120deg,var(--gold),var(--gold2));color:#1A1018;border-color:transparent}
+  .btn.fill:hover{filter:brightness(1.08)}
+  /* nav */
+  header.nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:22px 26px;transition:background .5s,padding .5s,border-color .5s;border-bottom:1px solid transparent}
+  header.nav.solid{background:rgba(23,16,25,.78);backdrop-filter:blur(14px);padding:14px 26px;border-bottom:1px solid var(--line)}
+  .brand{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.5rem;letter-spacing:.14em}
+  .brand small{font-family:'Jost',sans-serif;font-size:.46rem;letter-spacing:.42em;display:block;color:var(--sub);text-transform:uppercase;margin-top:-4px}
+  .nav-links{display:none;gap:34px;align-items:center}
+  .nav-links a{font-family:'Jost',sans-serif;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sub);transition:color .3s}
+  .nav-links a:hover{color:var(--gold2)}
+  .menu-btn{display:grid;gap:6px;background:none;border:none;cursor:pointer;padding:8px}
+  .menu-btn span{width:26px;height:1px;background:var(--ink);transition:.3s}
+  .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  #drawer{position:fixed;inset:0;z-index:55;background:var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+  #drawer.open{opacity:1;visibility:visible}
+  #drawer a{font-family:'Cormorant Garamond',serif;font-size:1.8rem;letter-spacing:.1em}
+  /* hero */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:130px 0 70px;overflow:hidden}
+  .glow{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+  .g1{width:560px;height:560px;background:radial-gradient(circle,rgba(201,168,106,.5),transparent 68%);top:-12%;right:-8%;animation:breathe 11s ease-in-out infinite}
+  .g2{width:420px;height:420px;background:radial-gradient(circle,rgba(120,80,140,.4),transparent 70%);bottom:-14%;left:-10%;animation:breathe 13s ease-in-out infinite 2s}
+  .sweep{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(227,203,151,.07) 48%,transparent 60%);pointer-events:none}
+  .hero .wrap{position:relative;z-index:3}
+  .kick{font-family:'Jost',sans-serif;font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold)}
+  h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(2.8rem,8.5vw,6rem);line-height:1.08;letter-spacing:.01em;margin:24px 0 0}
+  h1 em{font-style:italic;color:var(--gold2)}
+  .hero p{font-family:'Shippori Mincho',serif;color:var(--sub);max-width:34ch;margin:26px 0 36px;font-size:1.02rem}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hairline{height:1px;width:64px;background:linear-gradient(90deg,var(--gold),transparent);margin:40px 0 0}
+  /* fade reveal (slow, elegant) */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity 1.3s cubic-bezier(.22,1,.36,1),transform 1.3s cubic-bezier(.22,1,.36,1)}
+  .rv.in{opacity:1;transform:none}
+  section{padding:clamp(70px,12vw,140px) 0;position:relative}
+  .lbl{font-family:'Jost',sans-serif;font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+  h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(2rem,6vw,3.6rem);line-height:1.16;margin:16px 0 0}
+  h2 em{font-style:italic;color:var(--gold2)}
+  .lead{color:var(--sub);max-width:52ch;margin-top:20px}
+  .concept{text-align:center}
+  .concept .big{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.6rem,5vw,3rem);line-height:1.7;max-width:24ch;margin:0 auto;color:var(--ink)}
+  .menu-list{margin-top:50px;border-top:1px solid var(--line)}
+  .mrow{display:grid;grid-template-columns:1fr auto;gap:8px 20px;padding:26px 6px;border-bottom:1px solid var(--line);transition:padding .4s,background .4s}
+  .mrow:hover{padding-left:16px;background:rgba(201,168,106,.04)}
+  .mrow .nm{font-family:'Cormorant Garamond',serif;font-size:1.7rem}
+  .mrow .nm small{font-family:'Shippori Mincho',serif;display:block;font-size:.82rem;color:var(--sub);letter-spacing:0;margin-top:2px}
+  .mrow .pr{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold2);align-self:center;white-space:nowrap}
+  .doctor{background:var(--bg2)}
+  .doctor .wrap{display:grid;grid-template-columns:1fr;gap:44px;align-items:center}
+  .portrait{aspect-ratio:3/4;border-radius:4px;background:linear-gradient(160deg,#2C2030,#1A1220);position:relative;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+  .portrait::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 30%,rgba(201,168,106,.22),transparent 70%)}
+  .portrait .sil{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:54%;height:74%;background:linear-gradient(180deg,#3A2C40,#241A28);border-radius:50% 50% 8% 8%}
+  .portrait .sil::before{content:"";position:absolute;left:50%;top:-32%;transform:translateX(-50%);width:62%;aspect-ratio:1;border-radius:50%;background:linear-gradient(160deg,#3A2C40,#241A28)}
+  .sig{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.5rem;color:var(--gold2);margin-top:18px}
+  .info{margin-top:30px}
+  .irow{display:flex;justify-content:space-between;gap:18px;padding:15px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .irow span:first-child{font-family:'Jost',sans-serif;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sub)}
+  .cta{text-align:center}
+  .cta h2{margin-bottom:14px}
+  footer{border-top:1px solid var(--line);padding:54px 0 40px}
+  footer .ft{display:flex;flex-direction:column;gap:20px;justify-content:space-between}
+  footer .fl{display:flex;gap:24px;flex-wrap:wrap}
+  footer .fl a{font-family:'Jost',sans-serif;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sub)}
+  .copy{margin-top:38px;font-family:'Jost',sans-serif;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sub);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  @keyframes breathe{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.12);opacity:1}}
+  @media(min-width:780px){
+    .doctor .wrap{grid-template-columns:.82fr 1.18fr;gap:64px}
+  }
+  @media(min-width:860px){.nav-links{display:flex}.menu-btn{display:none}#drawer{display:none}}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;scroll-behavior:auto!important}
+    .rv{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a href="#top" class="brand disp">LUMIÈRE<small>Shirokane Dermatology</small></a>
+  <nav class="nav-links" aria-label="メインメニュー">
+    <a href="#concept">Concept</a><a href="#menu">Menu</a><a href="#doctor">Doctor</a><a href="#access">Access</a>
+    <a href="#contact" class="btn fill" style="padding:11px 22px">ご予約</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-controls="drawer" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+<div id="drawer">
+  <a href="#concept">Concept</a><a href="#menu">Menu</a><a href="#doctor">Doctor</a><a href="#access">Access</a><a href="#contact">ご予約</a>
+</div>
+
+<main id="top">
+  <section class="hero" aria-label="ヒーロー">
+    <div class="glow g1" aria-hidden="true"></div>
+    <div class="glow g2" aria-hidden="true"></div>
+    <div class="sweep" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="kick">Aesthetic Dermatology ・ Shirokane-dai</div>
+      <h1 class="disp">肌そのものの、<br><em>光</em>を引き出す。</h1>
+      <p>足すのではなく、整える。一人ひとりの肌質と向き合い、自然な美しさへと導く美容皮膚科。</p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn fill">施術メニューを見る</a>
+        <a href="#contact" class="btn">カウンセリング予約</a>
+      </div>
+      <div class="hairline" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section id="concept" class="concept" aria-label="コンセプト">
+    <div class="wrap rv">
+      <div class="lbl">Concept</div>
+      <p class="big disp">「美しさとは、<br>無理のない肌が放つ、<br>静かな光である。」</p>
+      <p class="lead" style="margin:26px auto 0">流行の施術を勧めるのではなく、医学的根拠に基づき、お客様の肌が本来もつ力を引き出します。ダウンタイムやご予算まで含めて、誠実にご提案いたします。</p>
+    </div>
+  </section>
+
+  <section id="menu" aria-label="施術メニュー">
+    <div class="wrap">
+      <div class="rv"><div class="lbl">Menu</div><h2 class="disp">施術<em>メニュー</em></h2><p class="lead">すべて医師によるカウンセリング込み。表示は税込価格です。</p></div>
+      <div class="menu-list">
+        <div class="mrow rv"><div class="nm disp">Hydra Glow<small>ハイドラフェイシャル／毛穴・くすみ</small></div><div class="pr disp">¥22,000</div></div>
+        <div class="mrow rv"><div class="nm disp">Photo Lumière<small>フォトフェイシャル／シミ・赤み</small></div><div class="pr disp">¥33,000</div></div>
+        <div class="mrow rv"><div class="nm disp">Bio Lift<small>高周波リフト／ハリ・たるみ</small></div><div class="pr disp">¥55,000</div></div>
+        <div class="mrow rv"><div class="nm disp">Skin Infusion<small>イオン導入／保湿・透明感</small></div><div class="pr disp">¥16,500</div></div>
+        <div class="mrow rv"><div class="nm disp">Medical Peel<small>ケミカルピーリング／ターンオーバー</small></div><div class="pr disp">¥13,200</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="doctor" class="doctor" aria-label="ドクター紹介">
+    <div class="wrap">
+      <div class="portrait rv" aria-hidden="true"><div class="sil"></div></div>
+      <div class="rv">
+        <div class="lbl">Doctor</div>
+        <h2 class="disp">肌の主治医として、<br><em>長く</em>寄り添う。</h2>
+        <p class="lead">一度きりの施術ではなく、季節やライフステージに合わせた継続的なケアを。日本皮膚科学会専門医として、医学的に正しいスキンケアをお伝えします。</p>
+        <div class="sig">― 院長　白金 怜子</div>
+        <p style="font-size:.86rem;color:var(--sub);margin-top:8px">日本皮膚科学会 専門医 ／ 日本美容皮膚科学会 会員</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="access" aria-label="アクセス">
+    <div class="wrap rv">
+      <div class="lbl">Access</div>
+      <h2 class="disp" style="margin-bottom:8px">Clinic Information</h2>
+      <div class="info">
+        <div class="irow"><span>Address</span><span>港区白金台5-XX-X ルミエール白金 3F</span></div>
+        <div class="irow"><span>Hours</span><span>10:00 – 19:00（完全予約制）</span></div>
+        <div class="irow"><span>Closed</span><span>日曜・祝日</span></div>
+        <div class="irow"><span>Access</span><span>白金台駅 1番出口より徒歩4分</span></div>
+        <div class="irow"><span>Tel</span><span>03-XXXX-XXXX</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-label="予約案内">
+    <div class="wrap rv">
+      <h2 class="disp">あなたの肌の光を、<br><em>見つけにいく。</em></h2>
+      <p class="lead" style="margin:0 auto 30px">初回カウンセリングは45分。お悩みとご希望を丁寧に伺います。</p>
+      <a href="#" class="btn fill">カウンセリングを予約する</a>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <div class="brand disp" style="font-size:1.6rem">LUMIÈRE<small>Shirokane Dermatology</small></div>
+        <p style="font-size:.86rem;color:var(--sub);margin-top:12px;max-width:30ch">白金台の美容皮膚科。肌そのものの光を、引き出す。</p>
+      </div>
+      <nav class="fl" aria-label="フッターメニュー"><a href="#concept">Concept</a><a href="#menu">Menu</a><a href="#doctor">Doctor</a><a href="#access">Access</a></nav>
+    </div>
+    <div class="copy"><span>© 2026 LUMIÈRE Shirokane</span><span>Minato-ku Shirokane-dai ・ Aesthetic Dermatology</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var onScroll=function(){ nav.classList.toggle('solid',(window.scrollY||0)>30); };
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var btn=document.getElementById('menuBtn'), dr=document.getElementById('drawer');
+  function toggle(open){ var o=open!==undefined?open:!dr.classList.contains('open'); dr.classList.toggle('open',o); btn.setAttribute('aria-expanded',o); document.body.style.overflow=o?'hidden':''; }
+  btn.addEventListener('click',function(){toggle();});
+  dr.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){toggle(false);});});
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.14,rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+  } else { document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');}); }
+})();
+</script>
+</body>
+</html>

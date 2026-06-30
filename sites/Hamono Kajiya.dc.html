@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style data-omelette-injected>html,body{background:transparent}</style><script data-omelette-injected>(()=>{var j=[];var x=false;var S=30000;var f=3000;document.addEventListener("DOMContentLoaded",()=>{const H=window.Babel;const G="om-src-id";if(H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[G])){H.registerPlugin(G,({types:Y})=>({visitor:{JSXOpeningElement(U,Q){const J=U.node;if(J.name&&J.name.type==="JSXMemberExpression")return;for(let V=0;V<J.attributes.length;V++){const L=J.attributes[V];if(L.type==="JSXAttribute"&&L.name&&L.name.name==="data-om-id")return}const W=Q.file&&Q.file.opts&&Q.file.opts.filename||"?";const Z=J.loc&&J.loc.start;const z=`jsx:${W}:${J.start??0}:${Z?Z.line:0}:${Z?Z.column+1:0}`;J.attributes.push(Y.jsxAttribute(Y.jsxIdentifier("data-om-id"),Y.stringLiteral(z)))}}}))}const k="om-text-extract";let A=false;if(x&&H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[k])){const Y=window.React;if(Y&&Y.useSyncExternalStore&&Y.createElement){A=true;const U={};const Q=new Set;let J=0;window.__omTextO=U;window.__omTextSet=(z)=>{for(const V in z){const L=z[V];if(L==null)delete U[V];else U[V]=L}J++;Q.forEach((V)=>V())};const W=(z)=>{Q.add(z);return()=>Q.delete(z)};const Z=()=>J;window.__OmT=function z(V){Y.useSyncExternalStore(W,Z,Z);return Y.createElement("span",{"data-om-text":V.i,className:"__om-t"},V.i in U?U[V.i]:V.children)};H.registerPlugin(k,({types:z})=>{const V={style:1,script:1,noscript:1,textarea:1,title:1,option:1,text:1,tspan:1,textPath:1};const L={placeholder:1,alt:1,title:1,label:1,"aria-label":1,"aria-description":1,"aria-placeholder":1};const _=($,C)=>z.logicalExpression("??",z.memberExpression(z.logicalExpression("||",z.memberExpression(z.identifier("window"),z.identifier("__omTextO")),z.objectExpression([])),z.stringLiteral($),true),C);const E=($)=>$.file&&$.file.opts&&$.file.opts.filename||"?";const B=($)=>$.file&&$.file.code||"";const b=($,C)=>{const X=(F)=>F&&F.start!=null&&F.end!=null&&(F.type==="StringLiteral"||F.type==="TemplateLiteral"&&F.expressions.length===0)?[F.start,F.end]:null;const N=X(C);if(N)return N;if(C&&C.type==="Identifier"){const F=$.scope.getBinding(C.name);if(F&&F.constant&&F.path.node.type==="VariableDeclarator"){return X(F.path.node.init)}}return null};const M=($,C,X)=>{const N=$.node;let F=false;const w=(K,q)=>{F=true;return z.jsxElement(z.jsxOpeningElement(z.jsxIdentifier("__OmT"),[z.jsxAttribute(z.jsxIdentifier("i"),z.stringLiteral(K))],false),z.jsxClosingElement(z.jsxIdentifier("__OmT")),[q],false)};const D=N.children.map((K)=>{if(K.type==="JSXText"){if(K.start==null||K.end==null)return K;const q=X.slice(K.start,K.end);const R=q.length-q.trimStart().length;const m=q.length-q.trimEnd().length;if(R+m>=q.length)return K;return w(`txt:${C}:${K.start+R}:${K.end-m}`,K)}if(K.type==="JSXExpressionContainer"){const q=b($,K.expression);if(q)return w(`str:${C}:${q[0]}:${q[1]}`,K)}return K});if(F)N.children=D};return{visitor:{JSXOpeningElement($,C){const X=$.node;const N=E(C);const F={};for(let w=0;w<X.attributes.length;w++){const D=X.attributes[w];if(D.type!=="JSXAttribute"||!D.name)continue;const K=D.name.name;if(!L[K])continue;if(!D.value||D.value.type!=="StringLiteral")continue;if(D.value.start==null||D.value.end==null)continue;const q=`txt:${N}:${D.value.start}:${D.value.end}`;F[K]=q;D.value=z.jsxExpressionContainer(_(q,z.stringLiteral(D.value.value)))}if(Object.keys(F).length){X.attributes.push(z.jsxAttribute(z.jsxIdentifier("data-om-text-attrs"),z.stringLiteral(JSON.stringify(F))))}},JSXElement($,C){const X=$.node.openingElement;const N=X&&X.name&&X.name.name;if(N==="__OmT")return;if(typeof N==="string"&&V[N])return;M($,E(C),B(C))},JSXFragment($,C){M($,E(C),B(C))}}}})}}const u=A?["transform-react-jsx-source",G,k]:["transform-react-jsx-source",G];document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((Y,U)=>{const Q=Y.getAttribute("data-plugins")||"";const J=u.filter((W)=>Q.indexOf(W)<0);if(J.length){Y.setAttribute("data-plugins",Q?`${Q},${J.join(",")}`:J.join(","))}if(!Y.hasAttribute("data-filename")){Y.setAttribute("data-filename",Y.getAttribute("src")||`inline-${U}`)}})});var y=window.parent;if(y&&y!==window){const H=(Q,J)=>{try{y.postMessage({__omelette_log:true,type:Q,data:J},"*")}catch{}};["log","warn","error"].forEach((Q)=>{const J=console[Q];console[Q]=(...W)=>{const Z=W.map((z)=>{try{return typeof z==="object"?JSON.stringify(z):String(z)}catch{try{return String(z)}catch{return"[unstringifiable]"}}}).join(" ");H(Q,Z);J.apply(console,W)}});window.addEventListener("error",(Q)=>{const J=Q.target;if(J&&J!==window&&J.tagName){const W=J.src||J.href||"";H("resource_error",`${J.tagName} failed to load: ${W}`)}else{H("error",`${Q.message||"Unknown error"} at ${Q.filename||"?"}:${Q.lineno||0}:${Q.colno||0}`)}},true);window.addEventListener("unhandledrejection",(Q)=>{const J=Q.reason;const W=J instanceof Error?`${J.message} ${J.stack}`:String(J);H("error",`Unhandled rejection: ${W}`)});const G=()=>{try{y.postMessage({type:"omelette:height",height:document.documentElement.scrollHeight},"*")}catch{}};if(document.readyState==="complete")G();else window.addEventListener("load",G);if(window.ResizeObserver)new ResizeObserver(G).observe(document.documentElement);const k={};let A=0;window.claude={complete(Q){return new Promise((J,W)=>{if(!j.length){W(new Error("claude.complete: no parent origin"));return}const Z=`c${++A}`;const z=()=>setTimeout(()=>{delete k[Z];W(new Error(`claude.complete: no data for ${S/1000}s`))},S);const V=z();k[Z]={resolve:J,reject:W,text:"",t:V,arm:z};try{for(const L of j){y.postMessage({__om_api:true,id:Z,body:Q},L)}}catch(L){clearTimeout(V);delete k[Z];W(L)}})}};const u={};let Y=0;window.omelette={writeFile:(Q,J)=>new Promise((W,Z)=>{if(!j.length){W();return}const z=`f${++Y}`;const V=setTimeout(()=>{delete u[z];W()},f);u[z]={resolve:W,reject:Z,t:V};try{for(const L of j){y.postMessage({__om_file:true,id:z,op:"write",path:Q,content:J},L)}}catch{clearTimeout(V);delete u[z];W()}})};const U=(Q)=>{try{return JSON.stringify(Q)}catch{return JSON.stringify(String(Q))}};window.addEventListener("message",(Q)=>{if(j.indexOf(Q.origin)<0)return;if(Q.source!==y)return;const J=Q.data;if(!J)return;if(J.type==="omelette-preview-refresh"){if(typeof J.token!=="string"||!/^[0-9a-f.-]+(\.(rc|pr-[0-9]+))?(\.[0-9]+\.[0-9a-f]{16})?$/.test(J.token))return;const z=Math.max(1,Math.floor((J.expiresAt||0)-Date.now()/1000));document.cookie="__Host-omelette-preview="+J.token+"; Path=/; Secure; SameSite=None; Partitioned; Max-Age="+z;return}if(J.__om_file_r){const z=u[J.id];if(!z)return;clearTimeout(z.t);delete u[J.id];if(J.ok)z.resolve();else z.reject(new Error(J.error||"write failed"));return}if(J.__om_api_r){const z=k[J.id];if(!z)return;if(J.error!=null){clearTimeout(z.t);delete k[J.id];z.reject(new Error(J.error));return}if(J.chunk!=null){clearTimeout(z.t);z.t=z.arm();z.text+=J.chunk;return}if(J.done){clearTimeout(z.t);delete k[J.id];z.resolve(J.text!=null?J.text:z.text);return}return}if(!J.__om_eval)return;const W=J;const Z=(z)=>{Q.source.postMessage({...z,__om_eval_r:1,id:W.id},Q.origin)};try{const z=(0,eval)(W.code);if(z&&typeof z.then==="function"){z.then((V)=>Z({ok:1,v:U(V)}),(V)=>Z({ok:0,e:String(V)}))}else{Z({ok:1,v:U(z)})}}catch(z){Z({ok:0,e:String(z)})}})}})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#11151A;--surface:#19202A;--ink:#E6ECF2;--sub:#8C9AA8;--line:#28323F;--steel:#9FB3C4;--steel2:#C4D4E0;--ai:#2C5A8A;--ember:#E8722C}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:'Zen Kaku Gothic New',sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px;overflow-x:hidden}
+  .mc{font-family:'Zen Old Mincho',serif}
+  a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+  .wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 24px}
+  .reveal{animation:rise both;animation-timeline:view();animation-range:entry 2% cover 32%}
+  @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 24px;transition:background .4s,padding .4s,box-shadow .4s}
+  .nav.solid{background:rgba(17,21,26,.92);backdrop-filter:blur(10px);padding:12px 24px;box-shadow:0 1px 0 var(--line)}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand .mk{width:42px;height:42px;background:#0A0E12;color:var(--steel2);display:grid;place-items:center;font-family:'Zen Old Mincho',serif;font-weight:900;font-size:1.2rem;border:1px solid var(--line)}
+  .brand .tx{font-family:'Zen Old Mincho',serif;font-weight:700;font-size:1.2rem;letter-spacing:.14em;white-space:nowrap}
+  .brand .tx small{display:block;font-family:'Zen Kaku Gothic New';font-size:.52rem;letter-spacing:.3em;color:var(--sub);font-weight:500}
+  .nav-links{display:none;gap:28px;align-items:center}
+  .nav-links a{font-family:'Zen Old Mincho',serif;font-size:.94rem;letter-spacing:.05em;white-space:nowrap}.nav-links a:hover{color:var(--steel2)}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--ai);color:#fff;border:none;cursor:pointer;font-family:'Zen Old Mincho',serif;font-weight:700;font-size:.96rem;letter-spacing:.04em;padding:15px 30px;border-radius:2px;transition:background .3s,transform .3s}
+  .btn:hover{background:#22466e;transform:translateY(-2px)}
+  .btn.line{background:transparent;color:var(--steel2);border:1px solid var(--line)}.btn.line:hover{border-color:var(--steel2)}
+  .menu-btn{display:grid;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+  .menu-btn span{width:24px;height:2px;background:var(--ink);transition:.3s}
+  .menu-btn.x span:nth-child(1){transform:translateY(7px) rotate(45deg)}.menu-btn.x span:nth-child(2){opacity:0}.menu-btn.x span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .drawer{position:fixed;inset:0;z-index:49;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;opacity:0;pointer-events:none;transition:opacity .4s}
+  .drawer.open{opacity:1;pointer-events:auto}.drawer a{font-family:'Zen Old Mincho',serif;font-size:1.6rem}
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:124px 0 80px;overflow:hidden;background:radial-gradient(70% 60% at 72% 64%,#2A1810,#11151A)}
+  .blade{position:absolute;right:10vw;top:50%;transform:translateY(-50%) rotate(28deg);width:60px;height:min(60vw,440px);z-index:0}
+  .blade .edge{position:absolute;inset:0;background:linear-gradient(100deg,#3A4654 0 40%,var(--steel) 50%,var(--steel2) 56%,#fff 60%,var(--steel) 66%);border-radius:6px 6px 30px 30px;box-shadow:0 0 40px rgba(159,179,196,.15)}
+  .blade .hamon{position:absolute;left:46%;top:6%;bottom:14%;width:2px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.7) 0 8px,transparent 8px 18px)}
+  .blade .handle{position:absolute;left:0;right:0;bottom:-12%;height:22%;background:linear-gradient(#3A2A1C,#241810);border-radius:0 0 8px 8px}
+  .forge{position:absolute;right:13vw;bottom:14%;width:80px;height:30px;border-radius:50%;background:radial-gradient(circle,var(--ember),#7A2E0C 70%);filter:blur(3px);box-shadow:0 0 50px 16px rgba(232,114,44,.3);z-index:0;animation:glow 3s ease-in-out infinite}
+  .sparks{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .sparks i{position:absolute;right:15vw;bottom:16%;width:3px;height:3px;border-radius:50%;background:var(--ember);box-shadow:0 0 6px 1px rgba(232,114,44,.6);animation:spark var(--d) ease-out infinite;opacity:0}
+  .hero .wrap{position:relative;z-index:3}
+  .kick{font-family:'Zen Old Mincho',serif;font-size:.84rem;letter-spacing:.3em;color:var(--steel2)}
+  h1{font-family:'Zen Old Mincho',serif;font-weight:900;font-size:clamp(2.8rem,9vw,5.4rem);line-height:1.2;letter-spacing:.04em;margin:18px 0 0}
+  h1 em{font-style:normal;color:var(--ember)}
+  .hero p{color:var(--sub);max-width:28ch;margin:24px 0 32px;font-size:1.05rem}
+  .hero-cta{display:flex;gap:13px;flex-wrap:wrap}
+  .anim{animation:heroRise 1s cubic-bezier(.16,1,.3,1) both}
+  @keyframes heroRise{from{transform:translateY(26px)}to{transform:none}}
+  section{padding:clamp(64px,10vw,116px) 0}
+  .ey{font-family:'Zen Old Mincho',serif;font-size:.78rem;letter-spacing:.24em;color:var(--steel2)}
+  h2{font-family:'Zen Old Mincho',serif;font-weight:700;font-size:clamp(1.8rem,5.5vw,3rem);line-height:1.32;margin:10px 0 0;letter-spacing:.04em}
+  .lead{color:var(--sub);max-width:54ch;margin-top:14px}
+  .knives{margin-top:46px;border-top:1px solid var(--line)}
+  .kn{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:baseline;padding:22px 4px;border-bottom:1px solid var(--line);transition:padding-left .35s}
+  .kn:hover{padding-left:12px}
+  .kn .rk{font-family:'Zen Old Mincho',serif;font-weight:900;color:var(--ai);font-size:.88rem;white-space:nowrap}
+  .kn .nm{font-family:'Zen Old Mincho',serif;font-weight:700;font-size:1.3rem}
+  .kn .nm small{display:block;font-family:'Zen Kaku Gothic New';font-weight:400;font-size:.82rem;color:var(--sub);letter-spacing:0;margin-top:3px}
+  .kn .pr{font-family:'Zen Old Mincho',serif;font-weight:700;color:var(--steel2);white-space:nowrap}
+  .forge-sec{background:var(--surface);border-block:1px solid var(--line)}
+  .fgrid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:42px}
+  .fc{border:1px solid var(--line);border-radius:2px;padding:26px;background:rgba(159,179,196,.03)}
+  .fc .no{font-family:'Zen Old Mincho',serif;font-weight:900;font-size:1.8rem;color:var(--ember)}
+  .fc h3{font-family:'Zen Old Mincho',serif;font-weight:700;font-size:1.2rem;margin:6px 0 8px;color:var(--ink)}
+  .fc p{color:var(--sub);font-size:.9rem}
+  .shop .irow{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .shop .irow span:first-child{font-family:'Zen Old Mincho',serif;color:var(--sub);font-size:.84rem;letter-spacing:.08em}
+  .cta{text-align:center}
+  .cta .box{background:linear-gradient(150deg,#1A2632,#11151A);border:1px solid var(--line);border-radius:4px;padding:clamp(40px,7vw,72px) 26px}
+  .cta .ey{color:var(--steel2)}.cta p{color:var(--sub);margin:14px auto 26px;max-width:38ch}
+  footer{padding:50px 0 38px;border-top:1px solid var(--line)}
+  .ft{display:flex;flex-direction:column;gap:18px;justify-content:space-between}
+  .fl{display:flex;gap:20px;flex-wrap:wrap;font-size:.88rem;color:var(--sub)}
+  .copy{margin-top:34px;font-family:'Zen Old Mincho',serif;font-size:.8rem;color:var(--sub);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  @keyframes glow{0%,100%{opacity:.8}50%{opacity:1}}
+  @keyframes spark{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(var(--x,30px),-140px);opacity:0}}
+  @media(min-width:680px){.fgrid{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:760px){.shop .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.ft{flex-direction:row;align-items:flex-start}}
+  @media(min-width:860px){.nav-links{display:flex}.menu-btn,.drawer{display:none}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important}.reveal{opacity:1;transform:none}.sparks,.forge{animation:none}.sparks{display:none}}
+</style>
+</helmet>
+
+<div>
+  <nav class="nav {{ navClass }}">
+    <a href="#top" class="brand"><span class="mk">鍛</span><span class="tx">刃物鍛冶 鋼月<small>KOUGETSU</small></span></a>
+    <div class="nav-links">
+      <a href="#knives">包丁</a><a href="#forge">鍛冶の技</a><a href="#shop">工房</a><a href="#shop">研ぎ直し</a>
+    </div>
+    <button type="button" class="menu-btn {{ menuClass }}" aria-label="メニュー" onClick="{{ toggleMenu }}"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="drawer {{ drawerClass }}"><a href="#knives" onClick="{{ closeMenu }}">包丁</a><a href="#forge" onClick="{{ closeMenu }}">鍛冶の技</a><a href="#shop" onClick="{{ closeMenu }}">工房</a></div>
+
+  <header class="hero" id="top">
+    <div class="blade" aria-hidden="true"><div class="edge"></div><div class="hamon"></div><div class="handle"></div></div>
+    <div class="forge" aria-hidden="true"></div>
+    <div class="sparks" aria-hidden="true"><i style="--x:-24px;--d:2.2s"></i><i style="--x:20px;--d:2.8s;animation-delay:-1s"></i><i style="--x:-10px;--d:2.5s;animation-delay:-1.6s"></i></div>
+    <div class="wrap">
+      <div class="kick anim" style="animation-delay:.05s">大阪・堺　打刃物の鍛冶場</div>
+      <h1 class="mc anim" style="animation-delay:.18s">鋼を、<br><em>叩いて</em>鍛える。</h1>
+      <p class="anim" style="animation-delay:.34s">火で熱し、槌で打ち、水で締める。堺打刃物の伝統で、一生研ぎ続けられる本焼きの包丁を鍛えます。</p>
+      <div class="hero-cta anim" style="animation-delay:.5s">
+        <a href="#knives" class="btn">包丁を見る <span>→</span></a>
+        <a href="#shop" class="btn line">研ぎ直し</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="knives">
+    <div class="wrap">
+      <div class="reveal"><div class="ey">包丁</div><h2 class="mc">切れ味は、語る。</h2><p class="lead">和包丁から洋包丁まで。鋼材と用途でお選びいただけます。柄の交換・名入れも承ります。価格は税込。</p></div>
+      <div class="knives">
+        <div class="kn reveal"><span class="rk mc">本焼</span><span class="nm mc">柳刃包丁 一尺<small>白紙二号・刺身を引く片刃</small></span><span class="pr mc">¥38,000</span></div>
+        <div class="kn reveal"><span class="rk mc">霞</span><span class="nm mc">出刃包丁 六寸<small>青紙鋼・魚を捌く厚みと重さ</small></span><span class="pr mc">¥24,000</span></div>
+        <div class="kn reveal"><span class="rk mc">三層</span><span class="nm mc">三徳包丁<small>家庭用の万能包丁、ステンレス芯材</small></span><span class="pr mc">¥16,000</span></div>
+        <div class="kn reveal"><span class="rk mc">別注</span><span class="nm mc">名入れ・柄替え<small>八角紫檀・水牛角の柄に交換</small></span><span class="pr mc">¥4,000〜</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="forge" class="forge-sec">
+    <div class="wrap">
+      <div class="reveal"><div class="ey">鍛冶の技</div><h2 class="mc">火と水で、鋼を起こす。</h2><p class="lead">機械では出せない刃の粘りは、手打ちならでは。鍛接から研ぎまで、職人の手が決めます。</p></div>
+      <div class="fgrid">
+        <div class="fc reveal"><div class="no mc">壱</div><h3 class="mc">鍛接・鍛造</h3><p>軟鉄に鋼を接ぎ、800度で熱しては槌で打つ。組織を締め、刃の粘りを生みます。</p></div>
+        <div class="fc reveal"><div class="no mc">弐</div><h3 class="mc">焼き入れ</h3><p>赤らめた刃を一気に水へ。一瞬の温度差が刃文を描き、硬さを決めます。失敗は許されません。</p></div>
+        <div class="fc reveal"><div class="no mc">参</div><h3 class="mc">研ぎ</h3><p>荒砥から仕上げ砥まで、番手を上げて研ぎ上げる。鏡のような刃先に、切れ味が宿ります。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop" class="shop">
+    <div class="wrap">
+      <div class="reveal"><div class="ey">工房・会社概要</div><h2 class="mc">堺の、刃物の町で。</h2>
+        <div style="margin-top:22px">
+          <div class="irow"><span>商号</span><span>鋼月刃物製作所</span></div>
+          <div class="irow"><span>創業</span><span>大正8年（1919年）</span></div>
+          <div class="irow"><span>所在地</span><span>大阪府堺市堺区材木町XX</span></div>
+          <div class="irow"><span>事業</span><span>打刃物の製造販売・研ぎ直し・別注</span></div>
+          <div class="irow"><span>認定</span><span>伝統的工芸品「堺打刃物」</span></div>
+        </div>
+      </div>
+      <div class="reveal" style="background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:30px">
+        <div class="ey">四代目より</div>
+        <p class="mc" style="font-size:1.26rem;line-height:1.9;margin:12px 0 12px;color:var(--ink)">「切れる包丁は、<br>料理人の手を、軽くする。」</p>
+        <p style="color:var(--sub);font-size:.92rem">四代目　鋼月 鉄心（こうげつ てっしん）／ 伝統工芸士。プロの料理人からの注文も多数。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap reveal"><div class="box">
+      <div class="ey">研ぎ直し</div>
+      <h2 class="mc">その一本、<br>また切れるように。</h2>
+      <p>当店の品はもちろん、他店の包丁の研ぎ直しも承ります。郵送対応可。</p>
+      <a href="#" class="btn" style="margin-top:4px">研ぎ・お問い合わせ →</a>
+    </div></div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="ft">
+        <div><div class="brand"><span class="mk">鍛</span><span class="tx mc">刃物鍛冶 鋼月</span></div><p style="color:var(--sub);font-size:.86rem;margin-top:10px;max-width:30ch">大阪・堺の打刃物鍛冶。火と水で鍛えた、一生研げる本焼きの包丁を。</p></div>
+        <nav class="fl"><a href="#knives">包丁</a><a href="#forge">鍛冶の技</a><a href="#shop">工房</a></nav>
+      </div>
+      <div class="copy"><span>© 2026 刃物鍛冶 鋼月</span><span>大阪・堺 ・ 打刃物鍛冶</span></div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { scrolled:false, menu:false };
+  componentDidMount(){ this._sc=()=>{ const s=(window.scrollY||0)>40; if(s!==this.state.scrolled) this.setState({scrolled:s}); }; window.addEventListener('scroll',this._sc,{passive:true}); }
+  componentWillUnmount(){ window.removeEventListener('scroll',this._sc); }
+  toggleMenu=()=>this.setState(s=>({menu:!s.menu}));
+  closeMenu=()=>this.setState({menu:false});
+  renderVals(){ return { navClass:this.state.scrolled?'solid':'', menuClass:this.state.menu?'x':'', drawerClass:this.state.menu?'open':'', toggleMenu:this.toggleMenu, closeMenu:this.closeMenu }; }
+}
+</script>
+</body>
+</html>

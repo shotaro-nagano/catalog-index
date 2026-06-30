@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style data-omelette-injected>html,body{background:transparent}</style><script data-omelette-injected>(()=>{var j=[];var x=false;var S=30000;var f=3000;document.addEventListener("DOMContentLoaded",()=>{const H=window.Babel;const G="om-src-id";if(H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[G])){H.registerPlugin(G,({types:Y})=>({visitor:{JSXOpeningElement(U,Q){const J=U.node;if(J.name&&J.name.type==="JSXMemberExpression")return;for(let V=0;V<J.attributes.length;V++){const L=J.attributes[V];if(L.type==="JSXAttribute"&&L.name&&L.name.name==="data-om-id")return}const W=Q.file&&Q.file.opts&&Q.file.opts.filename||"?";const Z=J.loc&&J.loc.start;const z=`jsx:${W}:${J.start??0}:${Z?Z.line:0}:${Z?Z.column+1:0}`;J.attributes.push(Y.jsxAttribute(Y.jsxIdentifier("data-om-id"),Y.stringLiteral(z)))}}}))}const k="om-text-extract";let A=false;if(x&&H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[k])){const Y=window.React;if(Y&&Y.useSyncExternalStore&&Y.createElement){A=true;const U={};const Q=new Set;let J=0;window.__omTextO=U;window.__omTextSet=(z)=>{for(const V in z){const L=z[V];if(L==null)delete U[V];else U[V]=L}J++;Q.forEach((V)=>V())};const W=(z)=>{Q.add(z);return()=>Q.delete(z)};const Z=()=>J;window.__OmT=function z(V){Y.useSyncExternalStore(W,Z,Z);return Y.createElement("span",{"data-om-text":V.i,className:"__om-t"},V.i in U?U[V.i]:V.children)};H.registerPlugin(k,({types:z})=>{const V={style:1,script:1,noscript:1,textarea:1,title:1,option:1,text:1,tspan:1,textPath:1};const L={placeholder:1,alt:1,title:1,label:1,"aria-label":1,"aria-description":1,"aria-placeholder":1};const _=($,C)=>z.logicalExpression("??",z.memberExpression(z.logicalExpression("||",z.memberExpression(z.identifier("window"),z.identifier("__omTextO")),z.objectExpression([])),z.stringLiteral($),true),C);const E=($)=>$.file&&$.file.opts&&$.file.opts.filename||"?";const B=($)=>$.file&&$.file.code||"";const b=($,C)=>{const X=(F)=>F&&F.start!=null&&F.end!=null&&(F.type==="StringLiteral"||F.type==="TemplateLiteral"&&F.expressions.length===0)?[F.start,F.end]:null;const N=X(C);if(N)return N;if(C&&C.type==="Identifier"){const F=$.scope.getBinding(C.name);if(F&&F.constant&&F.path.node.type==="VariableDeclarator"){return X(F.path.node.init)}}return null};const M=($,C,X)=>{const N=$.node;let F=false;const w=(K,q)=>{F=true;return z.jsxElement(z.jsxOpeningElement(z.jsxIdentifier("__OmT"),[z.jsxAttribute(z.jsxIdentifier("i"),z.stringLiteral(K))],false),z.jsxClosingElement(z.jsxIdentifier("__OmT")),[q],false)};const D=N.children.map((K)=>{if(K.type==="JSXText"){if(K.start==null||K.end==null)return K;const q=X.slice(K.start,K.end);const R=q.length-q.trimStart().length;const m=q.length-q.trimEnd().length;if(R+m>=q.length)return K;return w(`txt:${C}:${K.start+R}:${K.end-m}`,K)}if(K.type==="JSXExpressionContainer"){const q=b($,K.expression);if(q)return w(`str:${C}:${q[0]}:${q[1]}`,K)}return K});if(F)N.children=D};return{visitor:{JSXOpeningElement($,C){const X=$.node;const N=E(C);const F={};for(let w=0;w<X.attributes.length;w++){const D=X.attributes[w];if(D.type!=="JSXAttribute"||!D.name)continue;const K=D.name.name;if(!L[K])continue;if(!D.value||D.value.type!=="StringLiteral")continue;if(D.value.start==null||D.value.end==null)continue;const q=`txt:${N}:${D.value.start}:${D.value.end}`;F[K]=q;D.value=z.jsxExpressionContainer(_(q,z.stringLiteral(D.value.value)))}if(Object.keys(F).length){X.attributes.push(z.jsxAttribute(z.jsxIdentifier("data-om-text-attrs"),z.stringLiteral(JSON.stringify(F))))}},JSXElement($,C){const X=$.node.openingElement;const N=X&&X.name&&X.name.name;if(N==="__OmT")return;if(typeof N==="string"&&V[N])return;M($,E(C),B(C))},JSXFragment($,C){M($,E(C),B(C))}}}})}}const u=A?["transform-react-jsx-source",G,k]:["transform-react-jsx-source",G];document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((Y,U)=>{const Q=Y.getAttribute("data-plugins")||"";const J=u.filter((W)=>Q.indexOf(W)<0);if(J.length){Y.setAttribute("data-plugins",Q?`${Q},${J.join(",")}`:J.join(","))}if(!Y.hasAttribute("data-filename")){Y.setAttribute("data-filename",Y.getAttribute("src")||`inline-${U}`)}})});var y=window.parent;if(y&&y!==window){const H=(Q,J)=>{try{y.postMessage({__omelette_log:true,type:Q,data:J},"*")}catch{}};["log","warn","error"].forEach((Q)=>{const J=console[Q];console[Q]=(...W)=>{const Z=W.map((z)=>{try{return typeof z==="object"?JSON.stringify(z):String(z)}catch{try{return String(z)}catch{return"[unstringifiable]"}}}).join(" ");H(Q,Z);J.apply(console,W)}});window.addEventListener("error",(Q)=>{const J=Q.target;if(J&&J!==window&&J.tagName){const W=J.src||J.href||"";H("resource_error",`${J.tagName} failed to load: ${W}`)}else{H("error",`${Q.message||"Unknown error"} at ${Q.filename||"?"}:${Q.lineno||0}:${Q.colno||0}`)}},true);window.addEventListener("unhandledrejection",(Q)=>{const J=Q.reason;const W=J instanceof Error?`${J.message} ${J.stack}`:String(J);H("error",`Unhandled rejection: ${W}`)});const G=()=>{try{y.postMessage({type:"omelette:height",height:document.documentElement.scrollHeight},"*")}catch{}};if(document.readyState==="complete")G();else window.addEventListener("load",G);if(window.ResizeObserver)new ResizeObserver(G).observe(document.documentElement);const k={};let A=0;window.claude={complete(Q){return new Promise((J,W)=>{if(!j.length){W(new Error("claude.complete: no parent origin"));return}const Z=`c${++A}`;const z=()=>setTimeout(()=>{delete k[Z];W(new Error(`claude.complete: no data for ${S/1000}s`))},S);const V=z();k[Z]={resolve:J,reject:W,text:"",t:V,arm:z};try{for(const L of j){y.postMessage({__om_api:true,id:Z,body:Q},L)}}catch(L){clearTimeout(V);delete k[Z];W(L)}})}};const u={};let Y=0;window.omelette={writeFile:(Q,J)=>new Promise((W,Z)=>{if(!j.length){W();return}const z=`f${++Y}`;const V=setTimeout(()=>{delete u[z];W()},f);u[z]={resolve:W,reject:Z,t:V};try{for(const L of j){y.postMessage({__om_file:true,id:z,op:"write",path:Q,content:J},L)}}catch{clearTimeout(V);delete u[z];W()}})};const U=(Q)=>{try{return JSON.stringify(Q)}catch{return JSON.stringify(String(Q))}};window.addEventListener("message",(Q)=>{if(j.indexOf(Q.origin)<0)return;if(Q.source!==y)return;const J=Q.data;if(!J)return;if(J.type==="omelette-preview-refresh"){if(typeof J.token!=="string"||!/^[0-9a-f.-]+(\.(rc|pr-[0-9]+))?(\.[0-9]+\.[0-9a-f]{16})?$/.test(J.token))return;const z=Math.max(1,Math.floor((J.expiresAt||0)-Date.now()/1000));document.cookie="__Host-omelette-preview="+J.token+"; Path=/; Secure; SameSite=None; Partitioned; Max-Age="+z;return}if(J.__om_file_r){const z=u[J.id];if(!z)return;clearTimeout(z.t);delete u[J.id];if(J.ok)z.resolve();else z.reject(new Error(J.error||"write failed"));return}if(J.__om_api_r){const z=k[J.id];if(!z)return;if(J.error!=null){clearTimeout(z.t);delete k[J.id];z.reject(new Error(J.error));return}if(J.chunk!=null){clearTimeout(z.t);z.t=z.arm();z.text+=J.chunk;return}if(J.done){clearTimeout(z.t);delete k[J.id];z.resolve(J.text!=null?J.text:z.text);return}return}if(!J.__om_eval)return;const W=J;const Z=(z)=>{Q.source.postMessage({...z,__om_eval_r:1,id:W.id},Q.origin)};try{const z=(0,eval)(W.code);if(z&&typeof z.then==="function"){z.then((V)=>Z({ok:1,v:U(V)}),(V)=>Z({ok:0,e:String(V)}))}else{Z({ok:1,v:U(z)})}}catch(z){Z({ok:0,e:String(z)})}})}})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{--bg:#0F1317;--surface:#171D23;--ink:#E7EDF1;--sub:#8B99A3;--line:#28323A;--acc:#3FB6C8;--acc2:#E0584B;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{background:var(--bg);color:var(--ink);font-family:'Zen Kaku Gothic New',sans-serif;line-height:1.8;font-size:16px;overflow-x:hidden;}
+  img{max-width:100%;display:block;}a{color:inherit;text-decoration:none;}
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 24px;}
+  .gro{font-family:'Space Grotesk',sans-serif;}
+  .mono{font-family:'Space Mono',monospace;}
+  .reveal{animation:rise both;animation-timeline:view();animation-range:entry 2% cover 32%;}
+  @keyframes rise{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:none;}}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px 24px;transition:background .4s,padding .4s,border-color .4s;border-bottom:1px solid transparent;}
+  .nav.solid{background:rgba(15,19,23,.86);backdrop-filter:blur(10px);padding:11px 24px;border-bottom:1px solid var(--line);}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.08rem;letter-spacing:.02em;}
+  .brand .sq{width:26px;height:26px;border:2px solid var(--acc);position:relative;}
+  .brand .sq::after{content:"";position:absolute;inset:5px;background:var(--acc);}
+  .brand small{display:block;font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.24em;color:var(--sub);font-weight:400;}
+  .nav-links{display:none;}
+  .menu-btn{display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;}
+  .menu-btn span{width:24px;height:2px;background:var(--ink);transition:.3s;}
+  .menu-btn.x span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .menu-btn.x span:nth-child(2){opacity:0;}
+  .menu-btn.x span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  .drawer{position:fixed;inset:0;z-index:49;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;pointer-events:none;transition:opacity .4s;}
+  .drawer.open{opacity:1;pointer-events:auto;}
+  .drawer a{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;}
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:104px 0 56px;}
+  .hero-bg{position:absolute;inset:0;background:url(../images/tsubame-hero.png) center/cover;}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,19,23,.92),rgba(15,19,23,.5) 60%,rgba(15,19,23,.2));}
+  .hero .wrap{position:relative;z-index:2;}
+  .tagchip{display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.18em;color:var(--acc);border:1px solid var(--line);padding:7px 13px;border-radius:2px;}
+  .tagchip::before{content:"";width:7px;height:7px;background:var(--acc);border-radius:50%;}
+  .hero h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(2.6rem,8.5vw,5.4rem);line-height:1.04;letter-spacing:-.02em;margin:22px 0 0;}
+  .hero h1 .jp{font-family:'Zen Kaku Gothic New';font-weight:700;}
+  .hero p{max-width:40ch;margin:22px 0 30px;color:#B8C4CC;font-size:clamp(.98rem,2.3vw,1.1rem);}
+  .anim{animation:heroRise 1s cubic-bezier(.16,1,.3,1) both;}
+  @keyframes heroRise{from{transform:translateY(26px);}to{transform:none;}}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#06181C;padding:15px 26px;border-radius:2px;font-weight:700;font-size:.95rem;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s;}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(63,182,200,.3);}
+  .btn.line{background:transparent;color:var(--ink);border:1px solid var(--line);}
+  .btn.line:hover{border-color:var(--acc);color:var(--acc);}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;}
+  .spec-readout{display:flex;gap:26px;flex-wrap:wrap;margin-top:42px;padding-top:24px;border-top:1px solid var(--line);}
+  .spec .v{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.7rem;color:var(--acc);}
+  .spec .k{font-family:'Space Mono',monospace;font-size:.66rem;letter-spacing:.12em;color:var(--sub);}
+  section{padding:clamp(64px,10vw,120px) 0;}
+  .sec-head .idx{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.24em;color:var(--acc);}
+  h2{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(1.8rem,5vw,3rem);line-height:1.1;letter-spacing:-.01em;margin:12px 0 0;}
+  h2 .jp{font-family:'Zen Kaku Gothic New';font-weight:700;}
+  .lead{color:var(--sub);max-width:58ch;margin-top:16px;}
+  .svc{display:grid;grid-template-columns:1fr;gap:1px;margin-top:48px;background:var(--line);border:1px solid var(--line);}
+  .svc-card{background:var(--bg);padding:32px 26px;transition:background .3s;}
+  .svc-card:hover{background:var(--surface);}
+  .svc-card .n{font-family:'Space Mono',monospace;font-size:.72rem;color:var(--acc);letter-spacing:.1em;}
+  .svc-card h3{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.3rem;margin:14px 0 10px;}
+  .svc-card p{color:var(--sub);font-size:.92rem;}
+  .stats{background:var(--surface);border-block:1px solid var(--line);}
+  .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:38px 24px;margin-top:40px;}
+  .stat .v{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(2.2rem,6vw,3.4rem);color:var(--ink);line-height:1;}
+  .stat .v em{color:var(--acc);font-style:normal;}
+  .stat .k{color:var(--sub);font-size:.86rem;margin-top:8px;}
+  .equip{display:grid;grid-template-columns:1fr;gap:0;margin-top:40px;}
+  .erow{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:18px 4px;border-bottom:1px solid var(--line);}
+  .erow .id{font-family:'Space Mono',monospace;color:var(--acc);font-size:.8rem;}
+  .erow .nm{font-weight:500;}
+  .erow .sp{font-family:'Space Mono',monospace;color:var(--sub);font-size:.78rem;text-align:right;}
+  .company .wrap{display:grid;grid-template-columns:1fr;gap:36px;}
+  .crow{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.94rem;}
+  .crow span:first-child{color:var(--sub);font-family:'Space Mono',monospace;font-size:.74rem;letter-spacing:.06em;}
+  .cta{text-align:center;background:linear-gradient(150deg,#16323A,#0F1317);border-top:1px solid var(--line);}
+  footer{border-top:1px solid var(--line);padding:50px 0 38px;}
+  .foot-top{display:flex;flex-direction:column;gap:20px;justify-content:space-between;}
+  .foot-links{display:flex;gap:22px;flex-wrap:wrap;font-size:.88rem;color:var(--sub);}
+  .foot-bot{margin-top:36px;font-family:'Space Mono',monospace;font-size:.72rem;color:var(--sub);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+  @media(min-width:680px){.stat-grid{grid-template-columns:repeat(4,1fr);}}
+  @media(min-width:760px){
+    .svc{grid-template-columns:repeat(2,1fr);}
+    .company .wrap{grid-template-columns:1.1fr .9fr;gap:56px;}
+    .foot-top{flex-direction:row;align-items:flex-start;}
+  }
+  @media(min-width:900px){
+    .svc{grid-template-columns:repeat(4,1fr);}
+    .nav-links{display:flex;gap:28px;align-items:center;}
+    .nav-links a{font-size:.88rem;color:var(--ink);position:relative;padding:4px 0;}
+    .nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--acc);transition:width .3s;}
+    .nav-links a:hover::after{width:100%;}
+    .menu-btn,.drawer{display:none;}
+  }
+</style>
+</helmet>
+
+<div>
+  <nav class="nav {{ navClass }}">
+    <a href="#top" class="brand"><span class="sq"></span><span>TSUBAME<small>METAL WORKS</small></span></a>
+    <div class="nav-links">
+      <a href="#service">事業内容</a><a href="#tech">技術力</a><a href="#equip">設備</a><a href="#company">会社概要</a>
+      <a href="#contact" style="color:var(--acc);">お問い合わせ</a>
+    </div>
+    <button type="button" class="menu-btn {{ menuClass }}" aria-label="メニュー" onClick="{{ toggleMenu }}"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="drawer {{ drawerClass }}">
+    <a href="#service" onClick="{{ closeMenu }}">事業内容</a><a href="#tech" onClick="{{ closeMenu }}">技術力</a><a href="#equip" onClick="{{ closeMenu }}">設備</a><a href="#company" onClick="{{ closeMenu }}">会社概要</a>
+  </div>
+
+  <header class="hero" id="top">
+    <div class="hero-bg"></div>
+    <div class="wrap">
+      <span class="tagchip anim" style="animation-delay:.05s;">PRECISION MACHINING / 新潟県燕市</span>
+      <h1 class="anim" style="animation-delay:.18s;">0.001mmを、<br>削り出す。</h1>
+      <p class="anim" style="animation-delay:.34s;">5軸マシニングと熟練の手仕事で、医療・航空・半導体の最先端部品を。試作1個から量産まで、図面の一本の線に応えます。</p>
+      <div class="hero-cta anim" style="animation-delay:.5s;">
+        <a href="#contact" class="btn">図面を相談する <span>→</span></a>
+        <a href="#tech" class="btn line">技術力を見る</a>
+      </div>
+      <div class="spec-readout anim" style="animation-delay:.66s;">
+        <div class="spec"><div class="v gro">±0.001<span style="font-size:.6em;">mm</span></div><div class="k">加工公差</div></div>
+        <div class="spec"><div class="v gro">24h</div><div class="k">無人稼働</div></div>
+        <div class="spec"><div class="v gro">1968</div><div class="k">創業</div></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="service">
+    <div class="wrap">
+      <div class="reveal sec-head"><span class="idx">01 / SERVICE</span><h2 class="gro">事業内容</h2><p class="lead">材料調達から加工・表面処理・検査まで、社内一貫体制。難削材・微細形状もご相談ください。</p></div>
+      <div class="svc">
+        <div class="svc-card reveal"><div class="n">S-01</div><h3>精密切削加工</h3><p>ステンレス・チタン・インコネル等の難削材を、安定した寸法精度で。</p></div>
+        <div class="svc-card reveal"><div class="n">S-02</div><h3>5軸マシニング</h3><p>複雑形状を一度の段取りで。工程集約により誤差を最小化します。</p></div>
+        <div class="svc-card reveal"><div class="n">S-03</div><h3>試作 〜 量産</h3><p>1個の試作から月産数万個まで。立ち上げの伴走もお任せください。</p></div>
+        <div class="svc-card reveal"><div class="n">S-04</div><h3>表面処理・研磨</h3><p>アルマイト・無電解ニッケル・鏡面研磨まで一貫対応。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tech" class="stats">
+    <div class="wrap">
+      <div class="reveal sec-head"><span class="idx">02 / CAPABILITY</span><h2 class="gro">数字で見る技術力</h2></div>
+      <div class="stat-grid">
+        <div class="stat reveal"><div class="v gro"><em>±0.001</em></div><div class="k">最小加工公差 (mm)</div></div>
+        <div class="stat reveal"><div class="v gro">32<em>台</em></div><div class="k">CNC工作機械</div></div>
+        <div class="stat reveal"><div class="v gro">99.7<em>%</em></div><div class="k">直行率（無欠点）</div></div>
+        <div class="stat reveal"><div class="v gro">57<em>年</em></div><div class="k">創業からの実績</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="equip">
+    <div class="wrap">
+      <div class="reveal sec-head"><span class="idx">03 / EQUIPMENT</span><h2 class="gro">主要設備</h2></div>
+      <div class="equip">
+        <div class="erow reveal"><span class="id">M-01</span><span class="nm">5軸マシニングセンタ</span><span class="sp">×6 / 同時5軸</span></div>
+        <div class="erow reveal"><span class="id">M-02</span><span class="nm">CNC旋盤（複合加工機）</span><span class="sp">×9 / Y軸付</span></div>
+        <div class="erow reveal"><span class="id">M-03</span><span class="nm">ワイヤ放電加工機</span><span class="sp">×4 / ±0.002mm</span></div>
+        <div class="erow reveal"><span class="id">M-04</span><span class="nm">三次元測定機</span><span class="sp">×3 / 恒温室</span></div>
+        <div class="erow reveal"><span class="id">M-05</span><span class="nm">画像測定システム</span><span class="sp">×2 / 全数検査</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="company" class="company">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="idx">04 / COMPANY</span><h2 class="gro">会社概要</h2>
+        <div style="margin-top:24px;">
+          <div class="crow"><span>商号</span><span>燕金属工業 株式会社</span></div>
+          <div class="crow"><span>創業</span><span>1968年（昭和43年）</span></div>
+          <div class="crow"><span>代表</span><span>代表取締役 燕 健一</span></div>
+          <div class="crow"><span>所在地</span><span>新潟県燕市物流センターXX</span></div>
+          <div class="crow"><span>従業員</span><span>84名</span></div>
+          <div class="crow"><span>認証</span><span>ISO 9001 / ISO 14001 / JISQ 9100</span></div>
+        </div>
+      </div>
+      <div class="reveal" style="background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:30px;">
+        <div class="mono" style="font-size:.7rem;color:var(--acc);letter-spacing:.14em;">QUALITY POLICY</div>
+        <p class="gro" style="font-size:1.4rem;line-height:1.5;margin:14px 0 16px;">「測れないものは、つくらない。」</p>
+        <p style="color:var(--sub);font-size:.92rem;">全数検査とトレーサビリティを徹底し、図面公差の内側で安定供給します。難易度の高い案件ほど、私たちの出番です。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="cta">
+    <div class="wrap reveal">
+      <span class="idx" style="color:var(--acc);">CONTACT</span>
+      <h2 class="gro" style="margin-top:12px;">その図面、<br>削り出します。</h2>
+      <p class="lead" style="margin:18px auto 30px;">2D/3Dデータをお送りいただければ、お見積りと工法のご提案をお返しします。NDA対応可。</p>
+      <a href="#" class="btn">お問い合わせ・見積依頼 <span>→</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-top">
+        <div><div class="brand"><span class="sq"></span><span class="gro">TSUBAME METAL WORKS</span></div><p style="color:var(--sub);font-size:.86rem;margin-top:12px;max-width:30ch;">新潟県燕市の精密金属加工メーカー。0.001mmの精度で、最先端を支えます。</p></div>
+        <div class="foot-links"><a href="#service">事業内容</a><a href="#tech">技術力</a><a href="#equip">設備</a><a href="#company">会社概要</a></div>
+      </div>
+      <div class="foot-bot"><span>© 2026 TSUBAME METAL WORKS K.K.</span><span>ISO 9001 / 9100 CERTIFIED</span></div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { scrolled:false, menu:false };
+  componentDidMount(){ this._sc=()=>{ const s=(window.scrollY||0)>40; if(s!==this.state.scrolled) this.setState({scrolled:s}); }; window.addEventListener('scroll',this._sc,{passive:true}); }
+  componentWillUnmount(){ window.removeEventListener('scroll',this._sc); }
+  toggleMenu = () => this.setState(s=>({menu:!s.menu}));
+  closeMenu = () => this.setState({menu:false});
+  renderVals(){ return { navClass:this.state.scrolled?'solid':'', menuClass:this.state.menu?'x':'', drawerClass:this.state.menu?'open':'', toggleMenu:this.toggleMenu, closeMenu:this.closeMenu }; }
+}
+</script>
+</body>
+</html>

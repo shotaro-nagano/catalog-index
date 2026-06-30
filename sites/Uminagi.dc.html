@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style data-omelette-injected>html,body{background:transparent}</style><script data-omelette-injected>(()=>{var j=[];var x=false;var S=30000;var f=3000;document.addEventListener("DOMContentLoaded",()=>{const H=window.Babel;const G="om-src-id";if(H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[G])){H.registerPlugin(G,({types:Y})=>({visitor:{JSXOpeningElement(U,Q){const J=U.node;if(J.name&&J.name.type==="JSXMemberExpression")return;for(let V=0;V<J.attributes.length;V++){const L=J.attributes[V];if(L.type==="JSXAttribute"&&L.name&&L.name.name==="data-om-id")return}const W=Q.file&&Q.file.opts&&Q.file.opts.filename||"?";const Z=J.loc&&J.loc.start;const z=`jsx:${W}:${J.start??0}:${Z?Z.line:0}:${Z?Z.column+1:0}`;J.attributes.push(Y.jsxAttribute(Y.jsxIdentifier("data-om-id"),Y.stringLiteral(z)))}}}))}const k="om-text-extract";let A=false;if(x&&H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[k])){const Y=window.React;if(Y&&Y.useSyncExternalStore&&Y.createElement){A=true;const U={};const Q=new Set;let J=0;window.__omTextO=U;window.__omTextSet=(z)=>{for(const V in z){const L=z[V];if(L==null)delete U[V];else U[V]=L}J++;Q.forEach((V)=>V())};const W=(z)=>{Q.add(z);return()=>Q.delete(z)};const Z=()=>J;window.__OmT=function z(V){Y.useSyncExternalStore(W,Z,Z);return Y.createElement("span",{"data-om-text":V.i,className:"__om-t"},V.i in U?U[V.i]:V.children)};H.registerPlugin(k,({types:z})=>{const V={style:1,script:1,noscript:1,textarea:1,title:1,option:1,text:1,tspan:1,textPath:1};const L={placeholder:1,alt:1,title:1,label:1,"aria-label":1,"aria-description":1,"aria-placeholder":1};const _=($,C)=>z.logicalExpression("??",z.memberExpression(z.logicalExpression("||",z.memberExpression(z.identifier("window"),z.identifier("__omTextO")),z.objectExpression([])),z.stringLiteral($),true),C);const E=($)=>$.file&&$.file.opts&&$.file.opts.filename||"?";const B=($)=>$.file&&$.file.code||"";const b=($,C)=>{const X=(F)=>F&&F.start!=null&&F.end!=null&&(F.type==="StringLiteral"||F.type==="TemplateLiteral"&&F.expressions.length===0)?[F.start,F.end]:null;const N=X(C);if(N)return N;if(C&&C.type==="Identifier"){const F=$.scope.getBinding(C.name);if(F&&F.constant&&F.path.node.type==="VariableDeclarator"){return X(F.path.node.init)}}return null};const M=($,C,X)=>{const N=$.node;let F=false;const w=(K,q)=>{F=true;return z.jsxElement(z.jsxOpeningElement(z.jsxIdentifier("__OmT"),[z.jsxAttribute(z.jsxIdentifier("i"),z.stringLiteral(K))],false),z.jsxClosingElement(z.jsxIdentifier("__OmT")),[q],false)};const D=N.children.map((K)=>{if(K.type==="JSXText"){if(K.start==null||K.end==null)return K;const q=X.slice(K.start,K.end);const R=q.length-q.trimStart().length;const m=q.length-q.trimEnd().length;if(R+m>=q.length)return K;return w(`txt:${C}:${K.start+R}:${K.end-m}`,K)}if(K.type==="JSXExpressionContainer"){const q=b($,K.expression);if(q)return w(`str:${C}:${q[0]}:${q[1]}`,K)}return K});if(F)N.children=D};return{visitor:{JSXOpeningElement($,C){const X=$.node;const N=E(C);const F={};for(let w=0;w<X.attributes.length;w++){const D=X.attributes[w];if(D.type!=="JSXAttribute"||!D.name)continue;const K=D.name.name;if(!L[K])continue;if(!D.value||D.value.type!=="StringLiteral")continue;if(D.value.start==null||D.value.end==null)continue;const q=`txt:${N}:${D.value.start}:${D.value.end}`;F[K]=q;D.value=z.jsxExpressionContainer(_(q,z.stringLiteral(D.value.value)))}if(Object.keys(F).length){X.attributes.push(z.jsxAttribute(z.jsxIdentifier("data-om-text-attrs"),z.stringLiteral(JSON.stringify(F))))}},JSXElement($,C){const X=$.node.openingElement;const N=X&&X.name&&X.name.name;if(N==="__OmT")return;if(typeof N==="string"&&V[N])return;M($,E(C),B(C))},JSXFragment($,C){M($,E(C),B(C))}}}})}}const u=A?["transform-react-jsx-source",G,k]:["transform-react-jsx-source",G];document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((Y,U)=>{const Q=Y.getAttribute("data-plugins")||"";const J=u.filter((W)=>Q.indexOf(W)<0);if(J.length){Y.setAttribute("data-plugins",Q?`${Q},${J.join(",")}`:J.join(","))}if(!Y.hasAttribute("data-filename")){Y.setAttribute("data-filename",Y.getAttribute("src")||`inline-${U}`)}})});var y=window.parent;if(y&&y!==window){const H=(Q,J)=>{try{y.postMessage({__omelette_log:true,type:Q,data:J},"*")}catch{}};["log","warn","error"].forEach((Q)=>{const J=console[Q];console[Q]=(...W)=>{const Z=W.map((z)=>{try{return typeof z==="object"?JSON.stringify(z):String(z)}catch{try{return String(z)}catch{return"[unstringifiable]"}}}).join(" ");H(Q,Z);J.apply(console,W)}});window.addEventListener("error",(Q)=>{const J=Q.target;if(J&&J!==window&&J.tagName){const W=J.src||J.href||"";H("resource_error",`${J.tagName} failed to load: ${W}`)}else{H("error",`${Q.message||"Unknown error"} at ${Q.filename||"?"}:${Q.lineno||0}:${Q.colno||0}`)}},true);window.addEventListener("unhandledrejection",(Q)=>{const J=Q.reason;const W=J instanceof Error?`${J.message} ${J.stack}`:String(J);H("error",`Unhandled rejection: ${W}`)});const G=()=>{try{y.postMessage({type:"omelette:height",height:document.documentElement.scrollHeight},"*")}catch{}};if(document.readyState==="complete")G();else window.addEventListener("load",G);if(window.ResizeObserver)new ResizeObserver(G).observe(document.documentElement);const k={};let A=0;window.claude={complete(Q){return new Promise((J,W)=>{if(!j.length){W(new Error("claude.complete: no parent origin"));return}const Z=`c${++A}`;const z=()=>setTimeout(()=>{delete k[Z];W(new Error(`claude.complete: no data for ${S/1000}s`))},S);const V=z();k[Z]={resolve:J,reject:W,text:"",t:V,arm:z};try{for(const L of j){y.postMessage({__om_api:true,id:Z,body:Q},L)}}catch(L){clearTimeout(V);delete k[Z];W(L)}})}};const u={};let Y=0;window.omelette={writeFile:(Q,J)=>new Promise((W,Z)=>{if(!j.length){W();return}const z=`f${++Y}`;const V=setTimeout(()=>{delete u[z];W()},f);u[z]={resolve:W,reject:Z,t:V};try{for(const L of j){y.postMessage({__om_file:true,id:z,op:"write",path:Q,content:J},L)}}catch{clearTimeout(V);delete u[z];W()}})};const U=(Q)=>{try{return JSON.stringify(Q)}catch{return JSON.stringify(String(Q))}};window.addEventListener("message",(Q)=>{if(j.indexOf(Q.origin)<0)return;if(Q.source!==y)return;const J=Q.data;if(!J)return;if(J.type==="omelette-preview-refresh"){if(typeof J.token!=="string"||!/^[0-9a-f.-]+(\.(rc|pr-[0-9]+))?(\.[0-9]+\.[0-9a-f]{16})?$/.test(J.token))return;const z=Math.max(1,Math.floor((J.expiresAt||0)-Date.now()/1000));document.cookie="__Host-omelette-preview="+J.token+"; Path=/; Secure; SameSite=None; Partitioned; Max-Age="+z;return}if(J.__om_file_r){const z=u[J.id];if(!z)return;clearTimeout(z.t);delete u[J.id];if(J.ok)z.resolve();else z.reject(new Error(J.error||"write failed"));return}if(J.__om_api_r){const z=k[J.id];if(!z)return;if(J.error!=null){clearTimeout(z.t);delete k[J.id];z.reject(new Error(J.error));return}if(J.chunk!=null){clearTimeout(z.t);z.t=z.arm();z.text+=J.chunk;return}if(J.done){clearTimeout(z.t);delete k[J.id];z.resolve(J.text!=null?J.text:z.text);return}return}if(!J.__om_eval)return;const W=J;const Z=(z)=>{Q.source.postMessage({...z,__om_eval_r:1,id:W.id},Q.origin)};try{const z=(0,eval)(W.code);if(z&&typeof z.then==="function"){z.then((V)=>Z({ok:1,v:U(V)}),(V)=>Z({ok:0,e:String(V)}))}else{Z({ok:1,v:U(z)})}}catch(z){Z({ok:0,e:String(z)})}})}})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#F4F2EA;--surface:#FBFAF4;--ink:#1A2A3A;--sub:#5E6E7C;--line:#DDE0DA;--ai:#21456E;--ai2:#143052;--gin:#9AA9B4}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:'Zen Kaku Gothic New',sans-serif;background:var(--bg);color:var(--ink);line-height:1.95;font-size:16px;overflow-x:hidden}
+  .mc{font-family:'Shippori Mincho',serif}
+  a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 24px}
+  .reveal{animation:rise both;animation-timeline:view();animation-range:entry 2% cover 30%}
+  @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 24px;transition:background .4s,padding .4s,box-shadow .4s}
+  .nav.solid{background:rgba(244,242,234,.92);backdrop-filter:blur(10px);padding:12px 24px;box-shadow:0 1px 0 var(--line)}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand .mk{width:38px;height:38px;background:var(--ai);color:var(--surface);display:grid;place-items:center;font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.1rem;border-radius:3px}
+  .brand .tx{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.18rem;letter-spacing:.16em;color:var(--ink)}
+  .brand .tx small{display:block;font-size:.54rem;letter-spacing:.3em;color:var(--sub);font-weight:500}
+  .nav-links{display:none;gap:28px;align-items:center}
+  .nav-links a{font-family:'Shippori Mincho',serif;font-size:.94rem;letter-spacing:.06em;color:var(--ink)}.nav-links a:hover{color:var(--ai)}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--ai);color:#fff;border:none;cursor:pointer;font-family:'Shippori Mincho',serif;font-weight:600;font-size:.96rem;letter-spacing:.06em;padding:15px 28px;border-radius:2px;transition:background .3s,transform .3s}
+  .btn:hover{background:var(--ai2);transform:translateY(-2px)}
+  .btn.line{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+  .btn.line:hover{background:var(--ink);color:var(--bg)}
+  .menu-btn{display:grid;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+  .menu-btn span{width:24px;height:2px;background:var(--ink);transition:.3s}
+  .menu-btn.x span:nth-child(1){transform:translateY(7px) rotate(45deg)}.menu-btn.x span:nth-child(2){opacity:0}.menu-btn.x span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .drawer{position:fixed;inset:0;z-index:49;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;pointer-events:none;transition:opacity .4s}
+  .drawer.open{opacity:1;pointer-events:auto}.drawer a{font-family:'Shippori Mincho',serif;font-size:1.5rem}
+  /* hero: indigo, waves, vertical */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden;background:linear-gradient(170deg,#EAEFF1,#DCE6EA)}
+  .waves{position:absolute;left:0;right:0;bottom:0;height:42%;pointer-events:none;opacity:.9}
+  .waves i{position:absolute;left:-50%;right:-50%;bottom:0;height:100%;background:radial-gradient(120% 100% at 50% 100%,transparent 60%,var(--w) 61%);animation:swell var(--d) ease-in-out infinite}
+  .w1{--w:rgba(33,69,110,.16);--d:8s;bottom:-30%}
+  .w2{--w:rgba(33,69,110,.12);--d:11s;bottom:-46%;animation-delay:-3s}
+  .w3{--w:rgba(154,169,180,.18);--d:14s;bottom:-58%;animation-delay:-6s}
+  .vline{position:absolute;right:6vw;top:48%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:'Shippori Mincho',serif;font-size:.82rem;letter-spacing:.42em;color:var(--sub);z-index:2}
+  .hero .wrap{position:relative;z-index:3}
+  .kick{font-family:'Shippori Mincho',serif;font-size:.82rem;letter-spacing:.28em;color:var(--ai)}
+  h1{font-family:'Shippori Mincho',serif;font-weight:800;font-size:clamp(2.6rem,8vw,5rem);line-height:1.22;letter-spacing:.06em;margin:18px 0 0;color:var(--ink)}
+  h1 em{font-style:normal;color:var(--ai)}
+  .hero p{color:var(--sub);max-width:28ch;margin:24px 0 32px;font-size:1.04rem}
+  .hero-cta{display:flex;gap:13px;flex-wrap:wrap}
+  .anim{animation:heroRise 1s cubic-bezier(.16,1,.3,1) both}
+  @keyframes heroRise{from{transform:translateY(26px)}to{transform:none}}
+  section{padding:clamp(64px,10vw,118px) 0;position:relative}
+  .ey{font-family:'Shippori Mincho',serif;font-size:.78rem;letter-spacing:.2em;color:var(--ai)}
+  h2{font-family:'Shippori Mincho',serif;font-weight:700;font-size:clamp(1.8rem,5.5vw,3rem);line-height:1.4;margin:10px 0 0;letter-spacing:.04em}
+  .lead{color:var(--sub);max-width:54ch;margin-top:14px}
+  /* 旬の地魚 */
+  .fish{display:grid;grid-template-columns:1fr;gap:18px;margin-top:44px}
+  .fcard{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:24px;border-left:3px solid var(--ai);transition:transform .3s,box-shadow .3s}
+  .fcard:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(20,40,60,.1)}
+  .fcard .sea{font-family:'Shippori Mincho',serif;font-size:.72rem;color:var(--gin);letter-spacing:.1em}
+  .fcard h3{font-family:'Shippori Mincho',serif;font-size:1.3rem;margin:6px 0 8px}
+  .fcard p{color:var(--sub);font-size:.92rem}
+  /* お品書き */
+  .menu{background:var(--ai);color:#E8EEF2}
+  .menu .ey{color:#9FC2E0}.menu h2{color:#fff}
+  .courses{margin-top:44px;border-top:1px solid rgba(232,238,242,.2)}
+  .crow{display:grid;grid-template-columns:1fr auto;gap:6px 18px;padding:24px 4px;border-bottom:1px solid rgba(232,238,242,.2)}
+  .crow .nm{font-family:'Shippori Mincho',serif;font-size:1.4rem}
+  .crow .nm small{display:block;font-family:'Zen Kaku Gothic New';font-size:.82rem;color:#A9C0D4;letter-spacing:0;margin-top:3px}
+  .crow .pr{font-family:'Shippori Mincho',serif;font-size:1.3rem;color:#cfe0ee;align-self:center;white-space:nowrap}
+  /* 個室 */
+  .rooms .wrap{display:grid;grid-template-columns:1fr;gap:38px;align-items:center}
+  .rimg{aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:linear-gradient(160deg,#2A4A68,#16304C);position:relative;box-shadow:0 30px 60px rgba(20,40,60,.22)}
+  .rimg .g{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 20%,rgba(154,169,180,.3),transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 40px)}
+  .rlist{margin-top:20px;display:grid;gap:12px}
+  .ritem{display:flex;gap:12px;align-items:flex-start;font-size:.95rem}
+  .ritem b{font-family:'Shippori Mincho',serif;color:var(--ai)}
+  .shop{background:var(--surface);border-block:1px solid var(--line)}
+  .irow{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .irow span:first-child{font-family:'Shippori Mincho',serif;color:var(--sub);font-size:.84rem}
+  .cta{text-align:center}
+  .cta .box{background:linear-gradient(150deg,#21456E,#0F2540);border-radius:6px;padding:clamp(40px,7vw,72px) 26px;color:#EAF1F6}
+  .cta h2{color:#fff}.cta p{color:#B9CCDC;margin:14px auto 26px;max-width:38ch}
+  .cta .btn{background:#fff;color:var(--ai)}
+  footer{padding:50px 0 38px;border-top:1px solid var(--line)}
+  .ft{display:flex;flex-direction:column;gap:18px;justify-content:space-between}
+  .fl{display:flex;gap:20px;flex-wrap:wrap;font-size:.88rem;color:var(--sub)}
+  .copy{margin-top:34px;font-family:'Shippori Mincho',serif;font-size:.78rem;color:var(--sub);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  @keyframes swell{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+  @media(min-width:680px){.fish{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:760px){.rooms .wrap{grid-template-columns:1.1fr .9fr;gap:52px}.shop .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.ft{flex-direction:row;align-items:flex-start}}
+  @media(min-width:860px){.nav-links{display:flex}.menu-btn,.drawer{display:none}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important}.reveal{opacity:1;transform:none}.waves{display:none}}
+</style>
+</helmet>
+
+<div>
+  <nav class="nav {{ navClass }}">
+    <a href="#top" class="brand"><span class="mk">凪</span><span class="tx">旬彩 海凪<small>UMINAGI</small></span></a>
+    <div class="nav-links">
+      <a href="#fish">旬の地魚</a><a href="#menu">お品書き</a><a href="#rooms">個室</a><a href="#shop">ご予約</a>
+    </div>
+    <button type="button" class="menu-btn {{ menuClass }}" aria-label="メニュー" onClick="{{ toggleMenu }}"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="drawer {{ drawerClass }}"><a href="#fish" onClick="{{ closeMenu }}">旬の地魚</a><a href="#menu" onClick="{{ closeMenu }}">お品書き</a><a href="#rooms" onClick="{{ closeMenu }}">個室</a><a href="#shop" onClick="{{ closeMenu }}">ご予約</a></div>
+
+  <header class="hero" id="top">
+    <div class="waves" aria-hidden="true"><i class="w1"></i><i class="w2"></i><i class="w3"></i></div>
+    <div class="vline" aria-hidden="true">北陸・能登の地魚を、その日の波とともに</div>
+    <div class="wrap">
+      <div class="kick anim" style="animation-delay:.05s">金沢・主計町　季節の地魚割烹</div>
+      <h1 class="mc anim" style="animation-delay:.18s">凪いだ海の、<br><em>いちばん旬</em>を。</h1>
+      <p class="anim" style="animation-delay:.34s">朝の競りで仕入れた能登の地魚を、引き算の手仕事で。静かな個室で、季節の一献を。</p>
+      <div class="hero-cta anim" style="animation-delay:.5s">
+        <a href="#shop" class="btn">ご予約・お問い合わせ <span>→</span></a>
+        <a href="#menu" class="btn line">お品書きを見る</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="fish">
+    <div class="wrap">
+      <div class="reveal"><div class="ey">本日の旬</div><h2 class="mc">海が決める、献立。</h2><p class="lead">メニューは決め打ちにせず、その日に揚がった魚で組み立てます。下記は今の時季のおすすめです。</p></div>
+      <div class="fish">
+        <div class="fcard reveal"><div class="sea">能登・七尾湾</div><h3 class="mc">寒ぶり</h3><p>脂ののった天然寒ぶり。刺身、あぶり、ぶり大根まで一尾を使い切ります。</p></div>
+        <div class="fcard reveal"><div class="sea">輪島・舳倉島</div><h3 class="mc">のどぐろ</h3><p>炙りと塩焼きで。とろける旨みと品のある脂を、ご飯とともに。</p></div>
+        <div class="fcard reveal"><div class="sea">加賀・橋立港</div><h3 class="mc">香箱蟹</h3><p>冬の数量限定。内子・外子・蟹身を丁寧にほぐした甲羅盛り。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="menu">
+    <div class="wrap">
+      <div class="reveal"><div class="ey">お品書き</div><h2 class="mc">おまかせ会席。</h2><p class="lead" style="color:#A9C0D4">先付から水菓子まで、季節の地魚を中心に八〜十品。お飲み物は地酒を中心にご用意します。価格は税・サ込です。</p></div>
+      <div class="courses">
+        <div class="crow reveal"><div class="nm mc">凪 ─ nagi<small>昼・季節の地魚御膳（六品）</small></div><div class="pr mc">¥4,800</div></div>
+        <div class="crow reveal"><div class="nm mc">汐 ─ shio<small>夜・おまかせ会席（八品）</small></div><div class="pr mc">¥9,800</div></div>
+        <div class="crow reveal"><div class="nm mc">凛 ─ rin<small>夜・特撰おまかせ（十品・のどぐろ含む）</small></div><div class="pr mc">¥14,800</div></div>
+        <div class="crow reveal"><div class="nm mc">地酒五種利き<small>能登・加賀の蔵元から</small></div><div class="pr mc">¥2,200</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rooms" class="rooms">
+    <div class="wrap">
+      <div class="rimg reveal" aria-hidden="true"><div class="g"></div></div>
+      <div class="reveal">
+        <div class="ey">個室のご案内</div>
+        <h2 class="mc">声を、波の音だけに。</h2>
+        <p class="lead">主計町の町家を改装した、全室個室のしつらえ。接待やお祝い、静かな記念日に。</p>
+        <div class="rlist">
+          <div class="ritem"><b>掘りごたつ</b><span>2〜4名様 ／ 路地に面した障子の間</span></div>
+          <div class="ritem"><b>座敷</b><span>6〜8名様 ／ 床の間つき、会食に</span></div>
+          <div class="ritem"><b>カウンター</b><span>1〜3名様 ／ 大将の手元を間近に</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop" class="shop">
+    <div class="wrap">
+      <div class="reveal"><div class="ey">ご予約・店舗</div><h2 class="mc">主計町にて。</h2>
+        <div style="margin-top:22px">
+          <div class="irow"><span>所在地</span><span>金沢市主計町2-XX</span></div>
+          <div class="irow"><span>営業時間</span><span>昼 11:30–14:00 ／ 夜 17:30–22:00</span></div>
+          <div class="irow"><span>定休日</span><span>水曜・第3火曜</span></div>
+          <div class="irow"><span>ご予約</span><span>076-XXX-XXXX（完全予約制）</span></div>
+        </div>
+      </div>
+      <div class="reveal" style="background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:30px">
+        <div class="ey">大将より</div>
+        <p class="mc" style="font-size:1.3rem;line-height:1.9;margin:12px 0 12px">「魚に余計なことは、しない。<br>その日いちばんを、いちばんの形で。」</p>
+        <p style="color:var(--sub);font-size:.92rem">大将　海野 凪（うみの なぎ）／ 能登・和倉の料理旅館で十五年研鑽。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap reveal"><div class="box">
+      <div class="ey" style="color:#9FC2E0">Reservation</div>
+      <h2 class="mc">今宵の凪を、<br>味わいにいらしてください。</h2>
+      <p>個室・コースのご相談はお電話で。アレルギーや記念日の演出も承ります。</p>
+      <a href="#" class="btn">ご予約はこちら →</a>
+    </div></div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="ft">
+        <div><div class="brand"><span class="mk">凪</span><span class="tx mc">旬彩 海凪</span></div><p style="color:var(--sub);font-size:.86rem;margin-top:10px;max-width:30ch">金沢・主計町の季節の地魚割烹。凪いだ海の、いちばん旬を。</p></div>
+        <nav class="fl"><a href="#fish">旬の地魚</a><a href="#menu">お品書き</a><a href="#rooms">個室</a><a href="#shop">ご予約</a></nav>
+      </div>
+      <div class="copy"><span>© 2026 旬彩 海凪</span><span>金沢市主計町 ・ 季節の地魚割烹</span></div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { scrolled:false, menu:false };
+  componentDidMount(){ this._sc=()=>{ const s=(window.scrollY||0)>40; if(s!==this.state.scrolled) this.setState({scrolled:s}); }; window.addEventListener('scroll',this._sc,{passive:true}); }
+  componentWillUnmount(){ window.removeEventListener('scroll',this._sc); }
+  toggleMenu=()=>this.setState(s=>({menu:!s.menu}));
+  closeMenu=()=>this.setState({menu:false});
+  renderVals(){ return { navClass:this.state.scrolled?'solid':'', menuClass:this.state.menu?'x':'', drawerClass:this.state.menu?'open':'', toggleMenu:this.toggleMenu, closeMenu:this.closeMenu }; }
+}
+</script>
+</body>
+</html>

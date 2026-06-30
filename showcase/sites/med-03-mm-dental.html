@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<style data-omelette-injected>html,body{background:transparent}</style><script data-omelette-injected>(()=>{var j=[];var x=false;var S=30000;var f=3000;document.addEventListener("DOMContentLoaded",()=>{const H=window.Babel;const G="om-src-id";if(H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[G])){H.registerPlugin(G,({types:Y})=>({visitor:{JSXOpeningElement(U,Q){const J=U.node;if(J.name&&J.name.type==="JSXMemberExpression")return;for(let V=0;V<J.attributes.length;V++){const L=J.attributes[V];if(L.type==="JSXAttribute"&&L.name&&L.name.name==="data-om-id")return}const W=Q.file&&Q.file.opts&&Q.file.opts.filename||"?";const Z=J.loc&&J.loc.start;const z=`jsx:${W}:${J.start??0}:${Z?Z.line:0}:${Z?Z.column+1:0}`;J.attributes.push(Y.jsxAttribute(Y.jsxIdentifier("data-om-id"),Y.stringLiteral(z)))}}}))}const k="om-text-extract";let A=false;if(x&&H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[k])){const Y=window.React;if(Y&&Y.useSyncExternalStore&&Y.createElement){A=true;const U={};const Q=new Set;let J=0;window.__omTextO=U;window.__omTextSet=(z)=>{for(const V in z){const L=z[V];if(L==null)delete U[V];else U[V]=L}J++;Q.forEach((V)=>V())};const W=(z)=>{Q.add(z);return()=>Q.delete(z)};const Z=()=>J;window.__OmT=function z(V){Y.useSyncExternalStore(W,Z,Z);return Y.createElement("span",{"data-om-text":V.i,className:"__om-t"},V.i in U?U[V.i]:V.children)};H.registerPlugin(k,({types:z})=>{const V={style:1,script:1,noscript:1,textarea:1,title:1,option:1,text:1,tspan:1,textPath:1};const L={placeholder:1,alt:1,title:1,label:1,"aria-label":1,"aria-description":1,"aria-placeholder":1};const _=($,C)=>z.logicalExpression("??",z.memberExpression(z.logicalExpression("||",z.memberExpression(z.identifier("window"),z.identifier("__omTextO")),z.objectExpression([])),z.stringLiteral($),true),C);const E=($)=>$.file&&$.file.opts&&$.file.opts.filename||"?";const B=($)=>$.file&&$.file.code||"";const b=($,C)=>{const X=(F)=>F&&F.start!=null&&F.end!=null&&(F.type==="StringLiteral"||F.type==="TemplateLiteral"&&F.expressions.length===0)?[F.start,F.end]:null;const N=X(C);if(N)return N;if(C&&C.type==="Identifier"){const F=$.scope.getBinding(C.name);if(F&&F.constant&&F.path.node.type==="VariableDeclarator"){return X(F.path.node.init)}}return null};const M=($,C,X)=>{const N=$.node;let F=false;const w=(K,q)=>{F=true;return z.jsxElement(z.jsxOpeningElement(z.jsxIdentifier("__OmT"),[z.jsxAttribute(z.jsxIdentifier("i"),z.stringLiteral(K))],false),z.jsxClosingElement(z.jsxIdentifier("__OmT")),[q],false)};const D=N.children.map((K)=>{if(K.type==="JSXText"){if(K.start==null||K.end==null)return K;const q=X.slice(K.start,K.end);const R=q.length-q.trimStart().length;const m=q.length-q.trimEnd().length;if(R+m>=q.length)return K;return w(`txt:${C}:${K.start+R}:${K.end-m}`,K)}if(K.type==="JSXExpressionContainer"){const q=b($,K.expression);if(q)return w(`str:${C}:${q[0]}:${q[1]}`,K)}return K});if(F)N.children=D};return{visitor:{JSXOpeningElement($,C){const X=$.node;const N=E(C);const F={};for(let w=0;w<X.attributes.length;w++){const D=X.attributes[w];if(D.type!=="JSXAttribute"||!D.name)continue;const K=D.name.name;if(!L[K])continue;if(!D.value||D.value.type!=="StringLiteral")continue;if(D.value.start==null||D.value.end==null)continue;const q=`txt:${N}:${D.value.start}:${D.value.end}`;F[K]=q;D.value=z.jsxExpressionContainer(_(q,z.stringLiteral(D.value.value)))}if(Object.keys(F).length){X.attributes.push(z.jsxAttribute(z.jsxIdentifier("data-om-text-attrs"),z.stringLiteral(JSON.stringify(F))))}},JSXElement($,C){const X=$.node.openingElement;const N=X&&X.name&&X.name.name;if(N==="__OmT")return;if(typeof N==="string"&&V[N])return;M($,E(C),B(C))},JSXFragment($,C){M($,E(C),B(C))}}}})}}const u=A?["transform-react-jsx-source",G,k]:["transform-react-jsx-source",G];document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((Y,U)=>{const Q=Y.getAttribute("data-plugins")||"";const J=u.filter((W)=>Q.indexOf(W)<0);if(J.length){Y.setAttribute("data-plugins",Q?`${Q},${J.join(",")}`:J.join(","))}if(!Y.hasAttribute("data-filename")){Y.setAttribute("data-filename",Y.getAttribute("src")||`inline-${U}`)}})});var y=window.parent;if(y&&y!==window){const H=(Q,J)=>{try{y.postMessage({__omelette_log:true,type:Q,data:J},"*")}catch{}};["log","warn","error"].forEach((Q)=>{const J=console[Q];console[Q]=(...W)=>{const Z=W.map((z)=>{try{return typeof z==="object"?JSON.stringify(z):String(z)}catch{try{return String(z)}catch{return"[unstringifiable]"}}}).join(" ");H(Q,Z);J.apply(console,W)}});window.addEventListener("error",(Q)=>{const J=Q.target;if(J&&J!==window&&J.tagName){const W=J.src||J.href||"";H("resource_error",`${J.tagName} failed to load: ${W}`)}else{H("error",`${Q.message||"Unknown error"} at ${Q.filename||"?"}:${Q.lineno||0}:${Q.colno||0}`)}},true);window.addEventListener("unhandledrejection",(Q)=>{const J=Q.reason;const W=J instanceof Error?`${J.message} ${J.stack}`:String(J);H("error",`Unhandled rejection: ${W}`)});const G=()=>{try{y.postMessage({type:"omelette:height",height:document.documentElement.scrollHeight},"*")}catch{}};if(document.readyState==="complete")G();else window.addEventListener("load",G);if(window.ResizeObserver)new ResizeObserver(G).observe(document.documentElement);const k={};let A=0;window.claude={complete(Q){return new Promise((J,W)=>{if(!j.length){W(new Error("claude.complete: no parent origin"));return}const Z=`c${++A}`;const z=()=>setTimeout(()=>{delete k[Z];W(new Error(`claude.complete: no data for ${S/1000}s`))},S);const V=z();k[Z]={resolve:J,reject:W,text:"",t:V,arm:z};try{for(const L of j){y.postMessage({__om_api:true,id:Z,body:Q},L)}}catch(L){clearTimeout(V);delete k[Z];W(L)}})}};const u={};let Y=0;window.omelette={writeFile:(Q,J)=>new Promise((W,Z)=>{if(!j.length){W();return}const z=`f${++Y}`;const V=setTimeout(()=>{delete u[z];W()},f);u[z]={resolve:W,reject:Z,t:V};try{for(const L of j){y.postMessage({__om_file:true,id:z,op:"write",path:Q,content:J},L)}}catch{clearTimeout(V);delete u[z];W()}})};const U=(Q)=>{try{return JSON.stringify(Q)}catch{return JSON.stringify(String(Q))}};window.addEventListener("message",(Q)=>{if(j.indexOf(Q.origin)<0)return;if(Q.source!==y)return;const J=Q.data;if(!J)return;if(J.type==="omelette-preview-refresh"){if(typeof J.token!=="string"||!/^[0-9a-f.-]+(\.(rc|pr-[0-9]+))?(\.[0-9]+\.[0-9a-f]{16})?$/.test(J.token))return;const z=Math.max(1,Math.floor((J.expiresAt||0)-Date.now()/1000));document.cookie="__Host-omelette-preview="+J.token+"; Path=/; Secure; SameSite=None; Partitioned; Max-Age="+z;return}if(J.__om_file_r){const z=u[J.id];if(!z)return;clearTimeout(z.t);delete u[J.id];if(J.ok)z.resolve();else z.reject(new Error(J.error||"write failed"));return}if(J.__om_api_r){const z=k[J.id];if(!z)return;if(J.error!=null){clearTimeout(z.t);delete k[J.id];z.reject(new Error(J.error));return}if(J.chunk!=null){clearTimeout(z.t);z.t=z.arm();z.text+=J.chunk;return}if(J.done){clearTimeout(z.t);delete k[J.id];z.resolve(J.text!=null?J.text:z.text);return}return}if(!J.__om_eval)return;const W=J;const Z=(z)=>{Q.source.postMessage({...z,__om_eval_r:1,id:W.id},Q.origin)};try{const z=(0,eval)(W.code);if(z&&typeof z.then==="function"){z.then((V)=>Z({ok:1,v:U(V)}),(V)=>Z({ok:0,e:String(V)}))}else{Z({ok:1,v:U(z)})}}catch(z){Z({ok:0,e:String(z)})}})}})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>みなとみらい歯科・矯正歯科</title>
+<meta name="description" content="横浜みなとみらいの歯科・矯正歯科。清潔で、わかりやすい歯科医療を。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--navy:#14254A;--navy2:#1C3360;--teal:#0E8C8C;--teal2:#13B0B0;--sand:#E9E2D4;--paper:#F6F4EE;--ink:#1A2740;--sub:#62708A;--line:#E2E0D6;--white:#fff}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:'Zen Kaku Gothic New',sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;font-size:16px;overflow-x:hidden}
+  .geo{font-family:'Outfit',sans-serif}
+  a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 24px}
+  :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+  .btn{display:inline-flex;align-items:center;gap:9px;background:var(--teal);color:#fff;font-family:'Outfit',sans-serif;font-weight:600;padding:14px 26px;border-radius:6px;border:none;cursor:pointer;letter-spacing:.02em;transition:background .25s,transform .25s,box-shadow .25s;box-shadow:0 10px 24px rgba(14,140,140,.24)}
+  .btn:hover{background:var(--teal2);transform:translateY(-2px);box-shadow:0 16px 30px rgba(14,140,140,.32)}
+  .btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy);box-shadow:none}
+  .btn.ghost:hover{background:var(--navy);color:#fff}
+  header.nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:16px 24px;transition:background .3s,box-shadow .3s,padding .3s}
+  header.nav.solid{background:rgba(246,244,238,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);padding:11px 24px}
+  .brand{display:flex;align-items:center;gap:11px;font-family:'Outfit',sans-serif;font-weight:700;font-size:1.08rem;color:var(--navy);letter-spacing:.01em}
+  .brand .mk{width:30px;height:30px;border-radius:7px;background:var(--teal);position:relative}
+  .brand .mk::after{content:"";position:absolute;inset:8px;border-radius:3px;background:#fff;clip-path:polygon(50% 0,100% 35%,82% 100%,18% 100%,0 35%)}
+  .nav-links{display:none;gap:26px;align-items:center}
+  .nav-links a{font-size:.9rem;font-weight:500;color:var(--ink)}
+  .nav-links a:hover{color:var(--teal)}
+  .menu-btn{display:grid;gap:5px;background:none;border:none;cursor:pointer;padding:9px}
+  .menu-btn span{width:24px;height:2px;background:var(--navy);transition:.3s}
+  .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  #drawer{position:fixed;inset:0;z-index:55;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+  #drawer.open{opacity:1;visibility:visible}
+  #drawer a{font-family:'Outfit',sans-serif;font-weight:600;font-size:1.5rem}
+  /* hero: clean geometric split */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 0 60px;overflow:hidden}
+  .hero .grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.5;mask-image:radial-gradient(120% 90% at 70% 40%,#000,transparent 75%)}
+  .hero .panel{position:absolute;top:0;right:0;width:42%;height:100%;background:linear-gradient(160deg,var(--navy),var(--navy2));clip-path:polygon(22% 0,100% 0,100% 100%,0 100%)}
+  .hero .panel .ring{position:absolute;width:240px;height:240px;border:1.5px solid rgba(19,176,176,.5);border-radius:50%;top:30%;left:40%;animation:spin 30s linear infinite}
+  .hero .panel .ring::after{content:"";position:absolute;inset:38px;border:1.5px solid rgba(233,226,212,.3);border-radius:50%}
+  .hero .wrap{position:relative;z-index:3}
+  .tag{display:inline-flex;align-items:center;gap:8px;font-family:'Outfit',sans-serif;font-weight:600;font-size:.78rem;letter-spacing:.08em;color:var(--teal);background:#fff;border:1px solid var(--line);padding:7px 14px;border-radius:999px}
+  h1{font-family:'Outfit',sans-serif;font-weight:700;font-size:clamp(2.5rem,7.5vw,4.8rem);line-height:1.08;letter-spacing:-.01em;margin:20px 0 0;color:var(--navy);max-width:14ch}
+  h1 .t{color:var(--teal)}
+  .hero p{color:var(--sub);max-width:32ch;margin:20px 0 30px;font-size:1.05rem}
+  .hero-cta{display:flex;gap:13px;flex-wrap:wrap}
+  .counts{display:flex;gap:30px;flex-wrap:wrap;margin-top:42px;padding-top:24px;border-top:1px solid var(--line)}
+  .count .n{font-family:'Outfit',sans-serif;font-weight:700;font-size:2rem;color:var(--navy);line-height:1}
+  .count .n i{color:var(--teal);font-style:normal;font-size:.6em}
+  .count .l{font-size:.78rem;color:var(--sub);margin-top:4px}
+  .rv{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+  .rv.in{opacity:1;transform:none}
+  section{padding:clamp(64px,10vw,118px) 0;position:relative}
+  .lbl{font-family:'Outfit',sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--teal)}
+  h2{font-family:'Outfit',sans-serif;font-weight:700;font-size:clamp(1.8rem,5vw,3rem);line-height:1.16;letter-spacing:-.01em;margin:12px 0 0;color:var(--navy)}
+  .lead{color:var(--sub);max-width:54ch;margin-top:16px}
+  .svc{display:grid;grid-template-columns:1fr;gap:1px;margin-top:46px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .scard{background:#fff;padding:30px 26px;transition:background .3s}
+  .scard:hover{background:#FBFAF6}
+  .scard .no{font-family:'Outfit',sans-serif;font-weight:700;color:var(--teal);font-size:.8rem;letter-spacing:.08em}
+  .scard h3{font-size:1.2rem;margin:12px 0 9px;font-weight:700}
+  .scard p{color:var(--sub);font-size:.92rem}
+  .flow{background:var(--navy);color:#DCE6F2}
+  .flow h2{color:#fff}.flow .lbl{color:var(--teal2)}
+  .steps{display:grid;grid-template-columns:1fr;gap:0;margin-top:44px}
+  .step{display:grid;grid-template-columns:auto 1fr;gap:20px;padding:24px 0;border-top:1px solid rgba(220,230,242,.18)}
+  .step .sn{font-family:'Outfit',sans-serif;font-weight:700;font-size:1.6rem;color:var(--teal2)}
+  .step h3{color:#fff;font-size:1.12rem}
+  .step p{font-size:.92rem;color:#A8B8D0}
+  .access .wrap{display:grid;grid-template-columns:1fr;gap:36px}
+  .irow{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .irow span:first-child{font-family:'Outfit',sans-serif;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--sub)}
+  .map{border-radius:14px;overflow:hidden;min-height:260px;position:relative;background:var(--sand)}
+  .map .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(20,37,74,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(20,37,74,.08) 1px,transparent 1px);background-size:32px 32px}
+  .map .pin{position:absolute;left:52%;top:50%;transform:translate(-50%,-100%);color:var(--teal);font-size:2rem}
+  .cta{text-align:center;background:linear-gradient(135deg,var(--teal),#0A6E6E)}
+  .cta h2{color:#fff}.cta p{color:rgba(255,255,255,.85);margin:14px auto 28px;max-width:42ch}
+  .cta .btn{background:#fff;color:var(--teal)}
+  footer{background:var(--navy);color:#A8B8D0;padding:50px 0 38px}
+  footer .brand{color:#fff}
+  footer .ft{display:flex;flex-direction:column;gap:20px;justify-content:space-between}
+  footer .fl{display:flex;gap:22px;flex-wrap:wrap;font-size:.9rem}
+  footer .fl a:hover{color:var(--teal2)}
+  .copy{margin-top:36px;font-family:'Outfit',sans-serif;font-size:.74rem;letter-spacing:.06em;color:#6B7B98;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media(min-width:760px){
+    .svc{grid-template-columns:repeat(3,1fr)}
+    .access .wrap{grid-template-columns:1fr 1fr;align-items:center}
+    footer .ft{flex-direction:row;align-items:flex-start}
+  }
+  @media(min-width:880px){.nav-links{display:flex}.menu-btn{display:none}#drawer{display:none}}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;scroll-behavior:auto!important}
+    .rv{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a href="#top" class="brand"><span class="mk" aria-hidden="true"></span>みなとみらい歯科・矯正</a>
+  <nav class="nav-links" aria-label="メインメニュー">
+    <a href="#service">診療案内</a><a href="#flow">矯正の流れ</a><a href="#access">アクセス</a>
+    <a href="#contact" class="btn" style="padding:10px 20px">初診予約</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-controls="drawer" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+<div id="drawer">
+  <a href="#service">診療案内</a><a href="#flow">矯正の流れ</a><a href="#access">アクセス</a><a href="#contact">初診予約</a>
+</div>
+
+<main id="top">
+  <section class="hero" aria-label="ヒーロー">
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="panel" aria-hidden="true"><div class="ring"></div></div>
+    <div class="wrap">
+      <span class="tag">横浜・みなとみらい　一般歯科／矯正歯科</span>
+      <h1 class="geo">クリアに、<br><span class="t">まっすぐ</span>、<br>整える。</h1>
+      <p>痛みと不安を抑えた精密治療。見えない矯正から予防まで、清潔な空間で。</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn">初診カウンセリング →</a>
+        <a href="#service" class="btn ghost">診療案内</a>
+      </div>
+      <div class="counts">
+        <div class="count"><div class="n geo">12,000<i>+</i></div><div class="l">矯正治療の実績</div></div>
+        <div class="count"><div class="n geo">3D</div><div class="l">口腔内スキャナ</div></div>
+        <div class="count"><div class="n geo">土日</div><div class="l">診療対応</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="service" aria-label="診療案内">
+    <div class="wrap">
+      <div class="rv"><div class="lbl">Service</div><h2 class="geo">診療案内</h2><p class="lead">予防を軸に、一般歯科から精密な矯正治療まで。デジタル機器で「わかりやすい説明」を徹底します。</p></div>
+      <div class="svc">
+        <div class="scard rv"><div class="no geo">01</div><h3>マウスピース矯正</h3><p>透明で目立たず、取り外し可能。3Dシミュレーションで仕上がりを事前に確認。</p></div>
+        <div class="scard rv"><div class="no geo">02</div><h3>一般歯科・予防</h3><p>むし歯・歯周病の治療と、再発させないためのメンテナンスプログラム。</p></div>
+        <div class="scard rv"><div class="no geo">03</div><h3>ホワイトニング</h3><p>歯質に配慮した薬剤で、自然な白さへ。オフィス／ホーム両対応。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="flow" class="flow" aria-label="矯正の流れ">
+    <div class="wrap">
+      <div class="rv"><div class="lbl">Flow</div><h2 class="geo">矯正治療の流れ</h2></div>
+      <div class="steps">
+        <div class="step rv"><div class="sn geo">01</div><div><h3>初診カウンセリング</h3><p>お悩みとご希望を伺い、治療の選択肢と概算費用をご説明します（無料）。</p></div></div>
+        <div class="step rv"><div class="sn geo">02</div><div><h3>精密検査・3Dスキャン</h3><p>レントゲンと口腔内スキャナで現状を可視化。治療計画を共有します。</p></div></div>
+        <div class="step rv"><div class="sn geo">03</div><div><h3>装置の装着・通院</h3><p>1〜2ヶ月ごとに通院。経過を確認しながら少しずつ動かします。</p></div></div>
+        <div class="step rv"><div class="sn geo">04</div><div><h3>保定・メンテナンス</h3><p>後戻りを防ぐ保定期間へ。きれいな歯並びを長く保ちます。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="access" class="access" aria-label="アクセス">
+    <div class="wrap">
+      <div class="rv">
+        <div class="lbl">Access</div><h2 class="geo">医院案内</h2>
+        <div style="margin-top:24px">
+          <div class="irow"><span>Address</span><span>横浜市西区みなとみらい4-XX クイーンズタワーB 5F</span></div>
+          <div class="irow"><span>Hours</span><span>平日 10:00–19:00 ／ 土日 9:30–17:00</span></div>
+          <div class="irow"><span>Closed</span><span>水曜・祝日</span></div>
+          <div class="irow"><span>Access</span><span>みなとみらい駅 直結 徒歩2分</span></div>
+          <div class="irow"><span>Tel</span><span>045-XXX-XXXX</span></div>
+        </div>
+      </div>
+      <div class="map rv" role="img" aria-label="医院周辺の地図イメージ"><div class="grid"></div><div class="pin">📍</div></div>
+    </div>
+  </section>
+
+  <section class="cta" aria-label="予約案内">
+    <div class="wrap rv">
+      <h2 class="geo">その歯並び、<br>3Dで見てみませんか。</h2>
+      <p>初診カウンセリングは無料。スキャンで未来の歯並びを可視化します。</p>
+      <a href="#" class="btn">WEBで初診予約 →</a>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <div class="brand geo" style="font-size:1.2rem;display:flex;align-items:center;gap:10px"><span style="width:26px;height:26px;border-radius:6px;background:var(--teal);display:inline-block"></span>みなとみらい歯科・矯正</div>
+        <p style="font-size:.86rem;color:#7C8CA8;margin-top:10px;max-width:28ch">清潔で、わかりやすい歯科医療を、みなとみらいから。</p>
+      </div>
+      <nav class="fl" aria-label="フッターメニュー"><a href="#service">診療案内</a><a href="#flow">矯正の流れ</a><a href="#access">アクセス</a><a href="#">初診予約</a></nav>
+    </div>
+    <div class="copy"><span>© 2026 Minatomirai Dental &amp; Orthodontics</span><span>横浜市西区みなとみらい</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var onScroll=function(){ nav.classList.toggle('solid',(window.scrollY||0)>30); };
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var btn=document.getElementById('menuBtn'), dr=document.getElementById('drawer');
+  function toggle(open){ var o=open!==undefined?open:!dr.classList.contains('open'); dr.classList.toggle('open',o); btn.setAttribute('aria-expanded',o); document.body.style.overflow=o?'hidden':''; }
+  btn.addEventListener('click',function(){toggle();});
+  dr.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){toggle(false);});});
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.14,rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+  } else { document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');}); }
+})();
+</script>
+</body>
+</html>

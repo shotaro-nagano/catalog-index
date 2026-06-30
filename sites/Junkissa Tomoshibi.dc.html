@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style data-omelette-injected>html,body{background:transparent}</style><script data-omelette-injected>(()=>{var j=[];var x=false;var S=30000;var f=3000;document.addEventListener("DOMContentLoaded",()=>{const H=window.Babel;const G="om-src-id";if(H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[G])){H.registerPlugin(G,({types:Y})=>({visitor:{JSXOpeningElement(U,Q){const J=U.node;if(J.name&&J.name.type==="JSXMemberExpression")return;for(let V=0;V<J.attributes.length;V++){const L=J.attributes[V];if(L.type==="JSXAttribute"&&L.name&&L.name.name==="data-om-id")return}const W=Q.file&&Q.file.opts&&Q.file.opts.filename||"?";const Z=J.loc&&J.loc.start;const z=`jsx:${W}:${J.start??0}:${Z?Z.line:0}:${Z?Z.column+1:0}`;J.attributes.push(Y.jsxAttribute(Y.jsxIdentifier("data-om-id"),Y.stringLiteral(z)))}}}))}const k="om-text-extract";let A=false;if(x&&H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[k])){const Y=window.React;if(Y&&Y.useSyncExternalStore&&Y.createElement){A=true;const U={};const Q=new Set;let J=0;window.__omTextO=U;window.__omTextSet=(z)=>{for(const V in z){const L=z[V];if(L==null)delete U[V];else U[V]=L}J++;Q.forEach((V)=>V())};const W=(z)=>{Q.add(z);return()=>Q.delete(z)};const Z=()=>J;window.__OmT=function z(V){Y.useSyncExternalStore(W,Z,Z);return Y.createElement("span",{"data-om-text":V.i,className:"__om-t"},V.i in U?U[V.i]:V.children)};H.registerPlugin(k,({types:z})=>{const V={style:1,script:1,noscript:1,textarea:1,title:1,option:1,text:1,tspan:1,textPath:1};const L={placeholder:1,alt:1,title:1,label:1,"aria-label":1,"aria-description":1,"aria-placeholder":1};const _=($,C)=>z.logicalExpression("??",z.memberExpression(z.logicalExpression("||",z.memberExpression(z.identifier("window"),z.identifier("__omTextO")),z.objectExpression([])),z.stringLiteral($),true),C);const E=($)=>$.file&&$.file.opts&&$.file.opts.filename||"?";const B=($)=>$.file&&$.file.code||"";const b=($,C)=>{const X=(F)=>F&&F.start!=null&&F.end!=null&&(F.type==="StringLiteral"||F.type==="TemplateLiteral"&&F.expressions.length===0)?[F.start,F.end]:null;const N=X(C);if(N)return N;if(C&&C.type==="Identifier"){const F=$.scope.getBinding(C.name);if(F&&F.constant&&F.path.node.type==="VariableDeclarator"){return X(F.path.node.init)}}return null};const M=($,C,X)=>{const N=$.node;let F=false;const w=(K,q)=>{F=true;return z.jsxElement(z.jsxOpeningElement(z.jsxIdentifier("__OmT"),[z.jsxAttribute(z.jsxIdentifier("i"),z.stringLiteral(K))],false),z.jsxClosingElement(z.jsxIdentifier("__OmT")),[q],false)};const D=N.children.map((K)=>{if(K.type==="JSXText"){if(K.start==null||K.end==null)return K;const q=X.slice(K.start,K.end);const R=q.length-q.trimStart().length;const m=q.length-q.trimEnd().length;if(R+m>=q.length)return K;return w(`txt:${C}:${K.start+R}:${K.end-m}`,K)}if(K.type==="JSXExpressionContainer"){const q=b($,K.expression);if(q)return w(`str:${C}:${q[0]}:${q[1]}`,K)}return K});if(F)N.children=D};return{visitor:{JSXOpeningElement($,C){const X=$.node;const N=E(C);const F={};for(let w=0;w<X.attributes.length;w++){const D=X.attributes[w];if(D.type!=="JSXAttribute"||!D.name)continue;const K=D.name.name;if(!L[K])continue;if(!D.value||D.value.type!=="StringLiteral")continue;if(D.value.start==null||D.value.end==null)continue;const q=`txt:${N}:${D.value.start}:${D.value.end}`;F[K]=q;D.value=z.jsxExpressionContainer(_(q,z.stringLiteral(D.value.value)))}if(Object.keys(F).length){X.attributes.push(z.jsxAttribute(z.jsxIdentifier("data-om-text-attrs"),z.stringLiteral(JSON.stringify(F))))}},JSXElement($,C){const X=$.node.openingElement;const N=X&&X.name&&X.name.name;if(N==="__OmT")return;if(typeof N==="string"&&V[N])return;M($,E(C),B(C))},JSXFragment($,C){M($,E(C),B(C))}}}})}}const u=A?["transform-react-jsx-source",G,k]:["transform-react-jsx-source",G];document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((Y,U)=>{const Q=Y.getAttribute("data-plugins")||"";const J=u.filter((W)=>Q.indexOf(W)<0);if(J.length){Y.setAttribute("data-plugins",Q?`${Q},${J.join(",")}`:J.join(","))}if(!Y.hasAttribute("data-filename")){Y.setAttribute("data-filename",Y.getAttribute("src")||`inline-${U}`)}})});var y=window.parent;if(y&&y!==window){const H=(Q,J)=>{try{y.postMessage({__omelette_log:true,type:Q,data:J},"*")}catch{}};["log","warn","error"].forEach((Q)=>{const J=console[Q];console[Q]=(...W)=>{const Z=W.map((z)=>{try{return typeof z==="object"?JSON.stringify(z):String(z)}catch{try{return String(z)}catch{return"[unstringifiable]"}}}).join(" ");H(Q,Z);J.apply(console,W)}});window.addEventListener("error",(Q)=>{const J=Q.target;if(J&&J!==window&&J.tagName){const W=J.src||J.href||"";H("resource_error",`${J.tagName} failed to load: ${W}`)}else{H("error",`${Q.message||"Unknown error"} at ${Q.filename||"?"}:${Q.lineno||0}:${Q.colno||0}`)}},true);window.addEventListener("unhandledrejection",(Q)=>{const J=Q.reason;const W=J instanceof Error?`${J.message} ${J.stack}`:String(J);H("error",`Unhandled rejection: ${W}`)});const G=()=>{try{y.postMessage({type:"omelette:height",height:document.documentElement.scrollHeight},"*")}catch{}};if(document.readyState==="complete")G();else window.addEventListener("load",G);if(window.ResizeObserver)new ResizeObserver(G).observe(document.documentElement);const k={};let A=0;window.claude={complete(Q){return new Promise((J,W)=>{if(!j.length){W(new Error("claude.complete: no parent origin"));return}const Z=`c${++A}`;const z=()=>setTimeout(()=>{delete k[Z];W(new Error(`claude.complete: no data for ${S/1000}s`))},S);const V=z();k[Z]={resolve:J,reject:W,text:"",t:V,arm:z};try{for(const L of j){y.postMessage({__om_api:true,id:Z,body:Q},L)}}catch(L){clearTimeout(V);delete k[Z];W(L)}})}};const u={};let Y=0;window.omelette={writeFile:(Q,J)=>new Promise((W,Z)=>{if(!j.length){W();return}const z=`f${++Y}`;const V=setTimeout(()=>{delete u[z];W()},f);u[z]={resolve:W,reject:Z,t:V};try{for(const L of j){y.postMessage({__om_file:true,id:z,op:"write",path:Q,content:J},L)}}catch{clearTimeout(V);delete u[z];W()}})};const U=(Q)=>{try{return JSON.stringify(Q)}catch{return JSON.stringify(String(Q))}};window.addEventListener("message",(Q)=>{if(j.indexOf(Q.origin)<0)return;if(Q.source!==y)return;const J=Q.data;if(!J)return;if(J.type==="omelette-preview-refresh"){if(typeof J.token!=="string"||!/^[0-9a-f.-]+(\.(rc|pr-[0-9]+))?(\.[0-9]+\.[0-9a-f]{16})?$/.test(J.token))return;const z=Math.max(1,Math.floor((J.expiresAt||0)-Date.now()/1000));document.cookie="__Host-omelette-preview="+J.token+"; Path=/; Secure; SameSite=None; Partitioned; Max-Age="+z;return}if(J.__om_file_r){const z=u[J.id];if(!z)return;clearTimeout(z.t);delete u[J.id];if(J.ok)z.resolve();else z.reject(new Error(J.error||"write failed"));return}if(J.__om_api_r){const z=k[J.id];if(!z)return;if(J.error!=null){clearTimeout(z.t);delete k[J.id];z.reject(new Error(J.error));return}if(J.chunk!=null){clearTimeout(z.t);z.t=z.arm();z.text+=J.chunk;return}if(J.done){clearTimeout(z.t);delete k[J.id];z.resolve(J.text!=null?J.text:z.text);return}return}if(!J.__om_eval)return;const W=J;const Z=(z)=>{Q.source.postMessage({...z,__om_eval_r:1,id:W.id},Q.origin)};try{const z=(0,eval)(W.code);if(z&&typeof z.then==="function"){z.then((V)=>Z({ok:1,v:U(V)}),(V)=>Z({ok:0,e:String(V)}))}else{Z({ok:1,v:U(z)})}}catch(z){Z({ok:0,e:String(z)})}})}})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#EFE3CC;--surface:#F7EFDD;--ink:#3A2418;--sub:#856B52;--line:#E0CFAE;--enji:#9A3B36;--enji2:#7C2A28;--soda:#5FA86B;--brown:#5A3A24;--cream:#F7EFDD}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px;overflow-x:hidden}
+  .mc{font-family:'Shippori Mincho',serif}
+  a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+  .wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 24px}
+  .reveal{animation:rise both;animation-timeline:view();animation-range:entry 2% cover 30%}
+  @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px 24px;transition:background .4s,padding .4s,box-shadow .4s}
+  .nav.solid{background:rgba(239,227,204,.95);backdrop-filter:blur(8px);padding:11px 24px;box-shadow:0 1px 0 var(--line)}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand .mk{width:42px;height:42px;border-radius:50%;background:var(--enji);color:var(--cream);display:grid;place-items:center;font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.1rem}
+  .brand .tx{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.2rem;letter-spacing:.12em}
+  .brand .tx small{display:block;font-family:'Zen Maru Gothic';font-size:.5rem;letter-spacing:.3em;color:var(--sub);font-weight:500}
+  .nav-links{display:none;gap:24px;align-items:center}
+  .nav-links a{font-family:'Shippori Mincho',serif;font-size:.94rem;letter-spacing:.04em;white-space:nowrap}.nav-links a:hover{color:var(--enji)}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--enji);color:var(--cream);border:none;cursor:pointer;font-family:'Shippori Mincho',serif;font-weight:700;font-size:.96rem;padding:14px 28px;border-radius:4px;transition:background .3s,transform .3s}
+  .btn:hover{background:var(--enji2);transform:translateY(-2px)}
+  .btn.line{background:transparent;color:var(--brown);border:1.5px solid var(--brown)}.btn.line:hover{background:var(--brown);color:var(--cream)}
+  .menu-btn{display:grid;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+  .menu-btn span{width:24px;height:2px;background:var(--ink);transition:.3s}
+  .menu-btn.x span:nth-child(1){transform:translateY(7px) rotate(45deg)}.menu-btn.x span:nth-child(2){opacity:0}.menu-btn.x span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .drawer{position:fixed;inset:0;z-index:49;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;pointer-events:none;transition:opacity .4s}
+  .drawer.open{opacity:1;pointer-events:auto}.drawer a{font-family:'Shippori Mincho',serif;font-size:1.6rem}
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 0 70px;overflow:hidden;background:repeating-linear-gradient(45deg,#EFE3CC 0 22px,#EBDDC2 22px 44px)}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 70% at 78% 30%,rgba(247,239,221,.7),transparent 70%)}
+  .soda{position:absolute;right:13vw;top:50%;transform:translateY(-50%);width:min(28vw,170px);height:min(44vw,280px);background:linear-gradient(180deg,rgba(95,168,107,.5),rgba(95,168,107,.85));border:3px solid #EFE3CC;border-radius:8px 8px 40px 40px/8px 8px 30px 30px;box-shadow:0 20px 50px rgba(60,40,20,.2);z-index:0;overflow:hidden}
+  .soda .scoop{position:absolute;left:50%;top:-12px;width:54px;height:54px;border-radius:50%;background:#F4EFE2;transform:translateX(-50%);box-shadow:0 4px 8px rgba(0,0,0,.1)}
+  .soda .cherry{position:absolute;left:54%;top:-4px;width:14px;height:14px;border-radius:50%;background:#C0392B}
+  .soda b{position:absolute;bottom:10%;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.8);animation:fizz var(--d) linear infinite}
+  .hero .wrap{position:relative;z-index:3}
+  .kick{display:inline-block;font-family:'Shippori Mincho',serif;font-size:.84rem;letter-spacing:.2em;color:var(--cream);background:var(--enji);padding:5px 14px;border-radius:3px}
+  h1{font-family:'Shippori Mincho',serif;font-weight:800;font-size:clamp(2.6rem,8.5vw,5.2rem);line-height:1.2;letter-spacing:.04em;margin:18px 0 0}
+  h1 em{font-style:normal;color:var(--enji)}
+  h1 .g{color:var(--soda)}
+  .hero p{color:var(--sub);max-width:30ch;margin:22px 0 32px;font-size:1.05rem}
+  .hero-cta{display:flex;gap:13px;flex-wrap:wrap}
+  .anim{animation:heroRise 1s cubic-bezier(.16,1,.3,1) both}
+  @keyframes heroRise{from{transform:translateY(26px)}to{transform:none}}
+  section{padding:clamp(64px,10vw,116px) 0}
+  .ey{font-family:'Shippori Mincho',serif;font-size:.78rem;letter-spacing:.2em;color:var(--enji)}
+  h2{font-family:'Shippori Mincho',serif;font-weight:700;font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.3;margin:10px 0 0;letter-spacing:.03em}
+  .lead{color:var(--sub);max-width:54ch;margin-top:14px}
+  .menu-list{display:grid;grid-template-columns:1fr;gap:0;margin-top:44px;border:2px solid var(--brown);border-radius:6px;overflow:hidden}
+  .mrow{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:20px 22px;border-bottom:1px dashed var(--line);background:var(--surface)}
+  .mrow:last-child{border-bottom:none}
+  .mrow .nm{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.2rem}
+  .mrow .nm small{display:block;font-family:'Zen Maru Gothic';font-weight:400;font-size:.82rem;color:var(--sub);margin-top:3px}
+  .mrow .pr{font-family:'Shippori Mincho',serif;font-size:1.1rem;color:var(--enji);align-self:center;white-space:nowrap}
+  .about{background:var(--brown);color:#F2E4CE}
+  .about .ey{color:#E6B86F}.about h2{color:#fff}.about .lead{color:#E0CBA8}
+  .agrid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:42px}
+  .ac{border:1px solid rgba(242,228,206,.25);border-radius:6px;padding:24px;background:rgba(255,255,255,.05)}
+  .ac .no{font-family:'Shippori Mincho',serif;font-weight:800;font-size:1.8rem;color:#E6B86F}
+  .ac h3{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.2rem;margin:4px 0 8px;color:#fff}
+  .ac p{color:#E0CBA8;font-size:.9rem}
+  .shop{background:var(--surface);border-block:2px solid var(--line)}
+  .irow{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .irow span:first-child{font-family:'Shippori Mincho',serif;color:var(--sub);font-size:.84rem}
+  .cta{text-align:center}
+  .cta .box{background:var(--enji);border-radius:8px;padding:clamp(40px,7vw,68px) 26px;color:var(--cream)}
+  .cta .ey{color:#F0C9A0}.cta p{color:#F0D2C2;margin:14px auto 26px;max-width:38ch}
+  .cta .btn{background:var(--cream);color:var(--enji)}
+  footer{padding:50px 0 38px;border-top:2px solid var(--line)}
+  .ft{display:flex;flex-direction:column;gap:18px;justify-content:space-between}
+  .fl{display:flex;gap:20px;flex-wrap:wrap;font-size:.88rem;color:var(--sub)}
+  .copy{margin-top:34px;font-family:'Shippori Mincho',serif;font-size:.8rem;color:var(--sub);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  @keyframes fizz{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-220px);opacity:0}}
+  @media(min-width:680px){.agrid{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:760px){.shop .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.ft{flex-direction:row;align-items:flex-start}}
+  @media(min-width:860px){.nav-links{display:flex}.menu-btn,.drawer{display:none}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important}.reveal{opacity:1;transform:none}.soda b{display:none}}
+</style>
+</helmet>
+
+<div>
+  <nav class="nav {{ navClass }}">
+    <a href="#top" class="brand"><span class="mk">灯</span><span class="tx">純喫茶 ともしび<small>TOMOSHIBI</small></span></a>
+    <div class="nav-links">
+      <a href="#menu">お品書き</a><a href="#about">店のこと</a><a href="#shop">店舗</a>
+    </div>
+    <button type="button" class="menu-btn {{ menuClass }}" aria-label="メニュー" onClick="{{ toggleMenu }}"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="drawer {{ drawerClass }}"><a href="#menu" onClick="{{ closeMenu }}">お品書き</a><a href="#about" onClick="{{ closeMenu }}">店のこと</a><a href="#shop" onClick="{{ closeMenu }}">店舗</a></div>
+
+  <header class="hero" id="top">
+    <div class="soda" aria-hidden="true"><div class="scoop"></div><div class="cherry"></div><b style="left:30%;--d:4s"></b><b style="left:54%;--d:5s;animation-delay:-1.5s"></b><b style="left:44%;--d:4.5s;animation-delay:-2.8s"></b><b style="left:66%;--d:5.4s;animation-delay:-3.6s"></b></div>
+    <div class="wrap">
+      <div class="kick mc anim" style="animation-delay:.05s">神保町・創業昭和四十六年</div>
+      <h1 class="mc anim" style="animation-delay:.18s">時間が、<br><em>ゆっくり</em>流れる<span class="g">喫茶店</span>。</h1>
+      <p class="anim" style="animation-delay:.34s">ネルドリップの珈琲と、クリームソーダ。変わらない味と、すり減ったビロードの椅子で、どうぞごゆっくり。</p>
+      <div class="hero-cta anim" style="animation-delay:.5s">
+        <a href="#menu" class="btn">お品書き <span>→</span></a>
+        <a href="#about" class="btn line">店のこと</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="reveal"><div class="ey">お品書き</div><h2 class="mc">むかしのまま、の味。</h2><p class="lead">珈琲は一杯ずつネルで。軽食はナポリタンとホットサンドが看板です。価格は税込です。</p></div>
+      <div class="menu-list">
+        <div class="mrow reveal"><div class="nm mc">ブレンド珈琲<small>ネルドリップ・深煎り、おかわり半額</small></div><div class="pr mc">¥520</div></div>
+        <div class="mrow reveal"><div class="nm mc">クリームソーダ<small>メロン色の炭酸に、バニラを一掬い</small></div><div class="pr mc">¥620</div></div>
+        <div class="mrow reveal"><div class="nm mc">昔ながらのナポリタン<small>鉄板で、粉チーズとタバスコを添えて</small></div><div class="pr mc">¥880</div></div>
+        <div class="mrow reveal"><div class="nm mc">厚切りハムのホットサンド<small>サラダ・ポテト付き</small></div><div class="pr mc">¥780</div></div>
+        <div class="mrow reveal"><div class="nm mc">自家製プリン・ア・ラ・モード<small>固めのプリンに季節の果物</small></div><div class="pr mc">¥680</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap">
+      <div class="reveal"><div class="ey">店のこと</div><h2 class="mc">半世紀、灯し続ける。</h2><p class="lead">先代から受け継いだ豆の配合と、磨き込んだサイフォン。建て替えの波の中で、変わらない一杯を守っています。</p></div>
+      <div class="agrid">
+        <div class="ac reveal"><div class="no mc">壱</div><h3 class="mc">ネルドリップ</h3><p>布のフィルターで一杯ずつ。まろやかで角のない、昔ながらの深煎りを。</p></div>
+        <div class="ac reveal"><div class="no mc">弐</div><h3 class="mc">変わらぬ内装</h3><p>ビロードの椅子、琥珀色の照明、レジ横の振り子時計。昭和のまま、手入れして。</p></div>
+        <div class="ac reveal"><div class="no mc">参</div><h3 class="mc">居心地の良さ</h3><p>長居、読書、商談、待ち合わせ。それぞれの時間に、そっと寄り添う席を。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop" class="shop">
+    <div class="wrap">
+      <div class="reveal"><div class="ey">店舗案内</div><h2 class="mc">神保町、古書店街の角。</h2>
+        <div style="margin-top:22px">
+          <div class="irow"><span>所在地</span><span>千代田区神田神保町1-XX</span></div>
+          <div class="irow"><span>営業時間</span><span>9:00–20:00（モーニング 9:00–11:00）</span></div>
+          <div class="irow"><span>定休日</span><span>日曜・祝日</span></div>
+          <div class="irow"><span>席</span><span>カウンター・ボックス席（全42席・喫煙室あり）</span></div>
+        </div>
+      </div>
+      <div class="reveal" style="background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:30px">
+        <div class="ey">店主より</div>
+        <p class="mc" style="font-size:1.26rem;line-height:1.8;margin:12px 0 12px">「珈琲一杯で、<br>何時間でもどうぞ。」</p>
+        <p style="color:var(--sub);font-size:.92rem">二代目　灯石 みどり（とぼし みどり）／ 先代の味を受け継ぎ、暖簾を守って三十年。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap reveal"><div class="box">
+      <div class="ey">Morning</div>
+      <h2 class="mc">朝は、トーストと<br>ゆで卵を添えて。</h2>
+      <p>モーニングは珈琲代だけで、厚切りトースト・ゆで卵・ミニサラダが付きます。</p>
+      <a href="#" class="btn">アクセスを見る →</a>
+    </div></div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="ft">
+        <div><div class="brand"><span class="mk">灯</span><span class="tx mc">純喫茶 ともしび</span></div><p style="color:var(--sub);font-size:.86rem;margin-top:10px;max-width:30ch">神保町の純喫茶。ネルドリップ珈琲とクリームソーダ、昭和のままの居心地を。</p></div>
+        <nav class="fl"><a href="#menu">お品書き</a><a href="#about">店のこと</a><a href="#shop">店舗</a></nav>
+      </div>
+      <div class="copy"><span>© 2026 純喫茶 ともしび</span><span>神保町 ・ 純喫茶</span></div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { scrolled:false, menu:false };
+  componentDidMount(){ this._sc=()=>{ const s=(window.scrollY||0)>40; if(s!==this.state.scrolled) this.setState({scrolled:s}); }; window.addEventListener('scroll',this._sc,{passive:true}); }
+  componentWillUnmount(){ window.removeEventListener('scroll',this._sc); }
+  toggleMenu=()=>this.setState(s=>({menu:!s.menu}));
+  closeMenu=()=>this.setState({menu:false});
+  renderVals(){ return { navClass:this.state.scrolled?'solid':'', menuClass:this.state.menu?'x':'', drawerClass:this.state.menu?'open':'', toggleMenu:this.toggleMenu, closeMenu:this.closeMenu }; }
+}
+</script>
+</body>
+</html>

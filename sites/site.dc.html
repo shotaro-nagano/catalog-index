@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style data-omelette-injected>html,body{background:transparent}</style><script data-omelette-injected>(()=>{var j=[];var x=false;var S=30000;var f=3000;document.addEventListener("DOMContentLoaded",()=>{const H=window.Babel;const G="om-src-id";if(H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[G])){H.registerPlugin(G,({types:Y})=>({visitor:{JSXOpeningElement(U,Q){const J=U.node;if(J.name&&J.name.type==="JSXMemberExpression")return;for(let V=0;V<J.attributes.length;V++){const L=J.attributes[V];if(L.type==="JSXAttribute"&&L.name&&L.name.name==="data-om-id")return}const W=Q.file&&Q.file.opts&&Q.file.opts.filename||"?";const Z=J.loc&&J.loc.start;const z=`jsx:${W}:${J.start??0}:${Z?Z.line:0}:${Z?Z.column+1:0}`;J.attributes.push(Y.jsxAttribute(Y.jsxIdentifier("data-om-id"),Y.stringLiteral(z)))}}}))}const k="om-text-extract";let A=false;if(x&&H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[k])){const Y=window.React;if(Y&&Y.useSyncExternalStore&&Y.createElement){A=true;const U={};const Q=new Set;let J=0;window.__omTextO=U;window.__omTextSet=(z)=>{for(const V in z){const L=z[V];if(L==null)delete U[V];else U[V]=L}J++;Q.forEach((V)=>V())};const W=(z)=>{Q.add(z);return()=>Q.delete(z)};const Z=()=>J;window.__OmT=function z(V){Y.useSyncExternalStore(W,Z,Z);return Y.createElement("span",{"data-om-text":V.i,className:"__om-t"},V.i in U?U[V.i]:V.children)};H.registerPlugin(k,({types:z})=>{const V={style:1,script:1,noscript:1,textarea:1,title:1,option:1,text:1,tspan:1,textPath:1};const L={placeholder:1,alt:1,title:1,label:1,"aria-label":1,"aria-description":1,"aria-placeholder":1};const _=($,C)=>z.logicalExpression("??",z.memberExpression(z.logicalExpression("||",z.memberExpression(z.identifier("window"),z.identifier("__omTextO")),z.objectExpression([])),z.stringLiteral($),true),C);const E=($)=>$.file&&$.file.opts&&$.file.opts.filename||"?";const B=($)=>$.file&&$.file.code||"";const b=($,C)=>{const X=(F)=>F&&F.start!=null&&F.end!=null&&(F.type==="StringLiteral"||F.type==="TemplateLiteral"&&F.expressions.length===0)?[F.start,F.end]:null;const N=X(C);if(N)return N;if(C&&C.type==="Identifier"){const F=$.scope.getBinding(C.name);if(F&&F.constant&&F.path.node.type==="VariableDeclarator"){return X(F.path.node.init)}}return null};const M=($,C,X)=>{const N=$.node;let F=false;const w=(K,q)=>{F=true;return z.jsxElement(z.jsxOpeningElement(z.jsxIdentifier("__OmT"),[z.jsxAttribute(z.jsxIdentifier("i"),z.stringLiteral(K))],false),z.jsxClosingElement(z.jsxIdentifier("__OmT")),[q],false)};const D=N.children.map((K)=>{if(K.type==="JSXText"){if(K.start==null||K.end==null)return K;const q=X.slice(K.start,K.end);const R=q.length-q.trimStart().length;const m=q.length-q.trimEnd().length;if(R+m>=q.length)return K;return w(`txt:${C}:${K.start+R}:${K.end-m}`,K)}if(K.type==="JSXExpressionContainer"){const q=b($,K.expression);if(q)return w(`str:${C}:${q[0]}:${q[1]}`,K)}return K});if(F)N.children=D};return{visitor:{JSXOpeningElement($,C){const X=$.node;const N=E(C);const F={};for(let w=0;w<X.attributes.length;w++){const D=X.attributes[w];if(D.type!=="JSXAttribute"||!D.name)continue;const K=D.name.name;if(!L[K])continue;if(!D.value||D.value.type!=="StringLiteral")continue;if(D.value.start==null||D.value.end==null)continue;const q=`txt:${N}:${D.value.start}:${D.value.end}`;F[K]=q;D.value=z.jsxExpressionContainer(_(q,z.stringLiteral(D.value.value)))}if(Object.keys(F).length){X.attributes.push(z.jsxAttribute(z.jsxIdentifier("data-om-text-attrs"),z.stringLiteral(JSON.stringify(F))))}},JSXElement($,C){const X=$.node.openingElement;const N=X&&X.name&&X.name.name;if(N==="__OmT")return;if(typeof N==="string"&&V[N])return;M($,E(C),B(C))},JSXFragment($,C){M($,E(C),B(C))}}}})}}const u=A?["transform-react-jsx-source",G,k]:["transform-react-jsx-source",G];document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((Y,U)=>{const Q=Y.getAttribute("data-plugins")||"";const J=u.filter((W)=>Q.indexOf(W)<0);if(J.length){Y.setAttribute("data-plugins",Q?`${Q},${J.join(",")}`:J.join(","))}if(!Y.hasAttribute("data-filename")){Y.setAttribute("data-filename",Y.getAttribute("src")||`inline-${U}`)}})});var y=window.parent;if(y&&y!==window){const H=(Q,J)=>{try{y.postMessage({__omelette_log:true,type:Q,data:J},"*")}catch{}};["log","warn","error"].forEach((Q)=>{const J=console[Q];console[Q]=(...W)=>{const Z=W.map((z)=>{try{return typeof z==="object"?JSON.stringify(z):String(z)}catch{try{return String(z)}catch{return"[unstringifiable]"}}}).join(" ");H(Q,Z);J.apply(console,W)}});window.addEventListener("error",(Q)=>{const J=Q.target;if(J&&J!==window&&J.tagName){const W=J.src||J.href||"";H("resource_error",`${J.tagName} failed to load: ${W}`)}else{H("error",`${Q.message||"Unknown error"} at ${Q.filename||"?"}:${Q.lineno||0}:${Q.colno||0}`)}},true);window.addEventListener("unhandledrejection",(Q)=>{const J=Q.reason;const W=J instanceof Error?`${J.message} ${J.stack}`:String(J);H("error",`Unhandled rejection: ${W}`)});const G=()=>{try{y.postMessage({type:"omelette:height",height:document.documentElement.scrollHeight},"*")}catch{}};if(document.readyState==="complete")G();else window.addEventListener("load",G);if(window.ResizeObserver)new ResizeObserver(G).observe(document.documentElement);const k={};let A=0;window.claude={complete(Q){return new Promise((J,W)=>{if(!j.length){W(new Error("claude.complete: no parent origin"));return}const Z=`c${++A}`;const z=()=>setTimeout(()=>{delete k[Z];W(new Error(`claude.complete: no data for ${S/1000}s`))},S);const V=z();k[Z]={resolve:J,reject:W,text:"",t:V,arm:z};try{for(const L of j){y.postMessage({__om_api:true,id:Z,body:Q},L)}}catch(L){clearTimeout(V);delete k[Z];W(L)}})}};const u={};let Y=0;window.omelette={writeFile:(Q,J)=>new Promise((W,Z)=>{if(!j.length){W();return}const z=`f${++Y}`;const V=setTimeout(()=>{delete u[z];W()},f);u[z]={resolve:W,reject:Z,t:V};try{for(const L of j){y.postMessage({__om_file:true,id:z,op:"write",path:Q,content:J},L)}}catch{clearTimeout(V);delete u[z];W()}})};const U=(Q)=>{try{return JSON.stringify(Q)}catch{return JSON.stringify(String(Q))}};window.addEventListener("message",(Q)=>{if(j.indexOf(Q.origin)<0)return;if(Q.source!==y)return;const J=Q.data;if(!J)return;if(J.type==="omelette-preview-refresh"){if(typeof J.token!=="string"||!/^[0-9a-f.-]+(\.(rc|pr-[0-9]+))?(\.[0-9]+\.[0-9a-f]{16})?$/.test(J.token))return;const z=Math.max(1,Math.floor((J.expiresAt||0)-Date.now()/1000));document.cookie="__Host-omelette-preview="+J.token+"; Path=/; Secure; SameSite=None; Partitioned; Max-Age="+z;return}if(J.__om_file_r){const z=u[J.id];if(!z)return;clearTimeout(z.t);delete u[J.id];if(J.ok)z.resolve();else z.reject(new Error(J.error||"write failed"));return}if(J.__om_api_r){const z=k[J.id];if(!z)return;if(J.error!=null){clearTimeout(z.t);delete k[J.id];z.reject(new Error(J.error));return}if(J.chunk!=null){clearTimeout(z.t);z.t=z.arm();z.text+=J.chunk;return}if(J.done){clearTimeout(z.t);delete k[J.id];z.resolve(J.text!=null?J.text:z.text);return}return}if(!J.__om_eval)return;const W=J;const Z=(z)=>{Q.source.postMessage({...z,__om_eval_r:1,id:W.id},Q.origin)};try{const z=(0,eval)(W.code);if(z&&typeof z.then==="function"){z.then((V)=>Z({ok:1,v:U(V)}),(V)=>Z({ok:0,e:String(V)}))}else{Z({ok:1,v:U(z)})}}catch(z){Z({ok:0,e:String(z)})}})}})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{background:var(--bg,#111);color:var(--ink,#eee);font-family:var(--fbody,'Zen Kaku Gothic New',sans-serif);line-height:1.8;font-size:16px;overflow-x:hidden;opacity:0;transition:opacity .5s ease;}
+  body.ready{opacity:1;}
+  img{max-width:100%;display:block;}a{color:inherit;text-decoration:none;}
+  .head{font-family:var(--fhead,'Zen Kaku Gothic New',sans-serif);}
+  .mono{font-family:'Space Mono',monospace;}
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 24px;}
+  .acc{color:var(--acc);}
+  .rv{animation:rvU both;animation-timeline:view();animation-range:entry 3% cover 32%;}
+  .rv-l{animation-name:rvL;}.rv-r{animation-name:rvR;}.rv-s{animation-name:rvS;}
+  @keyframes rvU{from{opacity:0;transform:translateY(36px);}to{opacity:1;transform:none;}}
+  @keyframes rvL{from{opacity:0;transform:translateX(-46px);}to{opacity:1;transform:none;}}
+  @keyframes rvR{from{opacity:0;transform:translateX(46px);}to{opacity:1;transform:none;}}
+  @keyframes rvS{from{opacity:0;transform:scale(.92);}to{opacity:1;transform:none;}}
+  .anim{animation:heroRise 1.1s cubic-bezier(.16,1,.3,1) both;}
+  @keyframes heroRise{from{transform:translateY(28px);}to{transform:none;}}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:17px 24px;transition:background .4s,padding .4s,box-shadow .4s,color .4s;}
+  .nav.solid{background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(12px);padding:12px 24px;box-shadow:0 1px 0 var(--line);}
+  .brand{font-family:var(--fhead);font-weight:700;font-size:1.18rem;letter-spacing:.01em;display:flex;align-items:center;gap:10px;}
+  .brand .dot{width:12px;height:12px;border-radius:var(--brad,50%);background:var(--acc);}
+  .nav-links{display:none;}
+  .menu-btn{display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;color:inherit;}
+  .menu-btn span{width:24px;height:2px;background:currentColor;transition:.3s;}
+  .menu-btn.x span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .menu-btn.x span:nth-child(2){opacity:0;}
+  .menu-btn.x span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  .drawer{position:fixed;inset:0;z-index:49;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;pointer-events:none;transition:opacity .4s;}
+  .drawer.open{opacity:1;pointer-events:auto;}
+  .drawer a{font-family:var(--fhead);font-weight:600;font-size:1.5rem;}
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 0 60px;overflow:hidden;background:var(--hero);color:var(--heroink);}
+  .hero::after{content:"";position:absolute;inset:0;background:var(--heroveil);pointer-events:none;}
+  .blob{position:absolute;border-radius:50%;filter:blur(20px);opacity:.5;animation:float 9s ease-in-out infinite;pointer-events:none;}
+  .hero .wrap{position:relative;z-index:3;}
+  .kicker{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--acc);}
+  .hero h1{font-family:var(--fhead);font-weight:var(--hw,700);font-size:clamp(2.7rem,8.5vw,5.6rem);line-height:1.05;letter-spacing:-.01em;margin:20px 0 0;text-wrap:balance;}
+  .hero h1 em{font-style:var(--emstyle,italic);color:var(--acc);}
+  .hero .sub{max-width:40ch;margin:22px 0 32px;font-size:clamp(1rem,2.3vw,1.16rem);opacity:.92;}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:var(--accink,#fff);padding:15px 28px;border-radius:var(--btnrad,4px);font-family:var(--fbody);font-weight:700;font-size:.94rem;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s,filter .2s;box-shadow:0 12px 28px color-mix(in srgb,var(--acc) 32%,transparent);}
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.06);}
+  .btn.line{background:transparent;color:currentColor;border:1px solid currentColor;box-shadow:none;}
+  .btn.line:hover{background:currentColor;color:var(--bg);}
+  .hero-cta{display:flex;gap:13px;flex-wrap:wrap;}
+  .marq{overflow:hidden;border-block:1px solid var(--line);background:var(--surface);white-space:nowrap;padding:14px 0;}
+  .marq .track{display:inline-block;animation:marq 22s linear infinite;}
+  .marq span{font-family:var(--fhead);font-weight:600;font-size:1.1rem;margin:0 28px;opacity:.5;}
+  .marq span.acc{opacity:1;}
+  section{padding:clamp(64px,10vw,124px) 0;}
+  .lbl{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);}
+  h2{font-family:var(--fhead);font-weight:var(--hw,700);font-size:clamp(1.9rem,5.5vw,3.3rem);line-height:1.14;letter-spacing:-.01em;margin:14px 0 0;text-wrap:balance;}
+  h2 em{font-style:var(--emstyle,italic);color:var(--acc);}
+  .lead{color:var(--sub);max-width:58ch;margin-top:18px;}
+  .statement{font-family:var(--fhead);font-weight:var(--hw,600);font-size:clamp(1.5rem,4.4vw,2.6rem);line-height:1.5;letter-spacing:-.01em;max-width:24ch;}
+  .feat{display:grid;grid-template-columns:1fr;gap:18px;margin-top:50px;}
+  .fcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--crad,14px);padding:28px;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s;}
+  .fcard:hover{transform:translateY(-7px);box-shadow:0 24px 50px rgba(0,0,0,.1);}
+  .fcard .fn{font-family:var(--fhead);font-weight:700;font-size:1.7rem;color:var(--acc);}
+  .fcard h3{font-size:1.22rem;margin:10px 0 9px;font-weight:700;}
+  .fcard p{color:var(--sub);font-size:.94rem;}
+  .show{background:var(--surface);border-block:1px solid var(--line);}
+  .slist{margin-top:46px;}
+  .srow{display:flex;align-items:baseline;gap:16px;padding:22px 4px;border-bottom:1px solid var(--line);transition:padding .3s;}
+  .srow:hover{padding-left:14px;}
+  .srow .sn{font-family:var(--fhead);font-weight:700;font-size:1.24rem;white-space:nowrap;}
+  .srow .sd{color:var(--sub);font-size:.86rem;flex:1;min-width:0;}
+  .srow .sp{font-family:var(--fhead);font-weight:600;font-size:1.08rem;white-space:nowrap;color:var(--acc);}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 22px;margin-top:40px;}
+  .stat .v{font-family:var(--fhead);font-weight:800;font-size:clamp(2.2rem,6vw,3.6rem);line-height:1;letter-spacing:-.02em;}
+  .stat .v em{font-style:normal;color:var(--acc);}
+  .stat .k{color:var(--sub);font-size:.86rem;margin-top:8px;}
+  .cta{text-align:center;}
+  .cta .box{background:var(--acc);color:var(--accink,#fff);border-radius:var(--crad,20px);padding:clamp(44px,8vw,80px) 28px;}
+  .cta h2{color:inherit;}.cta h2 em{color:inherit;text-decoration:underline;text-underline-offset:6px;}
+  .cta p{opacity:.9;margin:14px auto 28px;max-width:46ch;}
+  footer{padding:54px 0 40px;border-top:1px solid var(--line);}
+  .foot-top{display:flex;flex-direction:column;gap:18px;justify-content:space-between;}
+  .foot-links{display:flex;gap:22px;flex-wrap:wrap;font-size:.88rem;color:var(--sub);}
+  .foot-bot{margin-top:36px;font-family:'Space Mono',monospace;font-size:.72rem;color:var(--sub);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-26px);}}
+  @keyframes marq{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  @media(min-width:680px){.stats{grid-template-columns:repeat(4,1fr);}}
+  @media(min-width:760px){.feat{grid-template-columns:repeat(3,1fr);}.foot-top{flex-direction:row;align-items:flex-start;}.phil{grid-template-columns:1fr 1fr;gap:60px;}}
+  @media(min-width:880px){.nav-links{display:flex;gap:28px;align-items:center;}.nav-links a{font-size:.88rem;}.menu-btn,.drawer{display:none;}}
+  .phil{display:grid;grid-template-columns:1fr;gap:36px;align-items:start;}
+  .hero.center{text-align:center;}
+  .hero.center .wrap{display:flex;flex-direction:column;align-items:center;}
+  .hero.center .sub{margin-left:auto;margin-right:auto;}
+  .hero.center .hero-cta{justify-content:center;}
+  .hero.center h1{max-width:18ch;}
+  .show.grid .slist{display:grid;grid-template-columns:1fr;gap:14px;}
+  .show.grid .srow{border:1px solid var(--line);border-radius:var(--crad,12px);padding:24px;}
+  .show.grid .srow:hover{padding-left:24px;transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,0,0,.08);}
+  @media(min-width:680px){.show.grid .slist{grid-template-columns:repeat(2,1fr);}}
+</style>
+</helmet>
+
+<div ref="{{ setRoot }}">
+  <nav class="nav {{ navClass }}">
+    <a href="#top" class="brand head"><span class="dot"></span>{{ brand }}</a>
+    <div class="nav-links">
+      <sc-for list="{{ nav }}" as="x" hint-placeholder-count="4"><a href="#{{ x.id }}">{{ x.label }}</a></sc-for>
+      <a href="#contact" class="acc" style="font-weight:700;">{{ ctaShort }}</a>
+    </div>
+    <button type="button" class="menu-btn {{ menuClass }}" aria-label="メニュー" onClick="{{ toggleMenu }}"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="drawer {{ drawerClass }}">
+    <sc-for list="{{ nav }}" as="x" hint-placeholder-count="4"><a href="#{{ x.id }}" onClick="{{ closeMenu }}">{{ x.label }}</a></sc-for>
+  </div>
+
+  <header class="hero {{ heroClass }}" id="top">
+    <div class="blob" style="width:340px;height:340px;background:var(--acc);top:-60px;right:-40px;"></div>
+    <div class="blob" style="width:240px;height:240px;background:var(--acc);bottom:-40px;left:10%;animation-delay:-3s;opacity:.3;"></div>
+    <div class="wrap">
+      <div class="kicker anim" style="animation-delay:.05s;">{{ kicker }}</div>
+      <h1 class="head anim" style="animation-delay:.18s;">{{ heroA }}<em>{{ heroB }}</em></h1>
+      <div class="sub anim" style="animation-delay:.34s;">{{ sub }}</div>
+      <div class="hero-cta anim" style="animation-delay:.5s;">
+        <a href="#contact" class="btn">{{ ctaShort }} <span>→</span></a>
+        <a href="#show" class="btn line">{{ showLabel }}</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="marq"><div class="track"><sc-for list="{{ marquee }}" as="m" hint-placeholder-count="8"><span class="{{ m.cls }}">{{ m.t }}</span></sc-for></div></div>
+
+  <section id="about">
+    <div class="wrap phil">
+      <div class="rv rv-l"><div class="lbl">{{ aboutLbl }}</div><p class="statement head" style="margin-top:16px;">{{ statement }}</p></div>
+      <div class="rv rv-r"><p class="lead">{{ about1 }}</p><p class="lead">{{ about2 }}</p></div>
+    </div>
+  </section>
+
+  <section id="feature">
+    <div class="wrap rv"><div class="lbl">{{ featLbl }}</div><h2 class="head">{{ featTitle }}</h2></div>
+    <div class="wrap"><div class="feat">
+      <sc-for list="{{ features }}" as="f" hint-placeholder-count="3">
+        <div class="fcard rv rv-s"><div class="fn head">{{ f.n }}</div><h3>{{ f.h }}</h3><p>{{ f.p }}</p></div>
+      </sc-for>
+    </div></div>
+  </section>
+
+  <section id="show" class="show {{ showClass }}">
+    <div class="wrap rv"><div class="lbl">{{ showLbl }}</div><h2 class="head">{{ showTitle }}</h2><p class="lead">{{ showLead }}</p></div>
+    <div class="wrap"><div class="slist">
+      <sc-for list="{{ showItems }}" as="s" hint-placeholder-count="5">
+        <div class="srow rv rv-l"><span class="sn head">{{ s.n }}</span><span class="sd">{{ s.d }}</span><span class="sp head">{{ s.p }}</span></div>
+      </sc-for>
+    </div></div>
+  </section>
+
+  <section id="stats">
+    <div class="wrap rv"><div class="lbl">{{ statLbl }}</div></div>
+    <div class="wrap"><div class="stats">
+      <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+        <div class="stat rv rv-s"><div class="v head">{{ s.v }}</div><div class="k">{{ s.k }}</div></div>
+      </sc-for>
+    </div></div>
+  </section>
+
+  <section id="contact" class="cta">
+    <div class="wrap rv"><div class="box">
+      <h2 class="head">{{ ctaA }}<em>{{ ctaB }}</em></h2>
+      <p>{{ ctaLead }}</p>
+      <a href="#" class="btn" style="background:var(--bg);color:var(--ink);">{{ ctaShort }} →</a>
+    </div></div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-top">
+        <div><div class="brand head"><span class="dot"></span>{{ brand }}</div><p style="color:var(--sub);font-size:.86rem;margin-top:12px;max-width:30ch;">{{ tagline }}</p></div>
+        <div class="foot-links"><sc-for list="{{ nav }}" as="x" hint-placeholder-count="4"><a href="#{{ x.id }}">{{ x.label }}</a></sc-for></div>
+      </div>
+      <div class="foot-bot"><span>© 2026 {{ brand }}</span><span>{{ footNote }}</span></div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { scrolled:false, menu:false };
+  P(){ try{ return new URLSearchParams(window.location.search); }catch(e){ return new URLSearchParams(''); } }
+  THEME = {
+    cafe:   { bg:'#F4EDE2',surface:'#FBF7EF',ink:'#2A1B12',sub:'#7B6A5B',line:'#E4D9C8',fh:"'Fraunces',serif",ff:"'Zen Kaku Gothic New',sans-serif",href:'family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500',hw:600,em:'italic',dark:true,heroBg:'linear-gradient(160deg,#3A2418,#160D08)' },
+    craft:  { bg:'#0F1317',surface:'#171D23',ink:'#E7EDF1',sub:'#8B99A3',line:'#28323A',fh:"'Space Grotesk',sans-serif",ff:"'Zen Kaku Gothic New',sans-serif",href:'family=Space+Grotesk:wght@500;700',hw:700,em:'normal',dark:true,heroBg:'linear-gradient(160deg,#1A2026,#0A0D10)',brad:'2px',crad:'8px',btnrad:'2px' },
+    salon:  { bg:'#F2E7E0',surface:'#FBF4EF',ink:'#2E2522',sub:'#8A7B73',line:'#E5D7CE',fh:"'Playfair Display',serif",ff:"'Zen Kaku Gothic New',sans-serif",href:'family=Playfair+Display:ital,wght@0,600;1,500',hw:600,em:'italic',dark:false,heroBg:'radial-gradient(80% 70% at 70% 20%,#E8CDC2,transparent 70%),linear-gradient(160deg,#F4E9E2,#E6CEC4)',btnrad:'999px' },
+    tech:   { bg:'#F6F8FD',surface:'#FFFFFF',ink:'#101A33',sub:'#5C677B',line:'#E7ECF5',fh:"'Plus Jakarta Sans',sans-serif",ff:"'Zen Kaku Gothic New',sans-serif",href:'family=Plus+Jakarta+Sans:wght@600;700;800',hw:800,em:'normal',dark:false,heroBg:'radial-gradient(60% 60% at 72% 24%,color-mix(in srgb,var(--acc) 40%,transparent),transparent 70%),radial-gradient(50% 50% at 22% 80%,rgba(139,92,246,.3),transparent 70%),linear-gradient(160deg,#F6F8FD,#E9EFFF)',crad:'16px',btnrad:'11px' },
+    arch:   { bg:'#F0F0EC',surface:'#FFFFFF',ink:'#141413',sub:'#70706B',line:'#DCDCD6',fh:"'Archivo',sans-serif",ff:"'Zen Kaku Gothic New',sans-serif",href:'family=Archivo:wght@600;700;800;900',hw:800,em:'normal',dark:true,heroBg:'repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 1px,transparent 1px 18px),linear-gradient(160deg,#22221F,#121210)',brad:'2px',crad:'2px',btnrad:'2px' },
+    clinic: { bg:'#F1FAFB',surface:'#FFFFFF',ink:'#123A40',sub:'#5A7A80',line:'#DCEEF1',fh:"'Zen Maru Gothic',sans-serif",ff:"'Zen Kaku Gothic New',sans-serif",href:'family=Zen+Maru+Gothic:wght@500;700',hw:700,em:'normal',dark:false,heroBg:'radial-gradient(80% 70% at 30% 18%,color-mix(in srgb,var(--acc) 32%,transparent),transparent 70%),linear-gradient(160deg,#EFFAFB,#DDF0F3)',crad:'18px',btnrad:'999px' },
+    estate: { bg:'#F3EEE4',surface:'#FBF7EF',ink:'#2A241B',sub:'#7C7160',line:'#E3DAC9',fh:"'Cormorant Garamond',serif",ff:"'Zen Kaku Gothic New',sans-serif",href:'family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500',hw:600,em:'italic',dark:true,heroBg:'linear-gradient(180deg,rgba(20,16,10,.2),rgba(20,16,10,.7)),linear-gradient(160deg,#3A3024,#16110B)',btnrad:'2px' },
+    fashion:{ bg:'#FFFFFF',surface:'#F6F6F4',ink:'#121212',sub:'#777',line:'#EAEAE6',fh:"'Bodoni Moda',serif",ff:"'Zen Kaku Gothic New',sans-serif",href:'family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500',hw:700,em:'italic',dark:true,heroBg:'linear-gradient(160deg,#1A1A1A,#070707)',brad:'0',crad:'0',btnrad:'0' },
+    travel: { bg:'#F2FAFF',surface:'#FFFFFF',ink:'#0E3A52',sub:'#5A8290',line:'#D6EBF5',fh:"'Outfit',sans-serif",ff:"'Zen Kaku Gothic New',sans-serif",href:'family=Outfit:wght@500;700;800',hw:800,em:'normal',dark:true,heroBg:'radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--acc) 60%,transparent),transparent 60%),linear-gradient(180deg,transparent 50%,rgba(0,0,0,.35)),linear-gradient(160deg,#1E6E9E,#0E3E5E)',crad:'18px',btnrad:'999px' },
+    art:    { bg:'#EDEDE9',surface:'#FFFFFF',ink:'#141414',sub:'#6E6E6A',line:'#DCDCD6',fh:"'Syne',sans-serif",ff:"'Zen Kaku Gothic New',sans-serif",href:'family=Syne:wght@600;700;800',hw:800,em:'normal',dark:true,heroBg:'conic-gradient(from 210deg at 70% 30%,color-mix(in srgb,var(--acc) 80%,transparent),transparent 45%),linear-gradient(150deg,#1A1A1A,#0C0C0C)',crad:'2px',btnrad:'2px' },
+  };
+  C = {
+    cafe:{ nav:[['about','物語'],['feature','こだわり'],['show','お品書き'],['stats','店舗']], kicker:'Specialty Coffee', heroA:'一杯のために、', heroB:'豆と向き合う。', sub:'生産者の個性を、一点の焙煎で引き出す。香りが立つ一瞬を、毎日の食卓へ。', ctaShort:'ご来店・通販', showLabel:'お品書きへ',
+      aboutLbl:'About', statement:'毎朝、火と対話する。', about1:'素材と向き合い、その日の温度と湿度に合わせて焙煎曲線を描きます。', about2:'扱うのは生産地まで足を運んで選んだ豆だけ。少量ずつ、丁寧に。',
+      featLbl:'Craft', featTitle:'こだわり', features:[['01','素材','契約農家から届く旬の生豆を、一粒ずつ手選別。'],['02','焙煎','深すぎず浅すぎない、素材の輪郭が立つ一点。'],['03','鮮度','焼きたてを48時間寝かせ、いちばん華やぐ時に。']],
+      showLbl:'Menu', showTitle:'お品書き', showLead:'季節で入れ替わるシングルオリジンと定番ブレンド。',
+      showItems:[['本日の一杯','エチオピア／浅煎り','¥600'],['カフェラテ','エスプレッソ＋ミルク','¥580'],['ドリップバッグ','5袋セット','¥1,200'],['焙煎豆 200g','お好みの煎り具合で','¥1,480'],['季節のケーキ','日替わり','¥620']],
+      statLbl:'Shop', stats:[['2017','創業'],['9','取扱産地'],['12kg','一回の焙煎'],['4.8','口コミ評価']],
+      ctaA:'焼きたての一杯を、', ctaB:'あなたの台所へ。', ctaLead:'オンラインストアでは定期便も承っています。', footNote:'Instagram · Online Store' },
+    craft:{ nav:[['about','理念'],['feature','技術'],['show','事業'],['stats','実績']], kicker:'Precision Manufacturing', heroA:'図面の一本の線に、', heroB:'応える。', sub:'熟練の手仕事と最新設備で、最先端の部品を。試作1個から量産まで。', ctaShort:'お問い合わせ', showLabel:'事業内容へ',
+      aboutLbl:'Philosophy', statement:'測れないものは、つくらない。', about1:'材料調達から加工・検査まで社内一貫体制で、安定した品質を供給します。', about2:'難易度の高い案件ほど、私たちの技術が活きます。',
+      featLbl:'Technology', featTitle:'技術力', features:[['01','精密加工','難削材を安定した寸法精度で削り出します。'],['02','工程集約','複数工程を一度の段取りで、誤差を最小化。'],['03','全数検査','三次元測定で、図面公差の内側を保証。']],
+      showLbl:'Service', showTitle:'事業内容', showLead:'設計のご相談から量産まで、ワンストップで対応します。',
+      showItems:[['精密切削加工','ステンレス・チタン・難削材','受注生産'],['試作開発','1個から短納期で','都度見積'],['量産対応','月産数万個まで','要相談'],['表面処理','研磨・コーティング','一貫対応'],['品質保証','トレーサビリティ完備','標準装備']],
+      statLbl:'Record', stats:[['±0.001','最小公差mm'],['32','工作機械'],['99.7%','直行率'],['57年','創業実績']],
+      ctaA:'その図面、', ctaB:'カタチにします。', ctaLead:'2D/3Dデータをお送りください。工法と見積をご提案します。', footNote:'ISO 9001 Certified' },
+    salon:{ nav:[['about','コンセプト'],['feature','こだわり'],['show','メニュー'],['stats','サロン']], kicker:'Hair & Beauty', heroA:'素の美しさを、', heroB:'引き出す。', sub:'流行を追うのではなく、骨格と髪質に寄り添って。毎朝の再現性まで。', ctaShort:'ご予約', showLabel:'メニューへ',
+      aboutLbl:'Concept', statement:'足すより、削る。', about1:'完全予約制・マンツーマンで、カウンセリングに時間をかけます。', about2:'1日5名さままで、ゆっくりとした時間の中で。',
+      featLbl:'Craft', featTitle:'こだわり', features:[['01','似合わせ','骨格とライフスタイルから設計する髪型。'],['02','透明感','頭皮にやさしい薬剤で叶える色。'],['03','再現性','自宅でも決まる、扱いやすい仕上がり。']],
+      showLbl:'Menu', showTitle:'メニュー', showLead:'すべて税込・シャンプー&ブロー込みです。',
+      showItems:[['カット','カウンセリング込み','¥6,600'],['カラー','透明感カラー','¥8,800〜'],['トリートメント','5ステップ集中ケア','¥5,500'],['パーマ','柔らかな質感に','¥9,900〜'],['ヘッドスパ','アロマで30分','¥4,400']],
+      statLbl:'Salon', stats:[['完全','予約制'],['1日5名','限定'],['3名','スタイリスト'],['徒歩7分','中目黒駅']],
+      ctaA:'いつもを、', ctaB:'少しだけ軽く。', ctaLead:'オンライン・お電話・各SNSのDMからご予約いただけます。', footNote:'Instagram · LINE' },
+    tech:{ nav:[['about','課題'],['feature','機能'],['show','料金'],['stats','実績']], kicker:'Cloud Platform', heroA:'迷わない運用を、', heroB:'すべてのチームへ。', sub:'構築・監視・コスト最適化をひとつの画面で。本来の開発に集中できる基盤。', ctaShort:'無料で始める', showLabel:'料金を見る',
+      aboutLbl:'Problem', statement:'点在するツールを、統合する。', about1:'設定・監視・最適化の往復をなくし、運用の認知負荷を下げます。', about2:'役割ごとにカスタマイズできるダッシュボードで、必要な指標だけを。',
+      featLbl:'Features', featTitle:'機能', features:[['01','リアルタイム監視','メトリクス・ログ・トレースを一画面に。'],['02','自動スケーリング','負荷を予測し、必要な分だけ増減。'],['03','コスト最適化','無駄を自動提案。平均23%削減。']],
+      showLbl:'Pricing', showTitle:'料金プラン', showLead:'いつでも変更・解約可能。年額で2ヶ月分お得に。',
+      showItems:[['Starter','個人・検証向け','¥0'],['Pro','成長中のチーム','¥4,800/月'],['Business','複数チーム運用','¥18,000/月'],['Enterprise','統制・SSO対応','応相談'],['Add-on','専用サポート','要相談']],
+      statLbl:'Traction', stats:[['1,200+','導入企業'],['99.99%','稼働率'],['23%','コスト削減'],['SOC2','準拠']],
+      ctaA:'“わからない”を、', ctaB:'今日終わらせる。', ctaLead:'クレジットカード不要。14日間すべての機能をお試しいただけます。', footNote:'Docs · Status · SOC2' },
+    arch:{ nav:[['about','理念'],['feature','設計'],['show','実績'],['stats','沿革']], kicker:'Residential Architecture', heroA:'暮らしを、', heroB:'器にする。', sub:'光と影、素材の質感。住む人の時間に寄り添う住宅を設計します。', ctaShort:'相談する', showLabel:'実績を見る',
+      aboutLbl:'Philosophy', statement:'敷地の声を、聞く。', about1:'風の抜ける方向、朝日の角度。条件を手がかりに読み替えます。', about2:'流行ではなく、20年後の暮らしまで想像して設計します。',
+      featLbl:'Design', featTitle:'設計の流れ', features:[['01','ヒアリング','暮らしの希望と敷地条件を丁寧に。'],['02','基本設計','模型と図面で空間を共有します。'],['03','監理','現場に通い、図面通りの品質を担保。']],
+      showLbl:'Works', showTitle:'実績', showLead:'住宅・別荘・リノベーションを手がけています。',
+      showItems:[['House in Setagaya','木造2階／東京','2023'],['Villa Karuizawa','別荘／長野','2022'],['Slit House','狭小住宅／東京','2021'],['Renovation Kamakura','古民家再生／神奈川','2020'],['Atelier & Residence','併用住宅／東京','2019']],
+      statLbl:'Practice', stats:[['120+','竣工住宅'],['16','受賞歴'],['2009','設立'],['98%','紹介率']],
+      ctaA:'家を、', ctaB:'一緒に考えませんか。', ctaLead:'土地探しの段階からのご相談も歓迎します。初回ヒアリングは無料です。', footNote:'Instagram · Houzz' },
+    clinic:{ nav:[['about','診療方針'],['feature','特長'],['show','診療科目'],['stats','医院案内']], kicker:'Family Clinic', heroA:'地域に寄り添う、', heroB:'やさしい医療。', sub:'予防から治療まで。通いやすく、相談しやすいかかりつけ医を目指します。', ctaShort:'WEB予約', showLabel:'診療科目へ',
+      aboutLbl:'Policy', statement:'こころと体に、向き合う。', about1:'お一人おひとりの背景を伺い、納得いただける説明を心がけます。', about2:'必要に応じて専門医療機関とも連携します。',
+      featLbl:'Features', featTitle:'当院の特長', features:[['01','待たせない','WEB予約と時間帯予約で、待ち時間を短く。'],['02','わかりやすい','検査結果は画像とともに丁寧にご説明。'],['03','通いやすい','駅近・バリアフリー・キッズスペース完備。']],
+      showLbl:'Departments', showTitle:'診療科目', showLead:'幅広い症状に対応します。お気軽にご相談ください。',
+      showItems:[['内科','風邪・生活習慣病','一般診療'],['小児科','乳幼児健診・予防接種','要予約'],['アレルギー科','花粉症・皮膚症状','一般診療'],['健康診断','各種健診・人間ドック','要予約'],['予防接種','インフル・各種ワクチン','要予約']],
+      statLbl:'Clinic', stats:[['9:00','受付開始'],['年中','無休診療'],['WEB','予約対応'],['駅5分','好アクセス']],
+      ctaA:'気になる不調は、', ctaB:'早めにご相談を。', ctaLead:'WEB予約なら24時間受付。当日順番待ちもご利用いただけます。', footNote:'WEB予約 · アクセス' },
+    estate:{ nav:[['about','コンセプト'],['feature','魅力'],['show','客室'],['stats','施設案内']], kicker:'Hotel & Residence', heroA:'非日常の静けさを、', heroB:'あなたに。', sub:'街に暮らすように滞在する。洗練された空間で、特別な時間をお過ごしください。', ctaShort:'ご予約', showLabel:'客室を見る',
+      aboutLbl:'Concept', statement:'暮らすように、泊まる。', about1:'土地の記憶を織り込んだ空間で、静かな時間をご用意します。', about2:'一室ごとに異なる設えで、滞在そのものを体験に。',
+      featLbl:'Experience', featTitle:'滞在の魅力', features:[['01','設え','一室ごとに異なる、上質なインテリア。'],['02','食','地の食材を生かしたダイニング。'],['03','静寂','日常を離れる、ゆるやかな時間。']],
+      showLbl:'Rooms', showTitle:'客室', showLead:'すべての客室から、移ろう景色をお楽しみいただけます。',
+      showItems:[['スタンダード','40㎡／2名','¥28,000〜'],['デラックス','55㎡／2名','¥42,000〜'],['スイート','80㎡／4名','¥68,000〜'],['テラス付','専用テラス','¥54,000〜'],['離れ','一棟貸し','¥120,000〜']],
+      statLbl:'Facility', stats:[['24','客室数'],['15:00','チェックイン'],['天然','温泉'],['全室','禁煙']],
+      ctaA:'特別な一夜を、', ctaB:'ご予約ください。', ctaLead:'公式サイトからのご予約が最もお得です。ベストレート保証。', footNote:'Reservation · Access' },
+    fashion:{ nav:[['about','哲学'],['feature','素材'],['show','コレクション'],['stats','ブランド']], kicker:'Apparel & Atelier', heroA:'日常を、', heroB:'仕立てる。', sub:'流行ではなく普遍を。上質な素材と職人の縫製で、時を超える一着を。', ctaShort:'オンライン', showLabel:'コレクションへ',
+      aboutLbl:'Philosophy', statement:'引き算の、美学。', about1:'装飾を削ぎ、素材とシルエットの美しさだけを残します。', about2:'長く着られることが、いちばんのサステナビリティ。',
+      featLbl:'Material', featTitle:'素材へのこだわり', features:[['01','生地','世界の産地から選ぶ、上質なファブリック。'],['02','縫製','熟練の職人による、丁寧な手仕事。'],['03','普遍','流行に左右されない、定番のかたち。']],
+      showLbl:'Collection', showTitle:'コレクション', showLead:'2026 Spring / Summer。受注生産も承ります。',
+      showItems:[['テーラードジャケット','ウール100%','¥58,000'],['シャツ','オーガニックコットン','¥18,000'],['スラックス','ストレッチギャバ','¥24,000'],['コート','カシミヤ混','¥98,000'],['ニット','エクストラファインメリノ','¥28,000']],
+      statLbl:'Brand', stats:[['2014','設立'],['Made in','Japan'],['受注','生産対応'],['3','直営店']],
+      ctaA:'あなたの定番を、', ctaB:'見つけてください。', ctaLead:'オンラインストア、または直営店でご覧いただけます。', footNote:'Online Store · Stores' },
+    travel:{ nav:[['about','私たち'],['feature','特長'],['show','ツアー'],['stats','実績']], kicker:'Travel & Tours', heroA:'まだ見ぬ景色へ、', heroB:'出かけよう。', sub:'地域と出会い、心に残る旅を。あなただけの旅程を、一緒にデザインします。', ctaShort:'相談する', showLabel:'ツアーを見る',
+      aboutLbl:'About', statement:'旅を、デザインする。', about1:'定番から秘境まで。現地の暮らしに触れる体験を大切にします。', about2:'少人数制で、ガイドがきめ細やかにサポートします。',
+      featLbl:'Why Us', featTitle:'私たちの特長', features:[['01','体験','観光地巡りでは出会えない、地域の時間。'],['02','少人数','最大8名の、ゆとりある旅。'],['03','安心','現地日本語サポートと充実の保険。']],
+      showLbl:'Tours', showTitle:'人気のツアー', showLead:'季節ごとのおすすめ。オーダーメイドも承ります。',
+      showItems:[['北欧オーロラ','5泊7日','¥398,000'],['モロッコ周遊','7泊9日','¥328,000'],['ベトナム縦断','5泊6日','¥168,000'],['アイスランド','6泊8日','¥428,000'],['国内・離島','2泊3日','¥68,000']],
+      statLbl:'Record', stats:[['40+','渡航先'],['98%','満足度'],['最大8名','少人数制'],['24h','現地サポート']],
+      ctaA:'次の旅の話を、', ctaB:'聞かせてください。', ctaLead:'ご希望を伺い、あなただけの旅程をご提案します。相談無料。', footNote:'Instagram · Tours' },
+    art:{ nav:[['about','about'],['feature','視点'],['show','展示'],['stats','info']], kicker:'Contemporary Art', heroA:'見ることを、', heroB:'更新する。', sub:'同時代の作家とともに。空間と作品が呼応する、実験の場としてのギャラリー。', ctaShort:'来場予約', showLabel:'展示を見る',
+      aboutLbl:'About', statement:'余白を、編集する。', about1:'作品と空間、そして鑑賞者の時間。その関係を問い直します。', about2:'国内外の作家を紹介し、新しい表現の場をひらきます。',
+      featLbl:'Perspective', featTitle:'私たちの視点', features:[['01','同時代','いま生まれつつある表現に焦点を。'],['02','空間','作品が最も生きる、余白の設計。'],['03','対話','作家・鑑賞者・批評をつなぐ場。']],
+      showLbl:'Exhibitions', showTitle:'展示スケジュール', showLead:'入場無料。一部の企画展は予約制です。',
+      showItems:[['沈黙の風景','個展／絵画','〜3.30'],['物質と記憶','グループ展','4.10–5.20'],['光の彫刻','インスタレーション','6.1–7.15'],['新人選抜','公募展','7.25–8.30'],['アーカイブ展','コレクション','常設']],
+      statLbl:'Info', stats:[['無料','入場'],['11–19','開廊時間'],['月曜','休廊'],['2011','設立']],
+      ctaA:'いまの表現を、', ctaB:'体験しに来て。', ctaLead:'最新の展示情報はニュースレターでお届けします。', footNote:'Instagram · Newsletter' },
+  };
+  F = {
+    fraunces:["'Fraunces',serif",'family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500'],
+    shippori:["'Shippori Mincho',serif",'family=Shippori+Mincho:wght@600;700'],
+    zenold:["'Zen Old Mincho',serif",'family=Zen+Old+Mincho:wght@700;900'],
+    grotesk:["'Space Grotesk',sans-serif",'family=Space+Grotesk:wght@500;700'],
+    archivo:["'Archivo',sans-serif",'family=Archivo:wght@600;800;900'],
+    chakra:["'Chakra Petch',sans-serif",'family=Chakra+Petch:wght@600;700'],
+    playfair:["'Playfair Display',serif",'family=Playfair+Display:ital,wght@0,600;1,500'],
+    cormorant:["'Cormorant Garamond',serif",'family=Cormorant+Garamond:ital,wght@0,600;1,500'],
+    jakarta:["'Plus Jakarta Sans',sans-serif",'family=Plus+Jakarta+Sans:wght@600;800'],
+    sora:["'Sora',sans-serif",'family=Sora:wght@600;800'],
+    anton:["'Anton',sans-serif",'family=Anton'],
+    oswald:["'Oswald',sans-serif",'family=Oswald:wght@500;700'],
+    maru:["'Zen Maru Gothic',sans-serif",'family=Zen+Maru+Gothic:wght@500;700'],
+    mplus:["'M PLUS Rounded 1c',sans-serif",'family=M+PLUS+Rounded+1c:wght@500;800'],
+    outfit:["'Outfit',sans-serif",'family=Outfit:wght@500;800'],
+    italiana:["'Italiana',serif",'family=Italiana'],
+    bodoni:["'Bodoni Moda',serif",'family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500'],
+    quicksand:["'Quicksand',sans-serif",'family=Quicksand:wght@600;700'],
+    syne:["'Syne',sans-serif",'family=Syne:wght@600;800'],
+  };
+  FONTS = { cafe:['fraunces','shippori','zenold'], craft:['grotesk','archivo','chakra'], salon:['playfair','cormorant','shippori'], tech:['jakarta','grotesk','sora'], arch:['archivo','anton','oswald'], clinic:['maru','mplus','outfit'], estate:['cormorant','playfair','shippori'], fashion:['bodoni','italiana','playfair'], travel:['outfit','sora','quicksand'], art:['syne','archivo','grotesk'] };
+  ALT = {
+    cafe:{bg:'#1B130D',surface:'#241A12',ink:'#F0E5D8',sub:'#A8957F',line:'#33271C',dark:true,heroBg:'linear-gradient(160deg,#2A1B12,#120A06)'},
+    craft:{bg:'#EEF1F3',surface:'#FFFFFF',ink:'#161B20',sub:'#5A6873',line:'#DCE3E8',dark:false,heroBg:'linear-gradient(135deg,color-mix(in srgb,var(--acc) 20%,transparent),transparent 55%),linear-gradient(160deg,#E8EEF1,#D2DCE2)'},
+    salon:{bg:'#231C1A',surface:'#2C2422',ink:'#F2E7E0',sub:'#B8A39A',line:'#3A2F2C',dark:true,heroBg:'radial-gradient(80% 70% at 70% 20%,#5A3A38,transparent 70%),linear-gradient(160deg,#2A211F,#150E0D)'},
+    tech:{bg:'#0B1020',surface:'#141B2E',ink:'#EAF0FF',sub:'#8A97B5',line:'#222C44',dark:true,heroBg:'radial-gradient(60% 60% at 72% 24%,color-mix(in srgb,var(--acc) 50%,transparent),transparent 70%),radial-gradient(50% 50% at 22% 80%,rgba(139,92,246,.35),transparent 70%),linear-gradient(160deg,#0E1428,#070A16)'},
+    arch:{bg:'#FAFAF7',surface:'#FFFFFF',ink:'#141413',sub:'#76766F',line:'#E6E6DF',dark:false,heroBg:'repeating-linear-gradient(135deg,rgba(0,0,0,.05) 0 1px,transparent 1px 18px),linear-gradient(160deg,#F5F5F0,#E2E2DA)'},
+    clinic:{bg:'#0F2A30',surface:'#16363D',ink:'#EAFAFB',sub:'#8FB8BE',line:'#244A52',dark:true,heroBg:'radial-gradient(80% 70% at 30% 18%,color-mix(in srgb,var(--acc) 45%,transparent),transparent 70%),linear-gradient(160deg,#10353C,#0A2227)'},
+    estate:{bg:'#16130F',surface:'#1F1A14',ink:'#EFE7D8',sub:'#A89B85',line:'#2E2820',dark:true,heroBg:'linear-gradient(180deg,rgba(20,16,10,.2),rgba(20,16,10,.7)),linear-gradient(160deg,#3A3024,#16110B)'},
+    fashion:{bg:'#121212',surface:'#1B1B1B',ink:'#F2F2F0',sub:'#9A9A96',line:'#2A2A2A',dark:true,heroBg:'linear-gradient(135deg,color-mix(in srgb,var(--acc) 26%,transparent),transparent 60%),linear-gradient(160deg,#1A1A1A,#070707)'},
+    travel:{bg:'#08222F',surface:'#0F3242',ink:'#EAF7FF',sub:'#8FB8CC',line:'#1C4456',dark:true,heroBg:'radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--acc) 55%,transparent),transparent 60%),linear-gradient(180deg,transparent 50%,rgba(0,0,0,.4)),linear-gradient(160deg,#0E4A6E,#072A3E)'},
+    art:{bg:'#161616',surface:'#202020',ink:'#F0F0EC',sub:'#9A9A96',line:'#2C2C2C',dark:true,heroBg:'conic-gradient(from 210deg at 70% 30%,color-mix(in srgb,var(--acc) 80%,transparent),transparent 45%),linear-gradient(150deg,#1A1A1A,#0C0C0C)'},
+  };
+  componentDidMount(){
+    const p=this.P();
+    const g=p.get('gn')||'tech';
+    this.g=g; this.t=this.THEME[g]||this.THEME.tech; this.c=this.C[g]||this.C.tech;
+    this.brand=p.get('bn')||'Brand'; this.tagline=p.get('bt')||''; this.accent=p.get('ac')||'#3B6BFF';
+    const t=this.t, r=document.documentElement;
+    const sd=parseInt(p.get('sd')||'0',10)||0;
+    const fk=(this.FONTS[g]||['jakarta']); const fpick=this.F[fk[sd%fk.length]]||this.F.jakarta;
+    const useAlt=(Math.floor(sd/7)%2===1) && this.ALT[g];
+    const pal=useAlt?this.ALT[g]:t;
+    this.heroAlign=(Math.floor(sd/3)%2===1)?'center':'';
+    this.showGrid=(Math.floor(sd/5)%2===1);
+    const set=(k,v)=>r.style.setProperty(k,v);
+    set('--bg',pal.bg);set('--surface',pal.surface);set('--ink',pal.ink);set('--sub',pal.sub);set('--line',pal.line);set('--acc',this.accent);
+    set('--fhead',fpick[0]);set('--fbody',t.ff);set('--hw',t.hw);set('--emstyle',t.em);
+    set('--hero',pal.heroBg||t.heroBg);set('--heroink',pal.dark?'#F6F1EA':pal.ink);set('--heroveil',pal.dark?'linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.42))':'none');
+    set('--accink',this.isLight(this.accent)?'#16110b':'#ffffff');
+    if(t.brad)set('--brad',t.brad); if(t.crad)set('--crad',t.crad); if(t.btnrad)set('--btnrad',t.btnrad);
+    // font
+    const l=document.createElement('link'); l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?'+fpick[1]+'&display=swap'; document.head.appendChild(l);
+    try{ document.title=this.brand; }catch(e){}
+    document.body.classList.add('ready');
+    this._sc=()=>{ const s=(window.scrollY||0)>40; if(s!==this.state.scrolled) this.setState({scrolled:s}); };
+    window.addEventListener('scroll',this._sc,{passive:true});
+    this.forceUpdate();
+  }
+  componentWillUnmount(){ window.removeEventListener('scroll',this._sc); }
+  isLight(hex){ hex=String(hex).replace('#',''); if(hex.length===3)hex=hex.split('').map(c=>c+c).join(''); const n=parseInt(hex,16); const r=(n>>16)&255,g=(n>>8)&255,b=n&255; return (0.299*r+0.587*g+0.114*b)>165; }
+  setRoot=(el)=>{ this.rootEl=el; };
+  toggleMenu=()=>this.setState(s=>({menu:!s.menu}));
+  closeMenu=()=>this.setState({menu:false});
+  renderVals(){
+    const c=this.c||this.C.tech;
+    const nav=(c.nav||[]).map(([id,label])=>({id,label}));
+    const marqArr=[c.kicker, this.tagline||c.showTitle, this.brand, c.statement, c.kicker, this.tagline||c.showTitle, this.brand, c.statement];
+    const marquee=marqArr.map((t,i)=>({t,cls:i%2?'acc':''}));
+    return {
+      setRoot:this.setRoot, heroClass:this.heroAlign||'', showClass:this.showGrid?'grid':'',
+      brand:this.brand||'Brand', tagline:this.tagline||(c.kicker), navClass:this.state.scrolled?'solid':'',
+      menuClass:this.state.menu?'x':'', drawerClass:this.state.menu?'open':'', toggleMenu:this.toggleMenu, closeMenu:this.closeMenu,
+      nav, kicker:`${c.kicker} · ${this.brand||''}`, heroA:c.heroA, heroB:c.heroB, sub:this.tagline?`${this.tagline}。${c.sub}`:c.sub,
+      ctaShort:c.ctaShort, showLabel:c.showLabel, marquee,
+      aboutLbl:c.aboutLbl, statement:c.statement, about1:c.about1, about2:c.about2,
+      featLbl:c.featLbl, featTitle:c.featTitle, features:(c.features||[]).map(([n,h,p])=>({n,h,p})),
+      showLbl:c.showLbl, showTitle:c.showTitle, showLead:c.showLead, showItems:(c.showItems||[]).map(([n,d,p])=>({n,d,p})),
+      statLbl:c.statLbl, stats:(c.stats||[]).map(([v,k])=>({v,k})),
+      ctaA:c.ctaA, ctaB:c.ctaB, ctaLead:c.ctaLead, footNote:c.footNote,
+    };
+  }
+}
+</script>
+</body>
+</html>
