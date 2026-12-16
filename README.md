@@ -1,37 +1,40 @@
 # Catalog Index
 
-業種別のサンプルサイトを「めくって体験する」カタログ。Claude Design プロジェクト
-`Catalog Index`（`e0ca6a61-d2ba-4452-b844-5b2920c4e5dc`）から取り込んだ静的サイトです。
+業種も色もちがうサイトを、色見本帖のようにめくって選ぶカタログです。
+ビルド不要の静的サイトで、`main` に push すると Vercel（https://catalog-index.vercel.app）へ反映されます。
 
-`Catalog Index.dc.html` が入口で、Vue 風 (`{{ }}`) のリアクティブテンプレートを内蔵した
-**自己完結型の HTML**（外部依存は Google Fonts のみ）。各業種の実例サイト（`sites/` 配下、54点）を
-iframe プレビューで読み込みながら、カタログのように閲覧できます。
+## サイトを差し替える・追加する
+
+1. `js/sites.js` を編集する。1行が1サイトです。
+   - 制作したサイトは `works` に足す。役目を終えた参考サイトは `references` から消す
+   - `color` は札の持ち手の色。そのサイトを象徴する色を1つ選ぶ
+   - 埋め込みを禁止しているサイトは `"embed": false` を付ける（別タブで開く）
+2. 札の絵を撮る。`thumbs.webp` の並びはデータの順番と対応しているので、**消した・並べ替えただけのときも必ず実行する**。
+
+```bash
+cd tools
+npm install              # 初回だけ
+node shots.mjs           # 画像がまだないサイトを撮る
+node shots.mjs gym       # 撮り直すときは id を指定する
+```
+
+## 手元で見る
+
+```bash
+python3 -m http.server 8080   # http://localhost:8080/
+```
 
 ## 構成
 
 | パス | 内容 |
 | --- | --- |
-| `Catalog Index.dc.html` | 入口。カタログ本体（索引・プレビュー・ページめくり） |
-| `index.html` | `Catalog Index.dc.html` へのリダイレクト |
-| `support.js` | カタログのランタイム補助スクリプト |
-| `sites/` | 業種別の実例サイト（`*.dc.html`、54点） |
-| `showcase/` | ショーケース表示（`index.html` ＋ `sites/` ＋ `thumbs/`） |
-| `design_handoff_site_catalog/` | デザインハンドオフ用の資料・画像 |
-| `images/`, `uploads/` | 画像アセット |
-| `scraps/` | 制作過程のスクラップ |
-
-## ローカルでの表示
-
-`Catalog Index.dc.html` は iframe で兄弟ファイルを読み込むため、`file://` ではなく
-**HTTP 配信**で開く必要があります。
-
-```bash
-# このディレクトリで
-python -m http.server 8080
-# ブラウザで http://localhost:8080/ を開く（Catalog Index にリダイレクト）
-```
-
-## 由来
-
-Claude Design からエクスポートした `.dc.html` 群をそのまま取り込んでいます。
-`.dc.html` は単体でブラウザ描画できる自己完結型フォーマットです。
+| `index.html` / `css/` / `js/main.js` | ページ本体。文字、一覧、サイト表示 |
+| `js/deck.js` | 見本帖の 3D（three.js） |
+| `js/sites.js` | 掲載サイトのデータと分類 |
+| `js/order.js` | 見本帖に並べる順番 |
+| `js/loader.js` | 読み込み画面 |
+| `assets/` | 札の絵（`shots/`）と、その縮小版をまとめた `thumbs.webp` |
+| `sites/` / `images/` | 参考サイトの実体 |
+| `tools/` | 札の絵を撮る道具（公開対象外） |
+| `showcase/` | 以前のショーケース（カタログからはリンクしていない） |
+| `design_handoff_site_catalog/` | 旧デザインの資料 |

@@ -12,3 +12,4 @@ Desktop.ini
 # Build/temp artifacts
 catalog-index-design.zip
 *.crdownload
+node_modules/
