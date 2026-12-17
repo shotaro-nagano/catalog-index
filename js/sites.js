@@ -38,8 +38,11 @@ export const works = [
   {"id": "nishikawa", "title": "西川龍馬 OFFICIAL FAN CLUB", "industry": "スポーツ", "cat": "culture", "note": "プロ野球選手のファンクラブ入会LP", "url": "https://baseball-nishikawa.vercel.app/", "color": "#83CCC9", "work": true}
 ];
 
+// 参考サイトを載せるかどうか。変えたら tools で node shots.mjs を実行する
+const SHOW_REFERENCES = false;
+
 // 参考サイト。制作したサイトができたら、ここから順に差し替えていく
-export const references = [
+const samples = [
   {"id": "cafe01", "title": "Aoyama Coffee Roasters", "industry": "飲食", "cat": "food", "note": "スペシャルティ珈琲焙煎所", "url": "sites/Aoyama%20Coffee%20Roasters.dc.html", "color": "#3E5A3C"},
   {"id": "cafe02", "title": "Kanda Soba House", "industry": "飲食", "cat": "food", "note": "手打ち蕎麦の名店", "url": "sites/Kanda%20Soba%20House.dc.html", "color": "#7A4A2A"},
   {"id": "cafe03", "title": "旬彩 海凪", "industry": "飲食", "cat": "food", "note": "季節の地魚割烹", "url": "sites/Uminagi.dc.html", "color": "#21456E"},
@@ -241,3 +244,5 @@ export const references = [
   {"id": "art19", "title": "Tsubasa Gallery", "industry": "アート", "cat": "culture", "note": "空間と作品", "url": "sites/site.dc.html?gn=art&bn=Tsubasa%20Gallery&bt=%E7%A9%BA%E9%96%93%E3%81%A8%E4%BD%9C%E5%93%81&ac=%23C0A030&sd=55253", "color": "#C0A030"},
   {"id": "art20", "title": "Kotori Gallery", "industry": "アート", "cat": "culture", "note": "余白を編集する", "url": "sites/site.dc.html?gn=art&bn=Kotori%20Gallery&bt=%E4%BD%99%E7%99%BD%E3%82%92%E7%B7%A8%E9%9B%86%E3%81%99%E3%82%8B&ac=%237A30A0&sd=34824", "color": "#7A30A0"}
 ];
+
+export const references = SHOW_REFERENCES ? samples : [];
