@@ -1,7 +1,7 @@
 # Kaname（要）
 
 ホームページとLPを、色見本帖のようにめくって選ぶカタログです。「要」は扇を1点で留める金具のこと。
-ビルド不要の静的サイトで、`main` に push すると Vercel（https://catalog-index.vercel.app）へ反映されます。
+ビルド不要の静的サイトで、`main` に push すると Vercel（https://kaname-sites.vercel.app）へ反映されます。
 
 ## サイトを差し替える・追加する
 

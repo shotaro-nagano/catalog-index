@@ -19,10 +19,12 @@ export const categories = [
 
 // 最初に見せるサイト。先頭が開いたときに手前へ来る札で、残りはその右に続く。
 // 先頭を変えたら、css/style.css の .loader の背景色もそのサイトの color に合わせる
-export const pinned = ['wa', 'nishikawa'];
+export const pinned = ['nishikawa'];
 
 // 制作したサイト
 export const works = [
+  // 掲載の準備中。載せるときは次の行の // を外し、pinned の先頭に 'wa' を足して、node shots.mjs を実行する
+  // {"id": "wa", "title": "株式会社WA", "industry": "アパレル", "cat": "fashion", "note": "アパレル企業のコーポレートサイト", "url": "https://wa-co-ltd.jp/", "color": "#0A0A0A", "work": true},
   {"id": "kensetsu", "title": "建設会社の採用LP", "industry": "建設", "cat": "living", "note": "未経験から始める人に向けた採用ページ（デモ）", "url": "https://cw-13634197.vercel.app/", "color": "#F2B61C", "work": true},
   {"id": "gym", "title": "パーソナルジムのHP", "industry": "フィットネス", "cat": "beauty", "note": "運動ゼロから始める人のためのジム（デモ）", "url": "https://cw-13652233.vercel.app/", "color": "#D2423A", "work": true},
   {"id": "vtuber", "title": "VTuber事務所のコーポレートサイト", "industry": "エンタメ", "cat": "culture", "note": "配信画面のような勢いで見せる事務所サイト（デモ）", "url": "https://cw-13666972.vercel.app/", "color": "#F0307F", "work": true},
@@ -38,7 +40,6 @@ export const works = [
 
 // 参考サイト。制作したサイトができたら、ここから順に差し替えていく
 export const references = [
-  {"id": "wa", "title": "株式会社WA", "industry": "アパレル", "cat": "fashion", "note": "アパレル企業のコーポレートサイト", "url": "https://wa-co-ltd.jp/", "color": "#0A0A0A"},
   {"id": "cafe01", "title": "Aoyama Coffee Roasters", "industry": "飲食", "cat": "food", "note": "スペシャルティ珈琲焙煎所", "url": "sites/Aoyama%20Coffee%20Roasters.dc.html", "color": "#3E5A3C"},
   {"id": "cafe02", "title": "Kanda Soba House", "industry": "飲食", "cat": "food", "note": "手打ち蕎麦の名店", "url": "sites/Kanda%20Soba%20House.dc.html", "color": "#7A4A2A"},
   {"id": "cafe03", "title": "旬彩 海凪", "industry": "飲食", "cat": "food", "note": "季節の地魚割烹", "url": "sites/Uminagi.dc.html", "color": "#21456E"},

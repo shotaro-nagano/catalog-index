@@ -112,7 +112,7 @@ h2 { font-size: clamp(28px, 3.2vw, 58px); font-weight: 600; font-stretch: 112%; 
 .shot { position: fixed; z-index: 21; background: top / cover; pointer-events: none; }
 
 /* ---------- 読み込み ---------- */
-.loader { z-index: 40; background: #0a0a0a; } /* 最初の1色（手前に来る札の色）。JS が描き始めるまでの間もこの色で埋める */
+.loader { z-index: 40; background: #83ccc9; } /* 最初の1色（手前に来る札の色）。JS が描き始めるまでの間もこの色で埋める */
 .loader.is-drawn { background: none; }
 .noscript { position: fixed; left: var(--pad); bottom: var(--pad); }
 
