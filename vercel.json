@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    { "source": "/:old(Catalog.*)", "destination": "https://kaname-sites.vercel.app/", "permanent": false },
+    { "source": "/:path*", "has": [{ "type": "host", "value": "catalog-index.vercel.app" }], "destination": "https://kaname-sites.vercel.app/:path*", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/vendor/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=604800" }] }
+  ]
+}

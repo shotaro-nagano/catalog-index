@@ -1,0 +1,3 @@
+{ "name": "catalog-tools", "private": true, "type": "module",
+  "scripts": { "shots": "node shots.mjs" },
+  "dependencies": { "playwright-core": "^1.50.0", "sharp": "^0.33.5" } }

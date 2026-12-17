@@ -1,21 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Catalog Index</title>
-  <meta http-equiv="refresh" content="0; url=./Catalog%20Index.dc.html">
-  <link rel="canonical" href="./Catalog%20Index.dc.html">
-  <style>
-    html,body{height:100%;margin:0;background:#111;color:#eee;
-      font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
-      display:flex;align-items:center;justify-content:center}
-    a{color:#eee}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaname｜めくって選ぶ、ホームページとLPの見本帖</title>
+<meta name="description" content="Kaname（要）は、ホームページとLPを色見本帖のようにめくって選べるカタログです。">
+<meta name="theme-color" content="#D4D6D6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kaname｜ホームページとLPの見本帖">
+<meta property="og:description" content="ホームページとLPを、めくって選ぶ。">
+<meta property="og:url" content="https://kaname-sites.vercel.app/">
+<meta property="og:image" content="https://kaname-sites.vercel.app/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;600&family=Mona+Sans:wdth,wght@75..125,400..700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="modulepreload" href="js/main.js">
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="preload" as="image" href="assets/thumbs.webp">
 </head>
-<body>
-  <p>カタログを開いています… 自動で移動しない場合は
-     <a href="./Catalog%20Index.dc.html">こちら</a>。</p>
-  <script>location.replace("./Catalog%20Index.dc.html");</script>
+<body class="is-intro">
+
+<canvas id="deck" tabindex="0" role="img" aria-label="サイトの見本帖。左右の矢印キーでめくり、Enter キーで開きます"></canvas>
+
+<header class="bar">
+  <button class="mark" id="home" type="button">Kaname</button>
+  <nav class="filter" id="filter" aria-label="分類で絞り込む"></nav>
+  <div class="tabs" role="group" aria-label="表示の切り替え">
+    <button type="button" data-view="deck" aria-pressed="true">見本帖</button>
+    <button type="button" data-view="list" aria-pressed="false">一覧</button>
+  </div>
+</header>
+
+<main>
+  <div class="copy">
+    <div id="hero">
+      <h1><span class="line is-below"><span>Kaname</span></span></h1>
+      <p class="lead"><span class="line is-below"><span>ホームページとLPを、めくって選ぶ。</span></span></p>
+    </div>
+    <div id="info" aria-live="polite" hidden></div>
+  </div>
+  <section class="list" id="list" aria-label="サイト一覧" inert></section>
+</main>
+
+<img class="peek" id="peek" alt="" hidden>
+<div class="shot" id="shot" aria-hidden="true" hidden></div>
+
+<section class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" hidden>
+  <div class="viewer-bar">
+    <button type="button" id="back">もどる</button>
+    <strong id="viewer-title"></strong>
+    <div class="tabs">
+      <span class="sizes" role="group" aria-label="表示幅">
+        <button type="button" data-size="pc" aria-pressed="true">PC</button>
+        <button type="button" data-size="sp" aria-pressed="false">スマホ</button>
+      </span>
+      <a id="external" target="_blank" rel="noopener">別タブで開く</a>
+    </div>
+  </div>
+  <div class="frame"></div>
+</section>
+
+<canvas class="loader" id="loader" role="progressbar" aria-label="読み込み中" aria-valuemin="0" aria-valuemax="100"></canvas>
+
+<noscript><p class="noscript">このカタログを見るには JavaScript を有効にしてください。</p></noscript>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
