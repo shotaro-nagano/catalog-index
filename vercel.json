@@ -1,6 +1,7 @@
 {
   "redirects": [
     { "source": "/:old(Catalog.*)", "destination": "https://kaname-sites.vercel.app/", "permanent": false },
+    { "source": "/", "has": [{ "type": "host", "value": "catalog-index.vercel.app" }], "destination": "https://kaname-sites.vercel.app/", "permanent": false },
     { "source": "/:path*", "has": [{ "type": "host", "value": "catalog-index.vercel.app" }], "destination": "https://kaname-sites.vercel.app/:path*", "permanent": false }
   ],
   "headers": [
