@@ -36,7 +36,8 @@ function makeLine(tag, text, className) {
   const el = document.createElement(tag);
   if (className) el.className = className;
   el.innerHTML = '<span class="line is-below"><span></span></span>';
-  el.querySelector('.line > span').textContent = text;
+  // 折り返すときは「の」のあとで切る（言葉の途中で切らない）
+  el.querySelector('.line > span').append(...text.match(/[^の]*の|[^の]+/g).flatMap(part => [part, document.createElement('wbr')]));
   return el;
 }
 
@@ -253,8 +254,9 @@ addEventListener('keydown', e => {
 });
 
 /* ---------- 開始 ---------- */
-const layout = () => innerWidth <= 760
-  ? { anchor: { x: .5, height: .46 }, top: .23, pivot: .88 }
+const narrow = matchMedia('(max-width: 760px), (max-width: 1024px) and (orientation: portrait)');
+const layout = () => narrow.matches
+  ? { anchor: { x: .5, height: .45 }, top: .26, pivot: .89 }
   : { anchor: { x: .72, height: .52 }, top: .1, pivot: .93 };
 const first = items.findIndex(s => s.id === START);
 const direct = byId.get(location.hash.slice(1));
@@ -268,6 +270,14 @@ const ring = items.slice(0, works.length + made);
 const loader = createLoader($('loader'), ring.map(s => s.color), first, { still, minimum: seen ? 450 : 1500 });
 $('loader').classList.add('is-drawn');
 body.classList.add('is-closed');
+
+// 日本語の書体は文字ごとに分かれて届く。めくったときに書体が入れ替わって見えないよう、使う文字を先に読む
+const words = (family, text) => document.fonts.load(`500 20px "${family}"`, text);
+const fonts = Promise.all([
+  document.fonts.load('400 80px "Bodoni Moda"', 'Kaname'),
+  words('Shippori Mincho B1', $('hero').textContent + items.map(s => s.title).join('')),
+  words('Zen Kaku Gothic New', items.map(s => s.note + s.industry).join('')),
+]).catch(() => {});
 
 async function start() {
   const { createDeck } = await import('./deck.js');
@@ -286,7 +296,7 @@ async function start() {
     onSelect: site => open(site),
   });
   addEventListener('resize', () => deck.setLayout(layout()));
-  await Promise.race([document.fonts.load('600 80px "Mona Sans"'), wait(1500)]);
+  await Promise.race([fonts, wait(1500)]);
   await loader.filled();
 
   const card = deck.getActiveRect();
