@@ -175,8 +175,9 @@ function peek(row) {
 }
 
 const list = $('list');
-const rest = sites => sites.filter(s => !pinned.includes(s.id));
-for (const [title, sites] of [['ピックアップ', pinned.map(id => byId.get(id))], ['制作集', rest(works)], ['参考サイト', rest(references)]]) {
+const pinnedFirst = sites => [...sites].sort((a, b) => pinned.includes(b.id) - pinned.includes(a.id));
+for (const [title, sites] of [['制作集', pinnedFirst(works)], ['参考サイト', pinnedFirst(references)]]) {
+  if (!sites.length) continue;
   const section = document.createElement('section');
   const h = document.createElement('h3');
   h.textContent = title;
@@ -230,6 +231,9 @@ function filter(key) {
   if (body.classList.contains('is-intro') && ready) describe(active);
 }
 for (const { key, label } of categories) {
+  // 1件もない分類と、全部が制作サイトのときの「制作集」は出さない
+  const count = items.filter(s => belongs(s, key)).length;
+  if (key !== 'all' && (!count || count === items.length)) continue;
   const b = document.createElement('button');
   b.type = 'button';
   b.dataset.key = key;
