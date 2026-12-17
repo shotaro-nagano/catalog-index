@@ -13,10 +13,15 @@ function hue(site) {
 
 const byHue = list => [...list].sort((a, b) => hue(a) - hue(b));
 
-export function arrange(works, references) {
+export function arrange(works, references, pinned) {
+  const first = pinned.map(id => [...works, ...references].find(s => s.id === id));
+  const free = list => list.filter(s => !first.includes(s));
   const made = references.filter(s => !s.url.startsWith('sites/site.dc.html'));
-  const rest = byHue(references.filter(s => !made.includes(s)));
+  const rest = byHue(free(references.filter(s => !made.includes(s))));
   const rings = Array.from({ length: Math.ceil(rest.length / RING) }, () => []);
   rest.forEach((s, i) => rings[i % rings.length].push(s));
-  return [...byHue([...works, ...made]), ...rings.flat()];
+  // 固定のサイトは、左右に扇が広がるよう最初の束のまんなかに差し込む
+  const ring = byHue(free([...works, ...made]));
+  ring.splice(ring.length / 2, 0, ...first);
+  return [...ring, ...rings.flat()];
 }

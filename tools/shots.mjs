@@ -17,7 +17,7 @@ const asked = process.argv.slice(2);
 const unknown = asked.filter(id => !all.some(s => s.id === id));
 if (unknown.length) throw new Error('js/sites.js にない id: ' + unknown.join(', '));
 const todo = all.filter(s => asked.length ? asked.includes(s.id) : !fs.existsSync(path.join(shots, s.id + '.webp')));
-const WAIT = { invite: 14000 }; // 封筒が開ききるまで待つ
+const WAIT = { invite: 14000, wa: 7000 }; // 封筒が開ききる・ロゴの演出が終わるまで待つ
 
 if (todo.length) {
   const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.png': 'image/png', '.webp': 'image/webp' };
@@ -37,6 +37,7 @@ if (todo.length) {
     for (let s; (s = queue.shift());) try {
       const res = await page.goto(new URL(s.url, base).href, { waitUntil: 'load', timeout: 45000 });
       if (!res.ok()) throw new Error('HTTP ' + res.status());
+      await page.waitForTimeout(1000); // 入口のページから自動で移動するサイトがあるため
       await page.addStyleTag({ content: '*::-webkit-scrollbar{display:none!important}' });
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(WAIT[s.id] || (s.work ? 5500 : 2200));
@@ -51,7 +52,7 @@ if (todo.length) {
 }
 
 // 縮小版シート：works → references の順に左上から並べる
-const COLS = 15, W = 180, H = 288, rows = Math.ceil(all.length / COLS);
+const COLS = 20, W = 180, H = 288, rows = Math.ceil(all.length / COLS);
 const tiles = await Promise.all(all.map(async (s, i) => {
   const f = path.join(shots, s.id + '.webp');
   return fs.existsSync(f) && { input: await sharp(f).resize(W, H).toBuffer(), left: (i % COLS) * W, top: Math.floor(i / COLS) * H };

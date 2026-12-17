@@ -1,4 +1,4 @@
-import { categories, works, references } from './sites.js';
+import { categories, pinned, works, references } from './sites.js';
 import { arrange } from './order.js';
 import { createLoader } from './loader.js';
 
@@ -9,16 +9,16 @@ const wait = ms => new Promise(r => setTimeout(r, still ? 0 : ms));
 const EASE = 'cubic-bezier(.76, 0, .24, 1)';
 
 /* ---------- データ ---------- */
-// thumbs.webp は tools/shots.mjs が works → references の順に 15 列で並べている
-const TILE = { cols: 15, w: 180, h: 288 };
+// thumbs.webp は tools/shots.mjs が works → references の順に 20 列で並べている
+const TILE = { cols: 20, w: 180, h: 288 };
 const registered = [...works, ...references].map((site, i) => ({
   ...site,
   img: `assets/shots/${site.id}.webp`,
   tile: { x: (i % TILE.cols) * TILE.w, y: Math.floor(i / TILE.cols) * TILE.h, w: TILE.w, h: TILE.h },
 }));
 const byId = new Map(registered.map(s => [s.id, s]));
-const items = arrange(works, references).map(s => byId.get(s.id));
-const START = 'kensetsu';
+const items = arrange(works, references, pinned).map(s => byId.get(s.id));
+const START = pinned[0];
 const opensOutside = site => site.embed === false;
 const belongs = (site, key) => key === 'all' || (key === 'work' ? !!site.work : site.cat === key);
 
@@ -175,7 +175,8 @@ function peek(row) {
 }
 
 const list = $('list');
-for (const [title, sites] of [['制作集', works], ['参考サイト', references]]) {
+const rest = sites => sites.filter(s => !pinned.includes(s.id));
+for (const [title, sites] of [['ピックアップ', pinned.map(id => byId.get(id))], ['制作集', rest(works)], ['参考サイト', rest(references)]]) {
   const section = document.createElement('section');
   const h = document.createElement('h3');
   h.textContent = title;

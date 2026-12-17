@@ -47,7 +47,7 @@ canvas:focus-visible { outline-offset: -6px; }
 .copy a, .copy button { pointer-events: auto; }
 h1, h2, .row b { font-feature-settings: "palt"; }
 h1 {
-  margin-left: -.05em; font-size: clamp(60px, 8.9vw, 178px); font-weight: 600; line-height: .92; letter-spacing: -.05em;
+  margin-left: -.05em; font-size: clamp(60px, 8.3vw, 158px); font-weight: 600; line-height: .92; letter-spacing: -.05em;
   font-stretch: 125%; transition: font-stretch 1.9s var(--out);
 }
 .is-closed h1 { font-stretch: 75%; } /* 見本帖が開くのに合わせて、文字の幅も開く */
@@ -112,7 +112,7 @@ h2 { font-size: clamp(28px, 3.2vw, 58px); font-weight: 600; font-stretch: 112%; 
 .shot { position: fixed; z-index: 21; background: top / cover; pointer-events: none; }
 
 /* ---------- 読み込み ---------- */
-.loader { z-index: 40; background: #f2b61c; } /* 最初の1色。JS が描き始めるまでの間もこの色で埋める */
+.loader { z-index: 40; background: #0a0a0a; } /* 最初の1色（手前に来る札の色）。JS が描き始めるまでの間もこの色で埋める */
 .loader.is-drawn { background: none; }
 .noscript { position: fixed; left: var(--pad); bottom: var(--pad); }
 
@@ -129,8 +129,7 @@ h2 { font-size: clamp(28px, 3.2vw, 58px); font-weight: 600; font-stretch: 112%; 
 }
 @media (max-width: 760px) {
   .copy { top: 64px; right: var(--pad); width: auto; }
-  h1 { font-size: 12vw; white-space: nowrap; }
-  h1 .line { display: inline-block; vertical-align: top; }
+  h1 { font-size: min(17vw, 7.4vh); }
   h2 { font-size: 23px; line-height: 1.3; }
   .lead { margin-top: .6em; font-size: 14px; }
   .note { margin-top: 4px; max-width: none; font-size: 13px; line-height: 1.5; }

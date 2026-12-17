@@ -17,6 +17,10 @@ export const categories = [
   { key: 'service', label: 'IT・サービス' },
 ];
 
+// 最初に見せるサイト。先頭が開いたときに手前へ来る札で、残りはその右に続く。
+// 先頭を変えたら、css/style.css の .loader の背景色もそのサイトの color に合わせる
+export const pinned = ['wa', 'nishikawa'];
+
 // 制作したサイト
 export const works = [
   {"id": "kensetsu", "title": "建設会社の採用LP", "industry": "建設", "cat": "living", "note": "未経験から始める人に向けた採用ページ（デモ）", "url": "https://cw-13634197.vercel.app/", "color": "#F2B61C", "work": true},
@@ -28,11 +32,13 @@ export const works = [
   {"id": "kroom", "title": "Kroom・ゲンソウ", "industry": "リフォーム・不動産", "cat": "living", "note": "リフォーム・不動産とゴルフ倶楽部、2つの事業の入口", "url": "https://kroomgenso.com/", "color": "#BE9038", "work": true, "embed": false},
   {"id": "railroom", "title": "RAIL ROOM", "industry": "アパレルEC", "cat": "fashion", "note": "ハンガーラックから服を選び、試着できる（デモ）", "url": "https://rail-room-rust.vercel.app/", "color": "#A39E93", "work": true, "embed": false},
   {"id": "photojapan", "title": "Sample Photo Japan", "industry": "出張撮影", "cat": "travel", "note": "訪日旅行者のための着物フォトと記念撮影（デモ）", "url": "https://cw-13639831.vercel.app/", "color": "#4D7480", "work": true},
-  {"id": "grspace", "title": "GR SPACE NAGANO", "industry": "写真", "cat": "travel", "note": "RICOH GR で撮った写真のギャラリー", "url": "https://gr-space-nagano.vercel.app/", "color": "#E56E35", "work": true}
+  {"id": "grspace", "title": "GR SPACE NAGANO", "industry": "写真", "cat": "travel", "note": "RICOH GR で撮った写真のギャラリー", "url": "https://gr-space-nagano.vercel.app/", "color": "#E56E35", "work": true},
+  {"id": "nishikawa", "title": "西川龍馬 OFFICIAL FAN CLUB", "industry": "スポーツ", "cat": "culture", "note": "プロ野球選手のファンクラブ入会LP", "url": "https://baseball-nishikawa.vercel.app/", "color": "#83CCC9", "work": true}
 ];
 
 // 参考サイト。制作したサイトができたら、ここから順に差し替えていく
 export const references = [
+  {"id": "wa", "title": "株式会社WA", "industry": "アパレル", "cat": "fashion", "note": "アパレル企業のコーポレートサイト", "url": "https://wa-co-ltd.jp/", "color": "#0A0A0A"},
   {"id": "cafe01", "title": "Aoyama Coffee Roasters", "industry": "飲食", "cat": "food", "note": "スペシャルティ珈琲焙煎所", "url": "sites/Aoyama%20Coffee%20Roasters.dc.html", "color": "#3E5A3C"},
   {"id": "cafe02", "title": "Kanda Soba House", "industry": "飲食", "cat": "food", "note": "手打ち蕎麦の名店", "url": "sites/Kanda%20Soba%20House.dc.html", "color": "#7A4A2A"},
   {"id": "cafe03", "title": "旬彩 海凪", "industry": "飲食", "cat": "food", "note": "季節の地魚割烹", "url": "sites/Uminagi.dc.html", "color": "#21456E"},
